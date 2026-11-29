@@ -508,7 +508,8 @@ namespace Level02.BridgeMission
             else if (Near(fisher) && Distance(fisher) <= Distance(woodcutter))
                 text = progress.Stage == BridgeStage.MeetFisher ? fisherName + ": 'That bridge... what a mess.'\nE - Talk" : "E - Talk to " + fisherName;
             else if (Near(woodcutter)) text = "E - Talk to " + woodcutterName;
-            if (text != "") GUI.Box(new Rect(Screen.width / 2 - 220, Screen.height - 105, 440, 65), text);
+            if (text != "")
+                GUI.Box(new Rect(Screen.width * 0.5f - 170f, Screen.height - 85f, 340f, 42f), text);
             if (showLegacyInventory && progress.Stage == BridgeStage.RepairBridge) GUI.Box(new Rect(20, 20, 280, 40), "Planks remaining: " + progress.Planks + " / 3");
         }
         void OnDisable() { UnbindBeam(); Close(); if (marker != null) marker.Hide(); }

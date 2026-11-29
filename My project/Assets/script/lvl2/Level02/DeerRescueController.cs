@@ -129,8 +129,7 @@ namespace Level02.DeerRescue
 
             if (bridgeQuest != null) bridgeQuest.showLegacyInventory = false;
 
-            equipment.Show(progress.HasAxe, progress.HasMedicalKit, progress.HasNet, progress.Fish,
-                bridgeQuest == null ? 0 : bridgeQuest.RemainingPlanks, !IsOpen && !player.IsGameplayBlocked);
+        
             if (IsOpen)
             {
                 marker.Hide();
@@ -620,7 +619,8 @@ namespace Level02.DeerRescue
             else if (progress.Stage == RescueStage.FreeDeer && AtRescue) text = "E - Free the deer";
 
             else if (progress.Stage == RescueStage.TreatDeer && AtRescue) text = "E - Help the injured deer";
-            if (text != "") GUI.Box(new Rect(Screen.width / 2 - 220, Screen.height - 95, 440, 50), text);
+            if (text != "")
+                GUI.Box(new Rect(Screen.width * 0.5f - 170f, Screen.height - 85f, 340f, 42f), text);
 
         }
         void OnDisable()

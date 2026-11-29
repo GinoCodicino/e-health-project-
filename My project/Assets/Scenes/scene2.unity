@@ -643295,7 +643295,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5f6e41648f244e36aa7ce4d2a539eb2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InquadraturaDialogo
-  nascondiGiocatore: 0
+  nascondiGiocatore: 1
 --- !u!1 &1443248524
 GameObject:
   m_ObjectHideFlags: 0

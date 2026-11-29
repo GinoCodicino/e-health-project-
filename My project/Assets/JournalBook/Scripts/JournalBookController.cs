@@ -12,6 +12,9 @@ using UnityEngine.InputSystem;
 ///  Le reste se règle tout seul ; ajuster handOffset / handEuler si besoin.
 public class JournalBookController : MonoBehaviour
 {
+    [Header("Pagina destra")]
+    [SerializeField] private GameObject fotoSulDiario;
+
     [Header("Animation (clip du FBX : fermé -> ouvert)")]
     [SerializeField] private AnimationClip openClip;
 
@@ -46,6 +49,8 @@ public class JournalBookController : MonoBehaviour
 
     private void Start()
     {
+        if (fotoSulDiario != null) fotoSulDiario.SetActive(false);
+
         SetPose(stowedOffset, stowedEuler);
         Sample(0f);
         SetVisible(false);
@@ -67,12 +72,14 @@ public class JournalBookController : MonoBehaviour
         yield return Move(stowedOffset, stowedEuler, handOffset, handEuler, moveDuration);
         yield return PlayOpen(0f, 1f, openDuration);
         IsOpen = true;
+        if (fotoSulDiario != null) fotoSulDiario.SetActive(true);
         busy = false;
     }
 
     private IEnumerator PutAway()
     {
         busy = true;
+        if (fotoSulDiario != null) fotoSulDiario.SetActive(false);
         yield return PlayOpen(1f, 0f, openDuration * 0.7f);
         yield return Move(handOffset, handEuler, stowedOffset, stowedEuler, moveDuration);
         SetVisible(false);

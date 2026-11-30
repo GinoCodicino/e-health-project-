@@ -14,6 +14,7 @@ public class JournalBookController : MonoBehaviour
 {
     [Header("Pagina destra")]
     [SerializeField] private GameObject fotoSulDiario;
+    [SerializeField] private GameObject fotoIngrandita;
 
     [Header("Animation (clip du FBX : fermé -> ouvert)")]
     [SerializeField] private AnimationClip openClip;
@@ -59,6 +60,12 @@ public class JournalBookController : MonoBehaviour
     private void Update()
     {
         if (busy || Keyboard.current == null) return;
+
+        if (IsOpen && fotoIngrandita != null && Keyboard.current.fKey.wasPressedThisFrame)
+        {
+            fotoIngrandita.SetActive(!fotoIngrandita.activeSelf);
+        }
+
         if (Keyboard.current[toggleKey].wasPressedThisFrame)
             StartCoroutine(IsOpen ? PutAway() : TakeOut());
     }
@@ -79,6 +86,7 @@ public class JournalBookController : MonoBehaviour
     private IEnumerator PutAway()
     {
         busy = true;
+        if (fotoIngrandita != null) fotoIngrandita.SetActive(false);
         if (fotoSulDiario != null) fotoSulDiario.SetActive(false);
         yield return PlayOpen(1f, 0f, openDuration * 0.7f);
         yield return Move(handOffset, handEuler, stowedOffset, stowedEuler, moveDuration);

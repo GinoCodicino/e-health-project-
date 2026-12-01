@@ -120550,6 +120550,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 267167096}
   m_Mesh: {fileID: -4550125092169740112, guid: ad3119cbd6dce024e8460ef32dec49df, type: 3}
+--- !u!4 &267317351 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6620185034426966489, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+  m_PrefabInstance: {fileID: 1156815162}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &267356104
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -194016,6 +194021,109 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 400000, guid: 53f2026b57a3a4c19a8fc4cab7e55f8a, type: 3}
   m_PrefabInstance: {fileID: 440920596}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &441260372
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 441260376}
+  - component: {fileID: 441260375}
+  - component: {fileID: 441260374}
+  - component: {fileID: 441260373}
+  m_Layer: 5
+  m_Name: FotoSulDiario
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &441260373
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 441260372}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GraphicRaycaster
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+--- !u!114 &441260374
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 441260372}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
+  m_UiScaleMode: 1
+  m_ReferencePixelsPerUnit: 100
+  m_ScaleFactor: 1
+  m_ReferenceResolution: {x: 1920, y: 1080}
+  m_ScreenMatchMode: 0
+  m_MatchWidthOrHeight: 0.5
+  m_PhysicalUnit: 3
+  m_FallbackScreenDPI: 96
+  m_DefaultSpriteDPI: 96
+  m_DynamicPixelsPerUnit: 1
+  m_PresetInfoIsWorld: 0
+--- !u!223 &441260375
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 441260372}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 0
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 0
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 0
+  m_TargetDisplay: 0
+--- !u!224 &441260376
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 441260372}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0, y: 0, z: 0}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1281616376}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0, y: 0}
 --- !u!1 &441491244
 GameObject:
   m_ObjectHideFlags: 0
@@ -517912,16 +518020,65 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: d232b264598e6ed49a4a9c0387cf1739, type: 2}
+    - target: {fileID: 4675593477547593890, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5714425160536043505, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+      propertyPath: paginaDestra
+      value: 
+      objectReference: {fileID: 1281616377}
     - target: {fileID: 5714425160536043505, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
       propertyPath: fotoSulDiario
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 441260372}
     - target: {fileID: 5714425160536043505, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
       propertyPath: fotoIngrandita
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 6666190195939915140, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 3693744907561886586, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+    - {fileID: 5755105070413806609, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+    - {fileID: 6260614449594686490, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+    - {fileID: 8585632593525146805, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+    - {fileID: 4458650603910660035, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+    - {fileID: 2868831133096304134, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+    - {fileID: 8722469727029733579, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+    - {fileID: 3664068724778712841, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+    - {fileID: 4751733642712536089, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+    - {fileID: 4325963247828750532, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+    - {fileID: 5438782228455477143, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+    - {fileID: 997187539507843785, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+    - {fileID: 4735052462916231711, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+    - {fileID: 962441375141136281, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+    - {fileID: 2082479408289060279, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+    - {fileID: 6846987806136289060, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+    - {fileID: 2200207625882343719, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+    - {fileID: 1808866758124475799, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+    - {fileID: 6351179687497835380, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+    - {fileID: 4628841441256186278, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+    - {fileID: 9181888720385249868, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+    - {fileID: 5669958255895813114, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+    - {fileID: 2481852068614686884, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+    - {fileID: 7068333157223815372, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+    - {fileID: 7296704922072998715, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+    - {fileID: 6539365430090854221, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+    - {fileID: 4787367596086758336, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+    - {fileID: 8372379115772568322, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+    - {fileID: 7867880296436102612, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+    - {fileID: 3158134573578448288, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+    - {fileID: 8383402751209238019, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+    - {fileID: 1140146195612057780, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+    - {fileID: 7520315614895832133, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+    - {fileID: 6516528467270165375, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+    - {fileID: 4437798846349829547, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+    - {fileID: 336007058324129169, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+    - {fileID: 1745720541859405018, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 71717131789341169, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
@@ -574427,6 +574584,106 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1281567436}
   m_Mesh: {fileID: -4278032891772840327, guid: ad3119cbd6dce024e8460ef32dec49df, type: 3}
+--- !u!1 &1281616375
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1281616376}
+  - component: {fileID: 1281616377}
+  m_Layer: 5
+  m_Name: PaginaDestra
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1281616376
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1281616375}
+  m_LocalRotation: {x: 0, y: -0, z: 0.015035517, w: -0.999887}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.85, y: 0.9, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 441260376}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 358.277}
+  m_AnchorMin: {x: 0.57, y: 0.2}
+  m_AnchorMax: {x: 0.81, y: 0.78}
+  m_AnchoredPosition: {x: -583, y: 24}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1281616377
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1281616375}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fa7bd0fb72896d4c95cc5959f8d6ae1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DiarioPaginaDestra
+  libro: {fileID: 267317351}
+  prefissoRighe: Rule_R
+  margineVerticale: 0.08
+  capovolgi: 0
+  sezioni:
+  - titolo: "I \xB7 Peter's house"
+    ricordoNonno: At Peter's we filled our baskets with mushrooms in a single afternoon.
+    obiettivo: Go to Peter's house
+    disegnoNonno: {fileID: 1324010516979988747, guid: 6aacd293381b5f94e998b2728b96cf80, type: 3}
+    risorsaNonno: nonno_funghi
+    tappe:
+    - id: funghi
+      fatto: 'The woods are dry and mushrooms are rare: I helped Peter find them.'
+      daFare: Help Peter find mushrooms
+      immagine: {fileID: 0}
+    - id: tetto
+      fatto: I found the planks in the bushes and fixed his roof against the rain.
+      daFare: Find the planks for the roof
+      immagine: {fileID: 0}
+  - titolo: "II \xB7 Noah's bridge"
+    ricordoNonno: With Noah we crossed the bridge to the bench across the river.
+    obiettivo: Meet Noah by the river
+    disegnoNonno: {fileID: 0}
+    risorsaNonno: nonno_ponte
+    tappe:
+    - id: ponte
+      fatto: 'The bridge was broken: I repaired it, and Noah and I reached the bench again.'
+      daFare: Repair the bridge
+      immagine: {fileID: 0}
+  - titolo: "III \xB7 The ancient tree"
+    ricordoNonno: I used to lie down and rest in the shade of the ancient tree.
+    obiettivo: Reach the ancient tree
+    disegnoNonno: {fileID: 0}
+    risorsaNonno: nonno_albero
+    tappe:
+    - id: cervo
+      fatto: 'The ancient tree has fallen and trapped a deer: I set it free.'
+      daFare: Free the deer
+      immagine: {fileID: 0}
+  etichettaNonno: 'Grandpa:'
+  etichettaNipote: 'Me, today:'
+  font: {fileID: 0}
+  coloreTitolo: {r: 0.19999999, g: 0.12659767, b: 0.07358488, a: 1}
+  inchiostroNonno: {r: 0.2905661, g: 0.19473583, b: 0.10471344, a: 1}
+  inchiostroNipote: {r: 0.11, g: 0.2, b: 0.46, a: 1}
+  colorePolaroid: {r: 0.97, g: 0.95, b: 0.89, a: 1}
+  coloreNastro: {r: 0.93, g: 0.9, b: 0.78, a: 0.6}
+  scalaTesto: 1
+  larghezzaImmagine: 0.42
+  evidenziaProssimaMeta: 1
+  durataScrittura: 1.6
+  tastiDebug: 1
 --- !u!1 &1282108670
 GameObject:
   m_ObjectHideFlags: 0
@@ -964447,3 +964704,4 @@ SceneRoots:
   - {fileID: 456616260}
   - {fileID: 682752708}
   - {fileID: 448597883}
+  - {fileID: 441260376}

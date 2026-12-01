@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 /// Carnet du village : le joueur appuie sur une touche, le livre monte dans sa main
 /// (devant la caméra) puis s'ouvre. Nouvelle pression : il se ferme et redescend.
@@ -10,11 +11,24 @@ using UnityEngine.InputSystem;
 ///  2. Ajouter ce script sur le livre (la racine importée).
 ///  3. Dans "Open Clip", mettre le clip d'animation contenu dans le FBX.
 ///  Le reste se règle tout seul ; ajuster handOffset / handEuler si besoin.
-public class JournalBookController : MonoBehaviour
+///
+/// Diario (aggiunte): la pagina destra (DiarioPaginaDestra) va messa DENTRO "fotoSulDiario",
+/// così si accende/spegne con il libro. Facoltativi: foto ingrandita col tasto F e avviso
+/// "diario aggiornato" quando il nipote completa una tappa.
+public class JournalBookController_lvl2 : MonoBehaviour
 {
     [Header("Pagina destra")]
     [SerializeField] private GameObject fotoSulDiario;
     [SerializeField] private GameObject fotoIngrandita;
+
+    [Header("Diario (facoltativo)")]
+    [Tooltip("La pagina con le tre sezioni: serve per mostrare col tasto F l'ultima foto del nipote.")]
+    [SerializeField] private DiarioPaginaDestra paginaDestra;
+    [Tooltip("L'Image dentro FotoIngrandita in cui mettere l'ultima foto del nipote.")]
+    [SerializeField] private Image immagineIngrandita;
+    [Tooltip("Oggetto HUD da mostrare quando il diario si aggiorna (es. un testo \"Diario aggiornato [B]\").")]
+    [SerializeField] private GameObject avvisoAggiornamento;
+    [SerializeField, Min(0.5f)] private float durataAvviso = 3f;
 
     [Header("Animation (clip du FBX : fermé -> ouvert)")]
     [SerializeField] private AnimationClip openClip;
@@ -41,6 +55,7 @@ public class JournalBookController : MonoBehaviour
     public bool IsOpen { get; private set; }
     private bool busy;
     private Renderer[] renderers;
+    private Coroutine avvisoRoutine;
 
     private void Awake()
     {
@@ -48,9 +63,20 @@ public class JournalBookController : MonoBehaviour
         if (player == null) player = GetComponentInParent<playercontroller>();
     }
 
+    private void OnEnable()
+    {
+        DiarioProgressi.TappaCompletata += OnTappaCompletata;
+    }
+
+    private void OnDisable()
+    {
+        DiarioProgressi.TappaCompletata -= OnTappaCompletata;
+    }
+
     private void Start()
     {
         if (fotoSulDiario != null) fotoSulDiario.SetActive(false);
+        if (avvisoAggiornamento != null) avvisoAggiornamento.SetActive(false);
 
         SetPose(stowedOffset, stowedEuler);
         Sample(0f);
@@ -63,16 +89,44 @@ public class JournalBookController : MonoBehaviour
 
         if (IsOpen && fotoIngrandita != null && Keyboard.current.fKey.wasPressedThisFrame)
         {
-            fotoIngrandita.SetActive(!fotoIngrandita.activeSelf);
+            bool mostra = !fotoIngrandita.activeSelf;
+            if (mostra && paginaDestra != null && immagineIngrandita != null)
+            {
+                Sprite ultima = paginaDestra.UltimaImmagineNipote();
+                if (ultima != null)
+                {
+                    immagineIngrandita.sprite = ultima;
+                    immagineIngrandita.preserveAspect = true;
+                }
+            }
+            fotoIngrandita.SetActive(mostra);
         }
 
         if (Keyboard.current[toggleKey].wasPressedThisFrame)
             StartCoroutine(IsOpen ? PutAway() : TakeOut());
     }
 
+    // Il nipote ha completato una tappa: se il libro è chiuso, avvisa il giocatore.
+    private void OnTappaCompletata(string id)
+    {
+        if (avvisoAggiornamento == null || IsOpen) return;
+        if (avvisoRoutine != null) StopCoroutine(avvisoRoutine);
+        avvisoRoutine = StartCoroutine(MostraAvviso());
+    }
+
+    private IEnumerator MostraAvviso()
+    {
+        avvisoAggiornamento.SetActive(true);
+        yield return new WaitForSecondsRealtime(durataAvviso);
+        avvisoAggiornamento.SetActive(false);
+        avvisoRoutine = null;
+    }
+
     private IEnumerator TakeOut()
     {
         busy = true;
+        if (avvisoRoutine != null) { StopCoroutine(avvisoRoutine); avvisoRoutine = null; }
+        if (avvisoAggiornamento != null) avvisoAggiornamento.SetActive(false);
         if (blockPlayerWhileReading && player != null) player.canMove = false;
         Sample(0f);
         SetVisible(true);

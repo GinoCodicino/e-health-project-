@@ -2,7 +2,6 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
-using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -141,6 +140,7 @@ public class ForestQuest : MonoBehaviour
         if (CurrentStage == Stage.RepairRoof && Near(housePoint))
         {
             CurrentStage = Stage.RoofRepaired;
+            DiarioProgressi.Completa(DiarioProgressi.Tetto);    // ← AGGIUNGI QUESTA
             Speak(new[] {
         "Thank you! With these planks the roof will keep the rain out again.",
         "Your grandfather would be proud of you."
@@ -443,6 +443,7 @@ public class ForestQuest : MonoBehaviour
         if (CurrentStage == Stage.FindMushrooms)
         {
             CurrentStage = Stage.ReportMushrooms;
+            DiarioProgressi.Completa(DiarioProgressi.Funghi);   // ← AGGIUNGI QUESTA
             if (hint != null)
                 hint.text = "You found them all! Return to Peter to receive your next task, or play again with new positions.";
         }

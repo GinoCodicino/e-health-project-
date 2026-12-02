@@ -345868,13 +345868,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 788503130}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.01797247, y: 0.93301034, z: -0.047061604, w: 0.35630596}
-  m_LocalPosition: {x: 27.573116, y: 1.4970872, z: 179.3145}
+  m_LocalRotation: {x: 0.0061986637, y: -0.9978496, z: 0.005388801, w: -0.06502892}
+  m_LocalPosition: {x: 3.61, y: 1.24, z: 185.69}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 448597883}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0.57, y: -187.461, z: -0.749}
 --- !u!114 &788503132
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -518016,6 +518016,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2562370912460933011, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.12010947
+      objectReference: {fileID: 0}
+    - target: {fileID: 2562370912460933011, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.00000009685755
+      objectReference: {fileID: 0}
+    - target: {fileID: 2562370912460933011, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.99276066
+      objectReference: {fileID: 0}
+    - target: {fileID: 2562370912460933011, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.00000002980234
+      objectReference: {fileID: 0}
+    - target: {fileID: 2562370912460933011, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 193.797
+      objectReference: {fileID: 0}
     - target: {fileID: 3750414302926992354, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -574646,37 +574666,37 @@ MonoBehaviour:
     - id: funghi
       fatto: 'The woods are dry and mushrooms are rare: I helped Peter find them.'
       daFare: Help Peter find mushrooms
-      immagine: {fileID: 0}
+      immagine: {fileID: 3110207678585351769, guid: 31f80bcd230d2634e93337e7d211c6c2, type: 3}
     - id: tetto
       fatto: I found the planks in the bushes and fixed his roof against the rain.
       daFare: Find the planks for the roof
-      immagine: {fileID: 0}
+      immagine: {fileID: -6085873864056350627, guid: fc11f2767047db84cb617b01588e37fa, type: 3}
   - titolo: "II \xB7 Noah's bridge"
-    ricordoNonno: With Noah we crossed the bridge to the bench across the river.
+    ricordoNonno: With Noah we crossed the bridge to the bench across the river. where we used to fish
     obiettivo: Meet Noah by the river
-    disegnoNonno: {fileID: 0}
+    disegnoNonno: {fileID: 8383754823039883171, guid: d74b92641ec8a2f46b5e7af0c0e979bf, type: 3}
     risorsaNonno: nonno_ponte
     tappe:
     - id: ponte
       fatto: 'The bridge was broken: I repaired it, and Noah and I reached the bench again.'
       daFare: Repair the bridge
-      immagine: {fileID: 0}
+      immagine: {fileID: 7402689649381576740, guid: 09e88cde957b8074697f73f5882a2104, type: 3}
   - titolo: "III \xB7 The ancient tree"
     ricordoNonno: I used to lie down and rest in the shade of the ancient tree.
     obiettivo: Reach the ancient tree
-    disegnoNonno: {fileID: 0}
+    disegnoNonno: {fileID: -7777078684794423294, guid: cf730af614c47354fb23c0cd05ab1c05, type: 3}
     risorsaNonno: nonno_albero
     tappe:
     - id: cervo
       fatto: 'The ancient tree has fallen and trapped a deer: I set it free.'
       daFare: Free the deer
-      immagine: {fileID: 0}
-  etichettaNonno: 'Grandpa:'
-  etichettaNipote: 'Me, today:'
-  font: {fileID: 0}
+      immagine: {fileID: 5636517925535250032, guid: 1eb36fd6b7a74e44096ce1663d716fbe, type: 3}
+  etichettaNonno: 
+  etichettaNipote: 
+  font: {fileID: 11400000, guid: 8a89fa14b10d46a99122fd4f73fca9a2, type: 2}
   coloreTitolo: {r: 0.19999999, g: 0.12659767, b: 0.07358488, a: 1}
   inchiostroNonno: {r: 0.2905661, g: 0.19473583, b: 0.10471344, a: 1}
-  inchiostroNipote: {r: 0.11, g: 0.2, b: 0.46, a: 1}
+  inchiostroNipote: {r: 0.1, g: 0.1, b: 0.1, a: 1}
   colorePolaroid: {r: 0.97, g: 0.95, b: 0.89, a: 1}
   coloreNastro: {r: 0.93, g: 0.9, b: 0.78, a: 0.6}
   scalaTesto: 1

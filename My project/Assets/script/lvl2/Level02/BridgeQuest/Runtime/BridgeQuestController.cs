@@ -476,6 +476,7 @@ namespace Level02.BridgeMission
             if (progress.Stage == BridgeStage.ReportRepair)
             {
                 bridge.SetRepaired(true);
+                DiarioProgressi.Completa(DiarioProgressi.Ponte);   // ← AGGIUNGI QUESTA
                 Speak("BRIDGE REPAIRED", new[] { "All three planks fit. The bridge is safe to cross!", "Return to " + fisherName + " and tell him the good news." }, Close);
             }
             else puzzleFeedback.text = "Good fit! Drag the next plank into place.";

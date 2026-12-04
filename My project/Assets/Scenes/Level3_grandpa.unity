@@ -285066,6 +285066,7 @@ GameObject:
   - component: {fileID: 974748067}
   - component: {fileID: 974748069}
   - component: {fileID: 974748068}
+  - component: {fileID: 974748070}
   m_Layer: 0
   m_Name: Climber
   m_TagString: Untagged
@@ -285173,6 +285174,27 @@ MonoBehaviour:
   talkSpot: {fileID: 1785674355}
   talkPitch: 22
   onDialogueFinished:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &974748070
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 974748065}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e53e7df19a89d4467be0c0c50dae739b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LeoQuestGiver
+  ethan: {fileID: 1614645927}
+  beforeEthan: {fileID: 11400000, guid: fdd203a80950a4a628e476cb5491b7d9, type: 2}
+  askForPages: {fileID: 11400000, guid: 206cee9f36f994c40a90fb4a30dec8cb, type: 2}
+  waitingForPages: {fileID: 11400000, guid: 60a22e6b7a93d48cca45dfd71f1f1a10, type: 2}
+  thanks: {fileID: 11400000, guid: c6cb12660bdcf496088c543c65c4f5e7, type: 2}
+  afterQuest: {fileID: 0}
+  onPagesGivenBack:
     m_PersistentCalls:
       m_Calls: []
 --- !u!1001 &974888785

@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c11da82bd497544b39908620c118cafc, type: 3}
+  m_Name: Leo_SheetsAsk
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueData
+  lines:
+  - speaker: You
+    text: Are you okay? You look exhausted.
+    source: 
+    choices: []
+  - speaker: 
+    text: I tried the summit this morning. The storm sent me back down at ninety metres... and it took my sheet music with it.
+    source: 
+    choices: []
+  - speaker: You
+    text: Your sheet music?
+    source: 
+    choices: []
+  - speaker: 
+    text: Three pages. I write my songs on the back of old printed pages of the IPCC report, the only paper I had in my bag.
+    source: 
+    choices: []
+  - speaker: 
+    text: The wind scattered them towards the foot of the mountain. Without them I can't play the song I wrote about this place.
+    source: 
+    choices: []
+  - speaker: 
+    text: Could you look for them on your way? Paper doesn't fly that far... I hope.
+    source: 
+    choices: []
+  - speaker: You
+    text: I'll keep an eye out.
+    source: 
+    choices: []
+  - speaker: 
+    text: 'Thanks. And if you go up: watch your stamina, grab the water bottles, and change lanes when rocks come down.'
+    source: 
+    choices: []
+  conversationTree: {fileID: 0}
+  endings: []

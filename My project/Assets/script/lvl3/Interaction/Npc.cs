@@ -34,6 +34,9 @@ public class Npc : MonoBehaviour, IInteractable
     public Transform Point => transform;
     public bool CanInteract => isActiveAndEnabled && dialogue != null;
 
+    /// <summary>Changes what the NPC says next time (e.g. as a quest goes on).</summary>
+    public void SetDialogue(DialogueData data) => dialogue = data;
+
     private void OnEnable() => PlayerInteractor.Register(this);
     private void OnDisable() => PlayerInteractor.Unregister(this);
 

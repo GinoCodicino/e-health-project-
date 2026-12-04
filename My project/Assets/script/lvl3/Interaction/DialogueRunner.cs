@@ -77,9 +77,10 @@ public class DialogueRunner : MonoBehaviour
     /// </summary>
     public static void Play(DialogueData data, string defaultSpeaker, Action onFinished = null, Action stage = null)
     {
-        if (data == null || data.lines == null || data.lines.Length == 0) { onFinished?.Invoke(); return; }
+        DialogueLine[] start = data != null ? data.StartLines : null;
+        if (start == null || start.Length == 0) { onFinished?.Invoke(); return; }
         if (instance == null) instance = new GameObject("DialogueRunner").AddComponent<DialogueRunner>();
-        instance.Open(data, defaultSpeaker, onFinished, stage);
+        instance.Open(data, start, defaultSpeaker, onFinished, stage);
     }
 
     /// <summary>Same as E / Space: shows the whole line if it is being typed, otherwise the next line.
@@ -104,11 +105,11 @@ public class DialogueRunner : MonoBehaviour
     /// <summary>True when the dialogue waits for the player to pick an answer.</summary>
     public static bool IsWaitingForAnswer => IsOpen && instance.shown && instance.WaitingForChoice;
 
-    private void Open(DialogueData data, string speaker, Action finished, Action stage)
+    private void Open(DialogueData data, DialogueLine[] start, string speaker, Action finished, Action stage)
     {
         dialogue = data;
         lines.Clear();
-        lines.AddRange(data.lines);
+        lines.AddRange(start);
         defaultSpeaker = speaker;
         onFinished = finished;
         index = 0;
@@ -162,12 +163,13 @@ public class DialogueRunner : MonoBehaviour
     }
 
     // The player's line and the NPC's reaction come right after the question.
+    // In a conversation tree, the reaction then offers the next answers of that branch.
     private void Choose(DialogueChoice choice)
     {
         convinced += choice.convince;
         ChoiceMade?.Invoke(choice);
         lines.Insert(index + 1, new DialogueLine { speaker = PlayerName, text = choice.playerLine, source = choice.source });
-        lines.Insert(index + 2, new DialogueLine { text = choice.reaction });
+        lines.Insert(index + 2, new DialogueLine { text = choice.reaction, choices = choice.next });
         Next();
     }
 

@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c11da82bd497544b39908620c118cafc, type: 3}
+  m_Name: Leo_SheetsThanks
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueData
+  lines:
+  - speaker: You
+    text: I found your three pages.
+    source: 
+    choices: []
+  - speaker: 
+    text: All three? You're a lifesaver!
+    source: 
+    choices: []
+  - speaker: 
+    text: Did you read the back? Funny, I carried those facts for years and never really looked at them.
+    source: 
+    choices: []
+  - speaker: 
+    text: Sit down a minute. I'll play you the song. It's about this mountain, back when it was still white.
+    source: 
+    choices: []
+  conversationTree: {fileID: 0}
+  endings: []

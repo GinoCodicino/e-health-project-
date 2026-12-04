@@ -13,13 +13,14 @@ public class RockHazard : TelegraphedHazard
 
     protected override void Build()
     {
+        // Danger sign above the lane (a red sphere if there is no model).
         warning = ModelFactory.Create("Warning", transform, visuals.warning, PrimitiveType.Sphere,
-                                      new Color(1f, 0.25f, 0.2f), Vector3.one * 0.45f);
+                                      new Color(1f, 0.25f, 0.2f), Vector3.one * (visuals.warning != null ? 1.3f : 0.45f));
     }
 
     protected override void TickWarning()
     {
-        transform.position = new Vector3(transform.position.x, view.Top - 0.6f, 0f);
+        transform.position = new Vector3(transform.position.x, view.Top - 0.8f, 0f);
     }
 
     protected override void Strike()

@@ -29,7 +29,9 @@ public class MandolinPerformance : MonoBehaviour
 
     [Tooltip("Called when the music starts (e.g. to start the flashback).")]
     public UnityEvent onMusicStarted;
-    [Tooltip("Called when the music is over or skipped.")]
+    [Tooltip("Called as soon as the music ends or is skipped, before the fade (e.g. to stop the flashback).")]
+    public UnityEvent onMusicStopping;
+    [Tooltip("Called when the music is over or skipped and the player has control again.")]
     public UnityEvent onMusicFinished;
 
     private AudioSource source;
@@ -120,6 +122,7 @@ public class MandolinPerformance : MonoBehaviour
         }
 
         ShowHint(false);
+        onMusicStopping.Invoke();
         if (fader != null) yield return fader.FadeTo(1f, fadeDuration);
         source.Stop();
         if (leo != null) leo.PlayingMusic = false;

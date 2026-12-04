@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c11da82bd497544b39908620c118cafc, type: 3}
+  m_Name: Ethan_Confront
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueData
+  lines:
+  - speaker: You
+    text: Ethan, wait. I found something you should read. It was on the back of Leo's sheet music.
+    source: 
+    choices: []
+  - speaker: 
+    text: 'Oh, you again. Let me guess: more about the glacier?'
+    source: 
+    choices: []
+  - speaker: 
+    text: I told you, the climate has always changed. Natural cycles. Nothing new.
+    source: 
+    choices:
+    - label: "Show him the 1.07\xB0C"
+      playerLine: "The IPCC says humans caused about 1.07\xB0C of warming since 1850\u20131900. Natural drivers? About \xB10.1\xB0C. That's not a cycle."
+      source: IPCC AR6 Synthesis Report, SPM A.1.2, p.10
+      reaction: Numbers on a piece of paper. Models, all of it. Nobody can measure the whole planet.
+      convince: 1
+    - label: '"Then why so fast?"'
+      playerLine: If it's a cycle, why did this glacier vanish in one lifetime?
+      source: 
+      reaction: Because... look, glaciers melt. That's what they do.
+      convince: 0
+  - speaker: 
+    text: And don't start on my helicopter. One flight changes nothing.
+    source: 
+    choices:
+    - label: Read him page two (C.5.4)
+      playerLine: The IPCC says people with high incomes contribute disproportionately to emissions, and have the biggest potential to cut them. That's you, Ethan.
+      source: IPCC AR6 Synthesis Report, SPM C.5.4, p.37
+      reaction: Excuse me? I work hard for what I have. I'm not going to apologise for it.
+      convince: 1
+    - label: Suggest the scenic trail
+      playerLine: There's a lovely trail up here, you know. Your legs would love it.
+      source: 
+      reaction: Very funny. My time is worth more than a hike.
+      convince: 0
+  - speaker: 
+    text: It's one glacier. It'll come back.
+    source: 
+    choices:
+    - label: '"It won''t come back." (B.7.2)'
+      playerLine: "It won't. The IPCC says that above 1.5\xB0C, mountain ecosystems face irreversible losses from glacier melt."
+      source: IPCC AR6 Synthesis Report, SPM B.7.2, p.29
+      reaction: Irreversible, irreversible... You sound like those activists on TV.
+      convince: 1
+    - label: Mention Leo's song
+      playerLine: Leo played me a song about when this was all white. Didn't you hear it?
+      source: 
+      reaction: I heard a guy with a mandolin. Doesn't make him a scientist.
+      convince: 0
+  - speaker: 
+    text: You know what? I don't have time for this. I have a meeting in Geneva.
+    source: 
+    choices: []
+  - speaker: 
+    text: Enjoy your little hike.
+    source: 
+    choices: []
+  conversationTree: {fileID: 0}
+  endings: []

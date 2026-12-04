@@ -54,7 +54,8 @@ class AnswerStore:
         """Store in output_{persona_number}/output_{model_name}.txt."""
         folder = f"output_{persona_number}"
         os.makedirs(folder, exist_ok=True)
-        file_name = f"output_{model_name.replace('/', '_')}.txt"
+        file_name = "output_scena2"
+        #file_name = f"output_{model_name.replace('/', '_')}.txt"
         return cls(os.path.join(folder, file_name))
 
     def save(self, input_text, answer):

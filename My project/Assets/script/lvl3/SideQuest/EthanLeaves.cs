@@ -39,7 +39,13 @@ public class EthanLeaves : MonoBehaviour
     private void Awake()
     {
         npc = GetComponent<Npc>();
-        Gone = false;
+        if (!ClimbGameSession.ComingBack) Gone = false;
+        // he already left before the player went climbing
+        if (Gone)
+        {
+            if (helicopter != null) helicopter.gameObject.SetActive(false);
+            gameObject.SetActive(false);
+        }
     }
 
     private void OnEnable()

@@ -91,6 +91,7 @@ public class MandolinPerformance : MonoBehaviour
     {
         IsPlaying = true;
         skipped = false;
+        PlayerInteractor.Blocked = true; // no "Press E to talk" during the cutscene
         LockPlayer(true);
         var fader = FindAnyObjectByType<ScreenFader>();
         if (fader != null) yield return fader.FadeTo(1f, fadeDuration);
@@ -131,6 +132,7 @@ public class MandolinPerformance : MonoBehaviour
         if (fader != null) yield return fader.FadeTo(0f, fadeDuration);
 
         LockPlayer(false);
+        PlayerInteractor.Blocked = false;
         IsPlaying = false;
         onMusicFinished.Invoke();
     }

@@ -30,7 +30,12 @@ public class LeoQuestGiver : MonoBehaviour
     private void Awake()
     {
         leo = GetComponent<Npc>();
-        LeoSheetQuest.Reset();
+        // a new start of the level resets the quest; coming back from the climb keeps it
+        if (!ClimbGameSession.ComingBack)
+        {
+            LeoSheetQuest.Reset();
+            ClimbGameSession.ResetLevel();
+        }
     }
 
     private void OnEnable()

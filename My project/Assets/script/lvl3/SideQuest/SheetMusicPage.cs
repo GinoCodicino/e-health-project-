@@ -38,6 +38,12 @@ public class SheetMusicPage : MonoBehaviour, IInteractable
         renderers = GetComponentsInChildren<Renderer>();
     }
 
+    // In Start, once the quest was reset or kept (LeoQuestGiver.Awake): already picked up before going climbing?
+    private void Start()
+    {
+        if (LeoSheetQuest.IsPicked(name)) { pickedUp = true; gameObject.SetActive(false); }
+    }
+
     private void OnEnable()
     {
         PlayerInteractor.Register(this);
@@ -79,7 +85,7 @@ public class SheetMusicPage : MonoBehaviour, IInteractable
     {
         if (!CanInteract) return;
         pickedUp = true;
-        LeoSheetQuest.FindPage();
+        LeoSheetQuest.FindPage(name);
         PickedUp?.Invoke(this);
         StartCoroutine(FlyToPlayer(interactor.transform));
     }

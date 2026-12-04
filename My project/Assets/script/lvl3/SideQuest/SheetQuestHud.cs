@@ -11,7 +11,6 @@ using UnityEngine.UI;
 public class SheetQuestHud : MonoBehaviour
 {
     [SerializeField] private string label = "Leo's sheet music";
-    [SerializeField] private string allFoundHint = "Bring them back to Leo";
 
     [SerializeField] private float factDuration = 9f;
 
@@ -24,6 +23,9 @@ public class SheetQuestHud : MonoBehaviour
     private GameObject factPanel;
     private TMP_Text factText, factSource;
     private float factUntil;
+
+    /// <summary>The fact of a page is on screen (other texts wait).</summary>
+    public static bool ShowingFact { get; private set; }
 
     private void OnEnable()
     {
@@ -40,12 +42,17 @@ public class SheetQuestHud : MonoBehaviour
 
     private void Update()
     {
-        if (factPanel == null || !factPanel.activeSelf) return;
-        var kb = UnityEngine.InputSystem.Keyboard.current;
-        bool skip = kb != null && Time.time > factUntil - factDuration + 0.5f
-                    && (kb.eKey.wasPressedThisFrame || kb.spaceKey.wasPressedThisFrame);
-        if (skip || Time.time > factUntil || DialogueRunner.IsOpen) factPanel.SetActive(false);
+        if (factPanel != null && factPanel.activeSelf)
+        {
+            var kb = UnityEngine.InputSystem.Keyboard.current;
+            bool skip = kb != null && Time.time > factUntil - factDuration + 0.5f
+                        && (kb.eKey.wasPressedThisFrame || kb.spaceKey.wasPressedThisFrame);
+            if (skip || Time.time > factUntil || DialogueRunner.IsOpen) factPanel.SetActive(false);
+        }
+        ShowingFact = factPanel != null && factPanel.activeInHierarchy;
     }
+
+    private void OnDestroy() => ShowingFact = false;
 
     private void ShowFact(SheetMusicPage page)
     {
@@ -109,6 +116,6 @@ public class SheetQuestHud : MonoBehaviour
         if (root == null) return;
         root.SetActive(show);
         countText.text = $"{LeoSheetQuest.PagesFound}/{LeoSheetQuest.TotalPages}";
-        hintText.text = LeoSheetQuest.AllPagesFound ? allFoundHint : "";
+        hintText.text = ""; // what to do next is told by the objective (QuestObjectiveHud)
     }
 }

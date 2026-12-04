@@ -126742,8 +126742,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 424483077}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.18611518, z: 0, w: 0.9825279}
-  m_LocalPosition: {x: 53.858715, y: 6.087652, z: 61.15576}
+  m_LocalRotation: {x: 0, y: 0.35763112, z: 0, w: 0.933863}
+  m_LocalPosition: {x: 46.6, y: 1.2580541, z: 47.4}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -522395,6 +522395,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1751219722}
   - component: {fileID: 1751219721}
+  - component: {fileID: 1751219723}
   m_Layer: 0
   m_Name: LeoSheetQuest
   m_TagString: Untagged
@@ -522435,6 +522436,26 @@ Transform:
   - {fileID: 849348637}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1751219723
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1751219720}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f20e2a71ac7b41e0b7c0dae5f5e39e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::QuestObjectiveHud
+  meetEthan: Talk to the man by the helicopter
+  meetLeo: Leo, by the campfire, has something to ask you
+  findPages: Find Leo's sheet music, blown away by the storm
+  bringPages: Bring the pages back to Leo
+  faceEthan: Show Ethan what is written on the back of the pages
+  climb: It's your time to climb this mountain
+  bigDuration: 5
+  delayAfterDialogue: 0.6
 --- !u!1 &1751367201
 GameObject:
   m_ObjectHideFlags: 0
@@ -632497,8 +632518,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2107423168}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 55.183334, y: 11.85246, z: 68.18392}
+  m_LocalRotation: {x: 0, y: 0.35763112, z: 0, w: 0.933863}
+  m_LocalPosition: {x: 49.4, y: 5.0762777, z: 50.2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:

@@ -24,11 +24,16 @@ public class PlayerInteractor : MonoBehaviour
     /// <summary>The interactable the prompt is shown for, null if none.</summary>
     public IInteractable Current { get; private set; }
 
+    /// <summary>Set during cutscenes: no prompt, and E does nothing.</summary>
+    public static bool Blocked { get; set; }
+
     private GUIStyle style;
+
+    private void Awake() => Blocked = false;
 
     private void Update()
     {
-        Current = DialogueRunner.IsBusy ? null : FindClosest();
+        Current = DialogueRunner.IsBusy || Blocked ? null : FindClosest();
 
         var kb = Keyboard.current;
         if (Current != null && kb != null && kb.eKey.wasPressedThisFrame)

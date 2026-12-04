@@ -3,12 +3,12 @@ using UnityEngine;
 
 public class BasketDrop : MonoBehaviour
 {
-    [Header("Riferimenti")]
+    [Header("References")]
     public Camera playerCamera;
     public GameObject oggettoDaFarComparire; // Può essere un Prefab OPPURE un oggetto già in scena (disattivato)
     public RaccoltaLegnetti minigiocoLegnetti;
 
-    [Header("Posizionamento davanti al Player (solo se è un Prefab)")]
+    [Header("Position in front of the Player (Prefab only)")]
     public bool posizionaDavantiAlPlayer = true;
     public float distanceInFront = 2.2f;
     public float lateralOffset = 1.2f;

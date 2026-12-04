@@ -19,27 +19,27 @@ public class MemoryMinigame : MonoBehaviour
         [TextArea(1, 3)] public string frase;
     }
 
-    [Header("Regole")]
+    [Header("Rules")]
     public int colonne = 4;
     public int righe = 3;
     public float tempoTotale = 120f;
     public float tempoErrore = 0.9f;
 
-    [Header("Retri Carte (Opzionali)")]
+    [Header("Card Backs (Optional)")]
     public Sprite spriteRoccia;          // Trascina qui lo sprite della roccia
     public Sprite spriteCespuglio;       // Trascina qui lo sprite del cespuglio
 
-    [Header("Sfondo")]
+    [Header("Background")]
     public Sprite immagineSfondo;
 
-    [Header("Animali (uno per coppia: 6 per la griglia 4x3)")]
+    [Header("Animals (one per pair: 6 for the 4x3 grid)")]
     public Animale[] animali;
 
-    [Header("Riferimenti")]
+    [Header("References")]
     public playercontroller player;
     public VitellinoRaccoglibile vitellino;
 
-    [Header("Eventi")]
+    [Header("Events")]
     public UnityEvent onVittoria;
     public UnityEvent onSconfitta;
 
@@ -82,18 +82,18 @@ public class MemoryMinigame : MonoBehaviour
     {
         return new Animale[]
         {
-            new Animale { nome = "Vitellino", colore = new Color(0.96f, 0.82f, 0.5f), vitellino = true,
-                frase = "Il vitellino! È debole, ma sta bene." },
-            new Animale { nome = "Marmotta", colore = new Color(0.68f, 0.52f, 0.36f),
-                frase = "La marmotta scappa: era lontana dalla sua tana, in cerca d'ombra." },
-            new Animale { nome = "Volpe", colore = new Color(0.92f, 0.5f, 0.2f),
-                frase = "La volpe scappa: è scesa fin qui perché in alto non trova più cibo." },
-            new Animale { nome = "Stambecco", colore = new Color(0.62f, 0.62f, 0.62f),
-                frase = "Lo stambecco scappa: sale sempre più su per fuggire il caldo." },
-            new Animale { nome = "Camoscio", colore = new Color(0.55f, 0.42f, 0.28f),
-                frase = "Il camoscio scappa: il suo pascolo è secco da settimane." },
-            new Animale { nome = "Aquila", colore = new Color(0.4f, 0.4f, 0.5f),
-                frase = "L'aquila vola via: le correnti non sono più quelle di una volta." },
+            new Animale { nome = "Calf", colore = new Color(0.96f, 0.82f, 0.5f), vitellino = true,
+                frase = "The calf! It is weak, but it is safe." },
+            new Animale { nome = "Marmot", colore = new Color(0.68f, 0.52f, 0.36f),
+                frase = "The marmot runs away: it was far from its den, looking for shade." },
+            new Animale { nome = "Fox", colore = new Color(0.92f, 0.5f, 0.2f),
+                frase = "The fox runs away: it came down here because it can no longer find food up high." },
+            new Animale { nome = "Ibex", colore = new Color(0.62f, 0.62f, 0.62f),
+                frase = "The ibex runs away: it keeps climbing higher to escape the heat." },
+            new Animale { nome = "Chamois", colore = new Color(0.55f, 0.42f, 0.28f),
+                frase = "The chamois runs away: its pasture has been dry for weeks." },
+            new Animale { nome = "Eagle", colore = new Color(0.4f, 0.4f, 0.5f),
+                frase = "The eagle flies away: the air currents are no longer what they used to be." },
         };
     }
 
@@ -108,7 +108,7 @@ public class MemoryMinigame : MonoBehaviour
         if (animali.Length * 2 != colonne * righe)
         {
             Debug.LogError("MemoryMinigame: servono " + (colonne * righe / 2) +
-                           " animali per una griglia " + colonne + "x" + righe);
+                           " animals for a " + colonne + "x" + righe + " grid");
             return;
         }
 
@@ -152,8 +152,8 @@ public class MemoryMinigame : MonoBehaviour
 
         btnRiprova.SetActive(false);
         btnEsci.SetActive(false);
-        titolo.text = "Chi si nasconde tra le rocce?";
-        messaggio.text = "Trova le coppie di animali. Da qualche parte c'è un vitellino smarrito...";
+        titolo.text = "Who is hiding among the rocks?";
+        messaggio.text = "Find the pairs of animals. Somewhere there is a lost calf...";
 
         canvasGO.SetActive(true);
 
@@ -271,8 +271,8 @@ public class MemoryMinigame : MonoBehaviour
     {
         attivo = false;
         a.sfondo.color = b.sfondo.color = new Color(0.6f, 0.95f, 0.6f);
-        titolo.text = "Trovato!";
-        messaggio.text = "Hai trovato il vitellino! Il caldo non l'ha piegato, per fortuna.";
+        titolo.text = "Found!";
+        messaggio.text = "You found the calf! Luckily, the heat did not defeat it.";
 
         yield return new WaitForSeconds(3f);
 
@@ -290,9 +290,9 @@ public class MemoryMinigame : MonoBehaviour
         StopAllCoroutines();
         bloccato = false;
 
-        titolo.text = "Il sole è troppo alto";
+        titolo.text = "The sun is too high";
         timerTesto.text = "0:00";
-        messaggio.text = "Il caldo ha disperso tutti gli animali. Vuoi riprovare?";
+        messaggio.text = "The heat has scattered all the animals. Do you want to try again?";
         btnRiprova.SetActive(true);
         btnEsci.SetActive(true);
     }
@@ -440,7 +440,7 @@ public class MemoryMinigame : MonoBehaviour
                 immagine = spr,
                 testo = t,
                 gruppo = cg,
-                retro = roccia ? "Roccia" : "Cespuglio",
+                retro = roccia ? "Rock" : "Bush",
                 retroColore = roccia ? new Color(0.45f, 0.45f, 0.47f) : new Color(0.62f, 0.6f, 0.3f),
                 retroSprite = roccia ? spriteRoccia : spriteCespuglio // Assegna lo sprite personalizzato al retro
             };
@@ -497,8 +497,8 @@ public class MemoryMinigame : MonoBehaviour
         timerTesto.fontStyle = FontStyle.Bold;
         messaggio = CreaTesto("Messaggio", pan, new Vector2(800, 60), new Vector2(0, -288), 22, TextAnchor.MiddleCenter, scuro);
 
-        btnRiprova = CreaBottone("Riprova", pan, "Riprova", new Vector2(-110, -240), Riprova);
-        btnEsci = CreaBottone("Esci", pan, "Esci", new Vector2(110, -240), Esci);
+        btnRiprova = CreaBottone("TryAgain", pan, "Try again", new Vector2(-110, -240), Riprova);
+        btnEsci = CreaBottone("Exit", pan, "Exit", new Vector2(110, -240), Esci);
 
         canvasGO.SetActive(false);
     }

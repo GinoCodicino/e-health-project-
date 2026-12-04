@@ -12,23 +12,23 @@ public class AlluvioneSpeakerC : MonoBehaviour
     [SerializeField] private Transform handLeft;
     [SerializeField] private Transform handRight;
 
-    [Header("Interlocutori (opzionali)")]
+    [Header("Other speakers (optional)")]
     [SerializeField] private Transform interlocutore1;
     [SerializeField] private Transform interlocutore2;
     [SerializeField] private bool invertForward = false;
 
-    [Header("Ciclo Parlata Asincrono (sfalsato rispetto a A e B)")]
+    [Header("Asynchronous Speaking Cycle (offset from A and B)")]
     [SerializeField] private float speakDuration = 3.1f;
     [SerializeField] private float listenDuration = 6.6f;
     [SerializeField] private float startPhaseOffset = 7.7f;
 
-    [Header("Gesti (Braccia conserte -> Indica verso nord)")]
+    [Header("Gestures (Folded arms -> Points north)")]
     [SerializeField] private Vector3 foldedArmsCenter = new Vector3(0f, 1.0f, 1.15f);
     [SerializeField] private Vector3 pointNorthHandPos = new Vector3(0.45f, 1.45f, 1.75f);
     [SerializeField] private Vector3 pointNorthArmEuler = new Vector3(-48f, 20f, -15f);
     [SerializeField] private float gestureAmplitude = 0.14f;
 
-    [Header("Postura & Tristezza")]
+    [Header("Posture & Sadness")]
     [SerializeField] private float sadLeanForward = 10f;
     [SerializeField] private float sadHeadPitch = 14f;
     [SerializeField] private float headShakeAngle = 15f;

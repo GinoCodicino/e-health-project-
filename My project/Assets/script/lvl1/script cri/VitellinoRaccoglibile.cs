@@ -3,11 +3,11 @@ using UnityEngine.InputSystem;
 
 public class VitellinoRaccoglibile : MonoBehaviour
 {
-    [Header("Riferimenti")]
+    [Header("References")]
     public Transform player;
     public Malgaro malgaro;
 
-    [Header("Interazione")]
+    [Header("Interaction")]
     public KeyCode tastoChiama = KeyCode.E;
     public KeyCode tastoConsegna = KeyCode.P;
     public float distanzaInterazione = 3.5f;
@@ -15,18 +15,18 @@ public class VitellinoRaccoglibile : MonoBehaviour
     public bool seguiSubitoAllaComparsa = false;
     public float distanzaConsegnaMalgaro = 5f;
 
-    [Header("Movimento Inseguimento")]
+    [Header("Following Movement")]
     public float velocitaCamminata = 4.2f;
     public float velocitaCorsa = 6.5f;
-    [Tooltip("Distanza a cui si ferma dietro al player.")]
+    [Tooltip("Distance at which the calf stops behind the player.")]
     public float distanzaStop = 2.2f;
     [Tooltip("Oltre questa distanza inizia a correre per raggiungerti.")]
     public float distanzaCorsa = 5.5f;
     public float velocitaRotazione = 8f;
-    [Tooltip("Correzione rotazione Y se il modello guarda di lato o indietro (es. 90, -90, 180).")]
+    [Tooltip("Y rotation correction if the model faces sideways or backwards (e.g. 90, -90, 180).")]
     public float orientamentoModello = 0f;
 
-    [Header("Animazione Passo Procedurale")]
+    [Header("Procedural Step Animation")]
     public float altezzaSaltelloPasso = 0.06f;
     public float frequenzaPasso = 10f;
 
@@ -233,7 +233,7 @@ public class VitellinoRaccoglibile : MonoBehaviour
                 GUIStyle s = new GUIStyle(GUI.skin.label) { fontSize = 22, alignment = TextAnchor.MiddleCenter };
                 s.normal.textColor = Color.white;
                 GUI.Label(new Rect(0, Screen.height * 0.75f, Screen.width, 40),
-                          "[" + tastoChiama + "] Chiama il vitellino", s);
+                          "[" + tastoChiama + "] Call the calf", s);
             }
         }
         else
@@ -243,12 +243,12 @@ public class VitellinoRaccoglibile : MonoBehaviour
                 GUIStyle s = new GUIStyle(GUI.skin.label) { fontSize = 22, alignment = TextAnchor.MiddleCenter };
                 s.normal.textColor = new Color(1f, 0.9f, 0.4f);
                 GUI.Label(new Rect(0, Screen.height * 0.70f, Screen.width, 40),
-                          "[" + tastoConsegna + "] Restituisci il vitellino al malgaro", s);
+                          "[" + tastoConsegna + "] Return the calf to the herdsman", s);
             }
 
             GUIStyle o = new GUIStyle(GUI.skin.label) { fontSize = 18 };
             o.normal.textColor = new Color(0.5f, 1f, 0.5f);
-            GUI.Label(new Rect(20, 50, 700, 30), "Il vitellino ti sta seguendo! Riportalo dal malgaro.", o);
+            GUI.Label(new Rect(20, 50, 700, 30), "The calf is following you! Bring it back to the herdsman.", o);
         }
     }
 }

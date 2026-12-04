@@ -22,7 +22,7 @@ public class InventoreAnimation : MonoBehaviour
     [SerializeField] private Transform handLeft;
     [SerializeField] private Transform handRight;
 
-    [Header("Stato Attuale (Testabile in Play Mode)")]
+    [Header("Current State (Testable in Play Mode)")]
     [SerializeField] private StatoInventore statoAttuale = StatoInventore.Lavorando;
     [SerializeField] private float transitionSpeed = 3.5f;
     [Tooltip("Check this if the model's front faces -Z instead of +Z.")]
@@ -44,14 +44,14 @@ public class InventoreAnimation : MonoBehaviour
     [Tooltip("Euler rotation of the right hand while gripping the saw.")]
     [SerializeField] private Vector3 sawGripEuler = new Vector3(-35f, 0f, -10f);
 
-    [Header("2. Gesticolare (Parlando con il Player)")]
+    [Header("2. Gesturing (Speaking to the Player)")]
     [SerializeField] private Vector3 talkHandsCenter = new Vector3(0f, 1.15f, 1.25f);
     [SerializeField] private float talkHandsGap = 1.1f;
     [SerializeField] private float gestureAmplitude = 0.18f;
     [SerializeField] private float gestureSpeed = 2.2f;
 
-    [Header("3. Indicare la Cesta")]
-    [Tooltip("Trascina qui l'oggetto (o un Empty) dove si trova la cesta per i tronchi.")]
+    [Header("3. Pointing at the Basket")]
+    [Tooltip("Drag the object (or an Empty) where the log basket is located here.")]
     [SerializeField] private Transform basketTarget;
     [SerializeField] private Vector3 pointingHandOffset = new Vector3(0.45f, 1.5f, 1.85f);
     [SerializeField] private Vector3 pointingArmEuler = new Vector3(-55f, 0f, -15f);

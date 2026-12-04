@@ -22,7 +22,7 @@ public class OldLadyAnimation : MonoBehaviour
     [SerializeField] private Transform handLeft;
     [SerializeField] private Transform handRight;
 
-    [Header("Stato Attuale (Testabile in Play Mode)")]
+    [Header("Current State (Testable in Play Mode)")]
     [SerializeField] private StatoAnziana statoAttuale = StatoAnziana.RiposoManiGiunte;
     [SerializeField] private float transitionSpeed = 2.5f;
     [Tooltip("Check this if the model's front faces -Z instead of +Z.")]
@@ -38,14 +38,14 @@ public class OldLadyAnimation : MonoBehaviour
     [SerializeField] private float breathing = 0.04f;
     [SerializeField] private float handTremor = 0.015f;
 
-    [Header("2. Braccia Aperte (Parlando)")]
+    [Header("2. Open Arms (Speaking)")]
     [SerializeField] private Vector3 talkHandsCenter = new Vector3(0f, 1.05f, 1.3f);
     [SerializeField] private float talkHandsGap = 1.25f;
     [SerializeField] private float armSwayAmplitude = 0.10f;
     [SerializeField] private float armSwaySpeed = 0.85f;
 
-    [Header("3. Indicare il Fiume")]
-    [Tooltip("Trascina qui un Empty GameObject posizionato nella direzione del fiume.")]
+    [Header("3. Pointing at the River")]
+    [Tooltip("Drag an Empty GameObject positioned in the direction of the river here.")]
     [SerializeField] private Transform riverTarget;
     [SerializeField] private Vector3 pointingHandOffset = new Vector3(0.45f, 1.45f, 1.8f);
     [SerializeField] private Vector3 pointingArmEuler = new Vector3(-50f, 0f, -15f);

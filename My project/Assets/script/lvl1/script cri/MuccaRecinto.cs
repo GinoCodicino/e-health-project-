@@ -15,7 +15,7 @@ public class MuccaRecinto : MonoBehaviour
         public float velocitaAnimazione = 1f;   // se i piedi scivolano, aggiusta questo o la velocità
     }
 
-    [Header("Area (se vuoto, cerca l'AreaRecinto nella scena)")]
+    [Header("Area (if empty, find AreaRecinto in the scene)")]
     public AreaRecinto area;
 
     [Header("Cosa fa")]
@@ -41,14 +41,14 @@ public class MuccaRecinto : MonoBehaviour
         animator = GetComponentInChildren<Animator>();
         if (animator == null)
         {
-            Debug.LogWarning("MuccaRecinto: nessun Animator trovato su " + name);
+            Debug.LogWarning("MuccaRecinto: no Animator found on " + name);
             enabled = false;
             return;
         }
 
         if (area == null) area = FindFirstObjectByType<AreaRecinto>();
         if (area == null || !area.Valido)
-            Debug.LogWarning("MuccaRecinto: manca un AreaRecinto con gli angoli assegnati. " + name + " si muoverà senza limiti.");
+            Debug.LogWarning("MuccaRecinto: no AreaRecinto with assigned corners. " + name + " will move without limits.");
 
         animator.applyRootMotion = false;
         quotaY = transform.position.y;
@@ -63,7 +63,7 @@ public class MuccaRecinto : MonoBehaviour
         RuntimeAnimatorController ctrl = animator.runtimeAnimatorController;
         if (ctrl == null)
         {
-            Debug.LogWarning("MuccaRecinto: l'Animator di " + name + " non ha un Controller.");
+                Debug.LogWarning("MuccaRecinto: the Animator on " + name + " has no Controller.");
             return;
         }
 
@@ -72,8 +72,8 @@ public class MuccaRecinto : MonoBehaviour
             string n = c.name.ToLower();
             bool serveLoop = n.Contains("idle") || n.Contains("walk") || n.Contains("run");
             if (serveLoop && !c.isLooping)
-                Debug.LogWarning("La clip '" + c.name + "' non è in loop: dopo pochi passi si ferma sull'ultima posa. " +
-                                 "Seleziona il file FBX, tab Animation, spunta Loop Time e premi Apply.");
+                Debug.LogWarning("The clip '" + c.name + "' is not looping: after a few steps it stops on the last pose. " +
+                                 "Select the FBX file, open the Animation tab, enable Loop Time and press Apply.");
         }
     }
 

@@ -6,7 +6,7 @@ public class Anziana : MonoBehaviour
     public playercontroller player;
     public PuntoTorrente punto;
     public OldLadyAnimation oldLadyAnimation;
-    public string nome = "La signora della baita";
+    public string nome = "The cabin lady";
     public KeyCode interactKey = KeyCode.E;
     public float interactDistance = 3f;
     [SerializeField] float orientamentoModello = 180f;
@@ -14,23 +14,23 @@ public class Anziana : MonoBehaviour
     [TextArea(2, 4)]
     public string[] dialogoIniziale = new string[]
     {
-        "Buongiorno, ragazzo. Non sei di queste parti, vero?",
-        "Vedi quel rigagnolo laggiù? Quando ero giovane era un torrente vero, largo e rumoroso. Scendeva dal ghiacciaio e non finiva mai.",
-        "Adesso il ghiacciaio si è ritirato, in alto, e l'acqua non arriva quasi più. Non ne ho abbastanza nemmeno per cucinare.",
-        "Se riesci a riempirmi questo secchio, te ne sarò grata. Ma attento alle rocce: scivolano, e l'acqua è poca e fangosa."
+        "Good morning, boy. You are not from around here, are you?",
+        "See that stream down there? When I was young, it was a real river, wide and noisy. It came down from the glacier and never ran dry.",
+        "Now the glacier has retreated uphill, and almost no water reaches us. I do not even have enough to cook.",
+        "If you can fill this bucket for me, I will be grateful. But be careful on the rocks: they are slippery, and the water is scarce and muddy."
     };
 
     [TextArea(2, 4)]
     public string[] dialogoPromemoria = new string[]
     {
-        "Il torrente è lì sotto. Scendi piano e non prendere il fango: quello non si beve."
+        "The stream is down there. Go down slowly and do not collect mud: it is not safe to drink."
     };
 
     [TextArea(2, 4)]
     public string[] dialogoFinale = new string[]
     {
-        "Acqua pulita... non ne vedevo così da tanto tempo.",
-        "Grazie, ragazzo. Una volta bastava allungare una mano per berne quanta ne volevi."
+        "Clean water... I have not seen water like this in a long time.",
+        "Thank you, boy. Once, all you had to do was reach out a hand to drink as much as you wanted."
     };
 
     string[] righeAttuali;
@@ -137,7 +137,7 @@ public class Anziana : MonoBehaviour
         if (oldLadyAnimation == null) return;
 
         string frase = righeAttuali[indice];
-        if (frase.Contains("rigagnolo laggiù") || frase.Contains("Il torrente è lì sotto"))
+        if (frase.Contains("stream down there") || frase.Contains("The stream is down there"))
         {
             oldLadyAnimation.PointAtRiver();
         }
@@ -177,21 +177,21 @@ public class Anziana : MonoBehaviour
 
             GUIStyle hint = new GUIStyle(GUI.skin.label) { fontSize = 14, alignment = TextAnchor.LowerRight };
             hint.normal.textColor = new Color(1, 1, 1, 0.6f);
-            GUI.Label(new Rect(x, y, w - 15, h - 8), "[" + interactKey + "] continua", hint);
+            GUI.Label(new Rect(x, y, w - 15, h - 8), "[" + interactKey + "] continue", hint);
         }
         else if (InRange())
         {
             GUIStyle s = new GUIStyle(GUI.skin.label) { fontSize = 22, alignment = TextAnchor.MiddleCenter };
             s.normal.textColor = Color.white;
             GUI.Label(new Rect(0, Screen.height * 0.75f, Screen.width, 40),
-                      "[" + interactKey + "] Parla con " + nome, s);
+                      "[" + interactKey + "] Talk to " + nome, s);
         }
+
+        if (parlando) return;
 
         if (haParlato && punto != null && !punto.completato)
         {
-            GUIStyle o = new GUIStyle(GUI.skin.label) { fontSize = 18 };
-            o.normal.textColor = new Color(1f, 0.85f, 0.4f);
-            GUI.Label(new Rect(20, 20, 700, 30), "Obiettivo: raccogli l'acqua dal torrente", o);
+            GUI.Box(new Rect(20, 20, 420, 58), "OBJECTIVE: Collect water from the stream");
         }
     }
 }

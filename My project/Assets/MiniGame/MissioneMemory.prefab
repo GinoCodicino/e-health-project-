@@ -129,23 +129,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Malgaro
   player: {fileID: 0}
   punto: {fileID: 0}
-  nome: Il malgaro
+  nome: The herdsman
   interactKey: 101
   interactDistance: 3
   dialogoIniziale:
-  - Ah, un escursionista! Meno male, ho bisogno di una mano.
-  - "Guarda questi pascoli: ai tempi di mio padre erano verdi fino al torrente. Adesso
-    \xE8 tutto giallo e secco."
-  - Le mucche si sono sparpagliate in cerca d'erba, fin sopra le rocce.
-  - "E un vitellino \xE8 rimasto indietro, troppo debole per seguire le altre."
-  - "Lo sento muggire da qualche parte, tra le rocce e i cespugli lass\xF9. Puoi
-    cercarlo?"
+  - Ah, a hiker! Thank goodness, I need a hand.
+  - "Look at these pastures: in my father's day they were green all the way to the
+    stream. Now everything is yellow and dry."
+  - The cows have scattered in search of grass, all the way up among the rocks.
+  - "And one calf was left behind, too weak to follow the others."
+  - "I can hear it mooing somewhere among the rocks and bushes up there. Can you
+    look for it?"
   dialogoPromemoria:
-  - "Il vitellino \xE8 tra le rocce e i cespugli, in alto. Sbrigati: con questo caldo
-    non resiste molto."
+  - "The calf is among the rocks and bushes, up high. Hurry: it will not last long
+    in this heat."
   dialogoFinale:
-  - Il mio vitellino! Grazie, ragazzo.
-  - "Una volta il caldo cos\xEC non c'era nemmeno a luglio..."
+  - My calf! Thank you, boy.
+  - "Once, it was not even this hot in July..."
 --- !u!1 &1840286199936639345
 GameObject:
   m_ObjectHideFlags: 0

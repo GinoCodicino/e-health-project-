@@ -12,26 +12,26 @@ public class AlluvioneSpeakerA : MonoBehaviour
     [SerializeField] private Transform handLeft;
     [SerializeField] private Transform handRight;
 
-    [Header("Interlocutori (opzionali, per girare lo sguardo tra loro)")]
+    [Header("Other speakers (optional, to look between them)")]
     [SerializeField] private Transform interlocutore1;
     [SerializeField] private Transform interlocutore2;
     [SerializeField] private bool invertForward = false;
 
-    [Header("Ciclo Parlata Asincrono")]
-    [Tooltip("Durata della fase in cui parla e gesticola.")]
+    [Header("Asynchronous Speaking Cycle")]
+    [Tooltip("Duration of the phase in which the speaker talks and gestures.")]
     [SerializeField] private float speakDuration = 4.2f;
-    [Tooltip("Durata della fase in cui ascolta e scuote la testa.")]
+    [Tooltip("Duration of the phase in which the speaker listens and shakes their head.")]
     [SerializeField] private float listenDuration = 5.5f;
-    [Tooltip("Sfasamento iniziale (secondi) per non sincronizzarsi con gli altri NPC.")]
+    [Tooltip("Initial offset (seconds) to avoid synchronizing with the other NPCs.")]
     [SerializeField] private float startPhaseOffset = 0.0f;
 
-    [Header("Gesti Braccia (Parlando)")]
+    [Header("Arm Gestures (Speaking)")]
     [SerializeField] private Vector3 talkHandsCenter = new Vector3(0f, 1.15f, 1.35f);
     [SerializeField] private float talkHandsGap = 1.15f;
     [SerializeField] private float gestureAmplitude = 0.22f;
     [SerializeField] private float gestureSpeed = 2.1f;
 
-    [Header("Postura & Tristezza")]
+    [Header("Posture & Sadness")]
     [SerializeField] private float sadLeanForward = 9f;
     [SerializeField] private float sadHeadPitch = 11f;
     [SerializeField] private float headShakeAngle = 14f;

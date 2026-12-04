@@ -6,7 +6,7 @@ public class PuntoTorrente : MonoBehaviour
     public QTEAcqua minigioco;
     public KeyCode interactKey = KeyCode.E;
     public float interactDistance = 3.5f;
-    public string testo = "Scendi sulle rocce e raccogli l'acqua";
+    public string testo = "Go down to the rocks and collect the water";
 
     [HideInInspector] public bool abilitato = false;   // lo attiva l'anziana
     [HideInInspector] public bool completato = false;

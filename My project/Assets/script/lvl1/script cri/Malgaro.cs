@@ -7,7 +7,7 @@ public class Malgaro : MonoBehaviour
     public PuntoMinigioco punto;     // trascina qui l'oggetto con PuntoMinigioco
     public MalgaroAnimation malgaroAnimation;
     public VitellinoRaccoglibile vitellino;
-    public string nome = "Il malgaro";
+    public string nome = "The herdsman";
     public KeyCode interactKey = KeyCode.E;
     public float interactDistance = 3f;
     [SerializeField] float orientamentoModello = 0f;
@@ -15,24 +15,24 @@ public class Malgaro : MonoBehaviour
     [TextArea(2, 4)]
     public string[] dialogoIniziale = new string[]
     {
-        "Ah, un escursionista! Meno male, ho bisogno di una mano.",
-        "Guarda questi pascoli: ai tempi di mio padre erano verdi fino al torrente. Adesso è tutto giallo e secco.",
-        "Le mucche si sono sparpagliate in cerca d'erba, fin sopra le rocce.",
-        "E un vitellino è rimasto indietro, troppo debole per seguire le altre.",
-        "Lo sento muggire da qualche parte, tra le rocce e i cespugli lassù. Puoi cercarlo?"
+        "Ah, a hiker! Thank goodness, I need a hand.",
+        "Look at these pastures: in my father's day they were green all the way to the stream. Now everything is yellow and dry.",
+        "The cows have scattered in search of grass, all the way up among the rocks.",
+        "And one calf was left behind, too weak to follow the others.",
+        "I can hear it mooing somewhere among the rocks and bushes up there. Can you look for it?"
     };
 
     [TextArea(2, 4)]
     public string[] dialogoPromemoria = new string[]
     {
-        "Il vitellino è tra le rocce e i cespugli, in alto. Sbrigati: con questo caldo non resiste molto."
+        "The calf is among the rocks and bushes, up high. Hurry: it will not last long in this heat."
     };
 
     [TextArea(2, 4)]
     public string[] dialogoFinale = new string[]
     {
-        "Il mio vitellino! Grazie, ragazzo.",
-        "Una volta il caldo così non c'era nemmeno a luglio..."
+        "My calf! Thank you, boy.",
+        "Once, it was not even this hot in July..."
     };
 
     string[] righeAttuali;
@@ -160,7 +160,7 @@ public class Malgaro : MonoBehaviour
     {
         if (malgaroAnimation == null) return;
 
-        if (righeAttuali[indice].Contains("tra le rocce e i cespugli"))
+        if (righeAttuali[indice].Contains("among the rocks and bushes"))
         {
             staPuntando = true;
             malgaroAnimation.PointAtCalf();
@@ -202,28 +202,27 @@ public class Malgaro : MonoBehaviour
 
             GUIStyle hint = new GUIStyle(GUI.skin.label) { fontSize = 14, alignment = TextAnchor.LowerRight };
             hint.normal.textColor = new Color(1, 1, 1, 0.6f);
-            GUI.Label(new Rect(x, y, w - 15, h - 8), "[" + interactKey + "] continua", hint);
+            GUI.Label(new Rect(x, y, w - 15, h - 8), "[" + interactKey + "] continue", hint);
         }
         else if (InRange())
         {
             GUIStyle s = new GUIStyle(GUI.skin.label) { fontSize = 22, alignment = TextAnchor.MiddleCenter };
             s.normal.textColor = Color.white;
             GUI.Label(new Rect(0, Screen.height * 0.75f, Screen.width, 40),
-                      "[" + interactKey + "] Parla con " + nome, s);
+                      "[" + interactKey + "] Talk to " + nome, s);
         }
+
+        if (parlando) return;
 
         if (haParlato && punto != null)
         {
-            GUIStyle o = new GUIStyle(GUI.skin.label) { fontSize = 18 };
-            o.normal.textColor = new Color(1f, 0.85f, 0.4f);
-
             if (!punto.completato)
             {
-                GUI.Label(new Rect(20, 20, 700, 30), "Obiettivo: trova il vitellino tra le rocce", o);
+                GUI.Box(new Rect(20, 20, 420, 58), "OBJECTIVE: Find the calf among the rocks");
             }
             else if (vitellino != null && !vitellino.consegnato)
             {
-                GUI.Label(new Rect(20, 20, 700, 30), "Obiettivo: riporta il vitellino dal malgaro", o);
+                GUI.Box(new Rect(20, 20, 420, 58), "OBJECTIVE: Bring the calf back to the herdsman");
             }
         }
     }

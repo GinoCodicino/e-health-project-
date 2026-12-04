@@ -11,7 +11,7 @@ public class Inventore : MonoBehaviour
     public GameObject rifugioFinale;   // catasta 3D nascosta all'inizio (facoltativa)
 
     [Header("Interazione")]
-    public string nome = "L'inventore";
+    public string nome = "The inventor";
     public KeyCode interactKey = KeyCode.E;
     public float interactDistance = 3f;
 
@@ -19,32 +19,32 @@ public class Inventore : MonoBehaviour
     [TextArea(2, 4)]
     public string[] dialogoIniziale = new string[]
     {
-        "Ehi, tu! Hai due mani libere? Perfetto, mi serve una mano.",
-        "Mi chiamano l'inventore del bosco, ma da bambino ero solo uno che passava i pomeriggi qui a contare le specie: scoiattoli, picchi, ghiri... ogni settimana ne scoprivo una nuova.",
-        "Poi gli alberi hanno cominciato a seccarsi o a sparire, per il caldo e per i tagli. E gli animali se ne sono andati più in alto, più lontano.",
-        "Così ho inventato lo scuotirami: fa cadere i rami secchi, quelli che agli alberi non servono più. Con quelli costruisco mini-rifugi: cataste di legno che fanno ombra e tana.",
-        "Tu prendi i legnetti con la cesta. Attento alle pigne, però: sono dure e non servono. Con dodici legnetti il rifugio sta in piedi."
+        "Hey, you! Do you have two free hands? Perfect, I need a hand.",
+        "They call me the inventor of the forest, but as a child I was just someone who spent his afternoons here counting species: squirrels, woodpeckers, dormice... every week I discovered a new one.",
+        "Then the trees started drying out or disappearing because of the heat and logging. And the animals moved higher, farther away.",
+        "So I invented the branch shaker: it makes dry branches fall, the ones the trees no longer need. I use them to build small shelters: wood piles that provide shade and a den.",
+        "You collect the sticks with the basket. Watch out for pinecones, though: they are hard and not useful. With twelve sticks, the shelter will stand."
     };
 
     [TextArea(2, 4)]
     public string[] dialogoPromemoria = new string[]
     {
-        "Muovi la cesta con le frecce, prendi i legnetti e lascia perdere le pigne. Dodici e il rifugio è pronto."
+        "Move the basket with the arrow keys, collect the sticks and leave the pinecones alone. Twelve and the shelter is ready."
     };
 
     [TextArea(2, 4)]
     public string[] dialogoFinale = new string[]
     {
-        "Dodici legnetti! Guarda, il rifugio sta in piedi.",
-        "Qui sotto troveranno ombra nelle ore calde e una tana per l'inverno: ricci, ghiri, magari qualche uccello.",
-        "Non basta un rifugio per salvare un bosco, ma ogni catasta è un posto dove la fauna può tornare.",
-        "Sai, mi ricordi qualcuno: un escursionista con uno zaino enorme che incontrai da bambino. Mi disse di non smettere mai di guardare. Aveva ragione."
+        "Twelve sticks! Look, the shelter is standing.",
+        "Down here they will find shade during the hot hours and a den for winter: hedgehogs, dormice, maybe a few birds.",
+        "One shelter is not enough to save a forest, but every wood pile is a place where wildlife can return.",
+        "You know, you remind me of someone: a hiker with a huge backpack whom I met as a child. He told me never to stop looking. He was right."
     };
 
     [TextArea(2, 4)]
     public string[] dialogoPostMissione = new string[]
     {
-        "Grazie ancora. Ora vado a cercare altri rami: i rifugi non si costruiscono da soli."
+        "Thank you again. Now I will look for more branches: shelters do not build themselves."
     };
 
     [Header("Eventi")]
@@ -173,7 +173,7 @@ public class Inventore : MonoBehaviour
     {
         if (inventoreAnimation == null) return;
 
-        if (righeAttuali[indice].Contains("cesta"))
+        if (righeAttuali[indice].Contains("basket"))
         {
             inventoreAnimation.PointAtBasket();
         }
@@ -214,21 +214,21 @@ public class Inventore : MonoBehaviour
 
             GUIStyle hint = new GUIStyle(GUI.skin.label) { fontSize = 14, alignment = TextAnchor.LowerRight };
             hint.normal.textColor = new Color(1, 1, 1, 0.6f);
-            GUI.Label(new Rect(x, y, w - 15, h - 8), "[" + interactKey + "] continua", hint);
+            GUI.Label(new Rect(x, y, w - 15, h - 8), "[" + interactKey + "] continue", hint);
         }
         else if (InRange())
         {
             GUIStyle s = new GUIStyle(GUI.skin.label) { fontSize = 22, alignment = TextAnchor.MiddleCenter };
             s.normal.textColor = Color.white;
             GUI.Label(new Rect(0, Screen.height * 0.75f, Screen.width, 40),
-                      "[" + interactKey + "] Parla con " + nome, s);
+                      "[" + interactKey + "] Talk to " + nome, s);
         }
+
+        if (parlando) return;
 
         if (stato == Stato.InCorso)
         {
-            GUIStyle o = new GUIStyle(GUI.skin.label) { fontSize = 18 };
-            o.normal.textColor = new Color(1f, 0.85f, 0.4f);
-            GUI.Label(new Rect(20, 20, 700, 30), "Obiettivo: aiuta l'inventore a raccogliere i legnetti", o);
+            GUI.Box(new Rect(20, 20, 420, 58), "OBJECTIVE: Help the inventor collect the sticks");
         }
     }
 }

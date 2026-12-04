@@ -89,9 +89,9 @@ public class LaneClimber : MonoBehaviour
         int laneChange = input.ReadLaneChange();
         if (laneChange != 0) Push(laneChange);
 
-        // Slide toward the target lane.
+        // Slide toward the target lane (slower on wet rock).
         Vector3 p = transform.position;
-        p.x = Mathf.MoveTowards(p.x, LaneX(Lane), laneSwitchSpeed * dt);
+        p.x = Mathf.MoveTowards(p.x, LaneX(Lane), laneSwitchSpeed * weather.Current.laneSwitchMultiplier * dt);
 
         // Knockback (hit, slip) > stunned > normal climb.
         if (dropRemaining > 0f)

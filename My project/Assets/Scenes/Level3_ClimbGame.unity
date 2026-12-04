@@ -499,6 +499,7 @@ MonoBehaviour:
     rain: 0
     drainMultiplier: 1
     climbSpeedMultiplier: 1
+    laneSwitchMultiplier: 1
     rockRate: 0.25
     gustRate: 0
     lightningRate: 0
@@ -513,6 +514,7 @@ MonoBehaviour:
     rain: 0
     drainMultiplier: 1.1
     climbSpeedMultiplier: 1
+    laneSwitchMultiplier: 1
     rockRate: 0.3
     gustRate: 0.25
     lightningRate: 0
@@ -525,13 +527,14 @@ MonoBehaviour:
     fog: {r: 0.42, g: 0.38, b: 0.44, a: 1}
     stars: 0.15
     rain: 1
-    drainMultiplier: 1.3
-    climbSpeedMultiplier: 0.85
-    rockRate: 0.35
-    gustRate: 0.1
+    drainMultiplier: 1.6
+    climbSpeedMultiplier: 0.8
+    laneSwitchMultiplier: 0.55
+    rockRate: 0.6
+    gustRate: 0.3
     lightningRate: 0
-    wetChance: 0.35
-    waterChance: 0.18
+    wetChance: 0.55
+    waterChance: 0.1
   - name: Storm
     startHeight: 90
     sky: {r: 0.26, g: 0.23, b: 0.31, a: 1}
@@ -539,13 +542,14 @@ MonoBehaviour:
     fog: {r: 0.22, g: 0.21, b: 0.27, a: 1}
     stars: 0
     rain: 1
-    drainMultiplier: 1.5
+    drainMultiplier: 1.8
     climbSpeedMultiplier: 0.8
-    rockRate: 0.4
-    gustRate: 0.3
+    laneSwitchMultiplier: 0.5
+    rockRate: 0.65
+    gustRate: 0.35
     lightningRate: 0.4
-    wetChance: 0.3
-    waterChance: 0.2
+    wetChance: 0.5
+    waterChance: 0.12
 --- !u!114 &683794978
 MonoBehaviour:
   m_ObjectHideFlags: 0

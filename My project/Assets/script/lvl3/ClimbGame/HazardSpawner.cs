@@ -11,7 +11,7 @@ public class HazardVisuals
     public GameObject[] rocks;
     [Tooltip("3D water bottle that restores stamina.")]
     public GameObject water;
-    [Tooltip("3D warning shown before a rock falls.")]
+    [Tooltip("3D danger sign shown before a rock falls (empty = Resources/ClimbGame/DangerSign).")]
     public GameObject warning;
     [Tooltip("3D slippery patch (e.g. snow, ice), stuck to the wall.")]
     public GameObject wet;
@@ -40,6 +40,11 @@ public class HazardSpawner : MonoBehaviour
 
     /// <summary>The gust in progress (only one at a time), null if none.</summary>
     public GustHazard ActiveGust { get; private set; }
+
+    private void Awake()
+    {
+        if (visuals.warning == null) visuals.warning = Resources.Load<GameObject>("ClimbGame/DangerSign");
+    }
 
     private readonly List<Hazard> hazards = new List<Hazard>();
     private float nextSliceY, rockTimer, lightningTimer, gustTimer;

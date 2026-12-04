@@ -70,12 +70,14 @@ def without_thinking(generation, input_text, **parameters):
     return generation.generate(input_text + NO_THINK, **parameters)
 
 
-def clean_answer(text):
-    """Keep the answer only: no reasoning left, no surrounding quotes, no 'Answer:' label, no empty lines."""
+def clean_answer(text, name=None):
+    """Keep the answer only: no reasoning left, no surrounding quotes, no 'Answer:' or '<name>:' label, no empty lines.
+    name: the persona's full name, its first name is removed too."""
     if "<think>" in text:
         text = text.split("</think>")[-1] if "</think>" in text else ""  # a reasoning cut before its end: no answer
     text = text.strip().strip('"“”').strip()
-    text = re.sub(r"^(Your answer|Answer|Ethan Brooks|Ethan|Chloe Bennett|Chloe|Rachel Morgan|Rachel)\s*:\s*", "", text, flags=re.IGNORECASE)
+    labels = ["Your answer", "Answer"] + ([re.escape(name), re.escape(name.split()[0])] if name else [])
+    text = re.sub(rf"^({'|'.join(labels)})\s*:\s*", "", text, flags=re.IGNORECASE)
     return " ".join(line.strip() for line in text.splitlines() if line.strip())
 
 
@@ -118,7 +120,7 @@ class PersonaInterview(Writer):
                 question.id, number, self.answers_per_question, question.text,
             )
             input_text, answer = self.generate(question)
-            records.append(GenerationRecord(id=f"{question.id}-A{number}", source=question.id, text=clean_answer(answer), prompt=input_text))
+            records.append(GenerationRecord(id=f"{question.id}-A{number}", source=question.id, text=clean_answer(answer, self.generation.persona.data.get("name")), prompt=input_text))
         return records
 
     def run(self, questions):

@@ -28359,7 +28359,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7507540376479884646, guid: ef6100581f1565a4abd039e5408f2acf, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 8.3
+      value: 8.7
       objectReference: {fileID: 0}
     - target: {fileID: 7507540376479884646, guid: ef6100581f1565a4abd039e5408f2acf, type: 3}
       propertyPath: m_LocalPosition.z
@@ -28368,7 +28368,7 @@ PrefabInstance:
     - target: {fileID: 8681542527949708809, guid: ef6100581f1565a4abd039e5408f2acf, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: f0e9086a1ce354f54964b72e0960fe9e, type: 2}
+      objectReference: {fileID: 2100000, guid: 2b258e4ece797474fa22f4079a3d7142, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -593253,6 +593253,63 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4139106139060008, guid: 466b25bc352254d2db0721c284cb5ad3, type: 3}
   m_PrefabInstance: {fileID: 1323372739}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1323564794
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1323564796}
+  - component: {fileID: 1323564795}
+  m_Layer: 0
+  m_Name: RiverAudio_Level02
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1323564795
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1323564794}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a43584ae0214a40cb90f8038a0a930d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Level02RiverAudio
+  player: {fileID: 1773431040}
+  terrain: {fileID: 1034689889}
+  waterRoot: {fileID: 61889296}
+  additionalWaterRoots: []
+  maximumVolume: 0.35
+  fullVolumeDistance: 3
+  audibleDistance: 40
+  fadeSeconds: 0.65
+  minimumWaterDepth: 0.25
+  riverClip: {fileID: 8300000, guid: 0cfe9f8ef9453464998e06803560cdda, type: 3}
+  directionality: 0.35
+  distanceToWater: -1
+  currentVolume: 0
+--- !u!4 &1323564796
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1323564794}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 107.53272, y: -0.82677, z: -9.33092}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1323580919
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -687581,7 +687638,7 @@ MonoBehaviour:
   bridgeCondition: {fileID: 1157329192}
   encounterPoint: {fileID: 581678107}
   ranger: {fileID: 1771162439}
-  testStartFromMiaEncounter: 1
+  testStartFromMiaEncounter: 0
   deerPoint: {fileID: 1157609716}
   deerView: {fileID: 2091387425}
   dialogueDistance: 1.9
@@ -965690,3 +965747,4 @@ SceneRoots:
   - {fileID: 1174916308}
   - {fileID: 1075066642}
   - {fileID: 1922007478}
+  - {fileID: 1323564796}

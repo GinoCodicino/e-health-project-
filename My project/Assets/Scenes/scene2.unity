@@ -863578,6 +863578,56 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3356751432537613521, guid: ffbddc4ef9676cc419e81e06aaa836d8, type: 3}
   m_PrefabInstance: {fileID: 1921679171}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1922007477
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1922007478}
+  - component: {fileID: 1922007479}
+  m_Layer: 0
+  m_Name: DialogueStyle_Level02
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1922007478
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1922007477}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 189.13673, y: 0.25058, z: -7.64256}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1922007479
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1922007477}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f1d6ae49d9b24ddd9ead5bcac8770d5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Level02DialogueStyle
+  panelColor: {r: 0.025, g: 0.065, b: 0.04, a: 0.85}
+  buttonColor: {r: 0.2, g: 0.35, b: 0.23, a: 1}
+  npcColor: {r: 1, g: 0.85, b: 0.4, a: 1}
+  playerColor: {r: 0.62, g: 0.9, b: 0.62, a: 1}
+  textColor: {r: 1, g: 1, b: 1, a: 1}
+  showPlayerName: 1
 --- !u!1 &1922168628
 GameObject:
   m_ObjectHideFlags: 0
@@ -965588,3 +965638,4 @@ SceneRoots:
   - {fileID: 441260376}
   - {fileID: 1174916308}
   - {fileID: 1075066642}
+  - {fileID: 1922007478}

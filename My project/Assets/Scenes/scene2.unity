@@ -221922,7 +221922,10 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1852189368730551282, guid: 93d682f597353db418c0de0de89bf5fb, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1252274053}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1368985187995670856, guid: 93d682f597353db418c0de0de89bf5fb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1893533869}
   m_SourcePrefab: {fileID: 100100000, guid: 93d682f597353db418c0de0de89bf5fb, type: 3}
 --- !u!4 &503197227 stripped
 Transform:
@@ -687320,7 +687323,7 @@ MonoBehaviour:
   bridgeCondition: {fileID: 1157329192}
   encounterPoint: {fileID: 581678107}
   ranger: {fileID: 1771162439}
-  testStartFromMiaEncounter: 1
+  testStartFromMiaEncounter: 0
   deerPoint: {fileID: 1157609716}
   deerView: {fileID: 2091387425}
   dialogueDistance: 1.9
@@ -702505,6 +702508,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 400000, guid: 9349785ca3dfe47e08150982c8c015df, type: 3}
   m_PrefabInstance: {fileID: 1574962062}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1575077965
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1575077966}
+  m_Layer: 0
+  m_Name: Rowan_Grip
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1575077966
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1575077965}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.00027971587, y: 0.3608912, z: 0.0042024716}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1173824733}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1575242992
 GameObject:
   m_ObjectHideFlags: 0
@@ -795375,7 +795409,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: d5ad072c28129aa409092fa8ee034c8e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1575077966}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d5ad072c28129aa409092fa8ee034c8e, type: 3}
 --- !u!1 &1771381415
@@ -849041,6 +849078,39 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1893511278}
   m_Mesh: {fileID: 4300002, guid: 48555b4ecd61e46c28d573d69c5a7729, type: 3}
+--- !u!1 &1893533868 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1368985187995670856, guid: 93d682f597353db418c0de0de89bf5fb, type: 3}
+  m_PrefabInstance: {fileID: 503197226}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1893533869
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1893533868}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bfe7fb7a66d54179864f7b1ebf4a6ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RowanWoodcutMotion
+  axe: {fileID: 1173824733}
+  hand: {fileID: 0}
+  bridgeQuest: {fileID: 1157329193}
+  gripPoint: {fileID: 1575077966}
+  gripOffsetLocal: {x: -0.08, y: 0, z: 0}
+  handGripOffset: {x: 0, y: 0, z: 0}
+  gripHeight: 0.48
+  cycleSeconds: 2.8
+  liftHeight: 0.55
+  forwardReach: 0.38
+  swingAngle: 72
+  liftAngle: 35
+  pauseForDialogueAndGame: 1
+  dialogueGestures: 1
+  freeHandGesture: 0.17
+  headNodDegrees: 7
 --- !u!1 &1893937545
 GameObject:
   m_ObjectHideFlags: 0

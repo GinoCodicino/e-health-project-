@@ -46,6 +46,10 @@ public sealed class Level02VegetationWind : MonoBehaviour
     private readonly List<Plant> plants = new List<Plant>();
     private readonly List<SavedRenderer> originals = new List<SavedRenderer>();
     private readonly List<SavedLod> lods = new List<SavedLod>();
+    private readonly List<Transform> pendingGrass = new List<Transform>();
+    [Header("Erba decorativa aggiuntiva")]
+    [Min(10f)] [SerializeField] private float distanzaErbaExtra = 90f;
+    private float nextGrassScan;
     private bool started;
 
     private void Start()
@@ -90,7 +94,115 @@ public sealed class Level02VegetationWind : MonoBehaviour
             }
         }
 
-        Debug.Log($"[Vento livello 2] {plants.Count} piante, {originals.Count} renderer, materiali ORIGINALI conservati.", this);
+        int generatedCount = plants.Count;
+
+        // The original scene also contains individually placed trees outside
+        // Bosco_Generato, in Environment/Alberi and Environment/environment*.
+        // Only accept actual tree names in these containers; leave props, rocks,
+        // terrain and quest objects alone.
+        foreach (Transform group in groups)
+        {
+            if (group.parent != environment) continue;
+            bool treesOnly = group.name == "Alberi";
+            bool mixed = group.name.Equals("environment", StringComparison.OrdinalIgnoreCase)
+                || group.name.StartsWith("environment (", StringComparison.OrdinalIgnoreCase);
+            if (!treesOnly && !mixed) continue;
+
+            foreach (Transform plant in group)
+            {
+                if (!plant.gameObject.activeInHierarchy) continue;
+                if (!IsTreeName(plant.name)) continue;
+                int type = plant.name.IndexOf("OldTree", StringComparison.OrdinalIgnoreCase) >= 0 ? 2 : 0;
+                AddPlant(plant, type);
+            }
+        }
+
+        int extraTrees = plants.Count - generatedCount;
+        CollectExtraGrass(groups);
+        Debug.Log($"[Vento livello 2] {plants.Count} piante ({extraTrees} alberi extra), {pendingGrass.Count} ciuffi extra da animare vicino al giocatore; materiali ORIGINALI conservati.", this);
+    }
+
+    private void CollectExtraGrass(Transform[] groups)
+    {
+        // Only known decorative grass containers, never Sassi_Fondo or quest props.
+        // A candidate is a complete plant root, not its child mesh or LOD.
+        foreach (Transform group in groups)
+        {
+            bool mixed = IsMixedEnvironment(group);
+            bool nestedGrass = group.name.Equals("grass", StringComparison.OrdinalIgnoreCase)
+                && IsMixedEnvironment(group.parent);
+            bool riverGrass = group.name == "Erba_Riva" && group.parent != null
+                && group.parent.name == "Fiume_Dettagli_Generati";
+            bool generatedGround = group.name == "Ground_Generati" && group.parent != null
+                && group.parent.name == "Bosco_Generato";
+            bool directGrass = group.name == "Erba" && group.parent == environment;
+            if (!mixed && !nestedGrass && !riverGrass && !generatedGround && !directGrass) continue;
+            foreach (Transform child in group)
+                if (IsGrassName(child.name)) pendingGrass.Add(child);
+        }
+
+        // Decorative grass around Peter's cabin lives outside Environment.
+        GameObject[] sceneRoots = gameObject.scene.GetRootGameObjects();
+        foreach (GameObject sceneRoot in sceneRoots)
+        {
+            if (sceneRoot.name != "game1_funghi") continue;
+            foreach (Transform group in sceneRoot.GetComponentsInChildren<Transform>(true))
+            {
+                if (group.name != "Erba_Sparsa" || group.parent == null
+                    || group.parent.name != "IngressoBaita_Generated") continue;
+                foreach (Transform child in group)
+                    if (child.name.StartsWith("Ciuffo_Erba", StringComparison.OrdinalIgnoreCase))
+                        pendingGrass.Add(child);
+            }
+        }
+        nextGrassScan = 0f;
+    }
+
+    private bool IsMixedEnvironment(Transform group)
+    {
+        return group != null && group.parent == environment
+            && (group.name.Equals("environment", StringComparison.OrdinalIgnoreCase)
+                || group.name.StartsWith("environment (", StringComparison.OrdinalIgnoreCase));
+    }
+
+    private static bool IsGrassName(string name)
+    {
+        return (name.StartsWith("Grass_", StringComparison.OrdinalIgnoreCase)
+            || name.StartsWith("Grass ", StringComparison.OrdinalIgnoreCase)
+            || name.StartsWith("Erba_", StringComparison.OrdinalIgnoreCase))
+            && name.IndexOf("LOD", StringComparison.OrdinalIgnoreCase) < 0;
+    }
+
+    private void PrepareNearbyGrass(Camera camera)
+    {
+        if (camera == null || pendingGrass.Count == 0 || Time.unscaledTime < nextGrassScan) return;
+        nextGrassScan = Time.unscaledTime + .15f;
+        float range = Mathf.Min(distanzaErbaExtra, distanzaAnimazione);
+        float squaredRange = range * range;
+        int budget = 40;
+        for (int i = pendingGrass.Count - 1; i >= 0 && budget > 0; i--)
+        {
+            Transform child = pendingGrass[i];
+            if (child == null)
+            {
+                pendingGrass.RemoveAt(i);
+                continue;
+            }
+            if (!child.gameObject.activeInHierarchy
+                || (child.position - camera.transform.position).sqrMagnitude > squaredRange) continue;
+            // Remove in O(1); this plant is prepared only once.
+            pendingGrass[i] = pendingGrass[pendingGrass.Count - 1];
+            pendingGrass.RemoveAt(pendingGrass.Count - 1);
+            AddPlant(child, 1);
+            budget--;
+        }
+    }
+
+    private static bool IsTreeName(string name)
+    {
+        return name.StartsWith("Tree", StringComparison.OrdinalIgnoreCase)
+            || name.StartsWith("Pine", StringComparison.OrdinalIgnoreCase)
+            || name.StartsWith("OldTree", StringComparison.OrdinalIgnoreCase);
     }
 
     private void AddPlant(Transform root, int type)
@@ -225,6 +337,8 @@ public sealed class Level02VegetationWind : MonoBehaviour
 
     private void LateUpdate()
     {
+        Camera camera = Camera.main;
+        PrepareNearbyGrass(camera);
         WindSystem wind = WindSystem.Instance;
         if (wind == null) return;
 
@@ -233,7 +347,6 @@ public sealed class Level02VegetationWind : MonoBehaviour
         float strength = Mathf.Max(0f, wind.Strength);
         Vector3 worldAxis = Vector3.Cross(Vector3.up, direction).normalized;
         float time = Time.time;
-        Camera camera = Camera.main;
         float maxDistanceSquared = distanzaAnimazione * distanzaAnimazione;
 
         foreach (Plant plant in plants)
@@ -277,5 +390,7 @@ public sealed class Level02VegetationWind : MonoBehaviour
         lods.Clear();
         originals.Clear();
         plants.Clear();
+        pendingGrass.Clear();
+        nextGrassScan = 0f;
     }
 }

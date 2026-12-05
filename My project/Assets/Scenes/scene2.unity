@@ -483403,10 +483403,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Level02VegetationWind
   environment: {fileID: 1873110894}
-  alberi: 0.5
+  alberi: 0.65
   erba: 0.15
-  alberiSecchi: 0.06
-  distanzaAnimazione: 160
+  alberiSecchi: 0.08
+  distanzaAnimazione: 220
+  distanzaErbaExtra: 90
 --- !u!1 &1075103496
 GameObject:
   m_ObjectHideFlags: 0
@@ -687639,7 +687640,7 @@ MonoBehaviour:
   encounterPoint: {fileID: 581678107}
   ranger: {fileID: 1771162439}
   endPoint: {fileID: 1174916308}
-  testStartFromMiaEncounter: 1
+  testStartFromMiaEncounter: 0
   deerPoint: {fileID: 1157609716}
   deerView: {fileID: 2091387425}
   dialogueDistance: 1.9

@@ -268037,6 +268037,7 @@ GameObject:
   m_Component:
   - component: {fileID: 605936568}
   - component: {fileID: 605936569}
+  - component: {fileID: 605936570}
   m_Layer: 0
   m_Name: BeamCutting_MOVE_NEXT_TO_WOODCUTTER
   m_TagString: Untagged
@@ -268100,6 +268101,23 @@ MonoBehaviour:
   onCompleted:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &605936570
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 605936567}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b74c699879e544cda873be5788e77e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Level02BeamCuttingHUD
+  maximumWidth: 850
+  topMargin: 18
+  panelColor: {r: 0.025, g: 0.065, b: 0.04, a: 0.85}
+  titleColor: {r: 1, g: 0.85, b: 0.4, a: 1}
+  textColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1001 &606038193
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -23,6 +23,10 @@ public class FungaioloAscolta : MonoBehaviour
     public float velocitaRotazione = 4f;
     [Tooltip("Correzione se il modello guarda di lato o indietro (es. 90, -90, 180)")]
     public float orientamentoModello = 0f;
+    [Tooltip("Compensa la rotazione del rig rispetto alla radice SOLO mentre Peter guarda il giocatore. Non modifica Vista_Peter.")]
+    public bool correggiAsseRigInEsplorazione = true;
+    [Tooltip("Correzione manuale residua, in gradi, solo fuori dai dialoghi.")]
+    public float correzioneEsplorazione = 0f;
     [Tooltip("Quando te ne vai torna a guardare dove guardava all'inizio")]
     public bool tornaAllaRotazioneIniziale = true;
 
@@ -63,6 +67,8 @@ public class FungaioloAscolta : MonoBehaviour
     public bool StaAscoltando { get; private set; }
 
     Quaternion _rotIniziale;
+    Camera _cameraGiocatore;
+    float _disallineamentoRig;
     Quaternion _testaRest, _bustoRest, _bracSxRest, _bracDxRest;
     float _blend;                 // 0 = posa normale, 1 = ascolta
     float _prossimoAnnuire;
@@ -71,6 +77,22 @@ public class FungaioloAscolta : MonoBehaviour
 
     void Awake()
     {
+        // Nella scena di Peter c'erano due componenti sulle stesse ossa:
+        // quello del modello con Vista_Peter e quello interno senza camera.
+        // Disattiva solo il duplicato che condivide esattamente la stessa testa.
+        if (vistaDialogo == null && testa != null)
+        {
+            foreach (var altro in GetComponentsInParent<FungaioloAscolta>(true))
+            {
+                if (altro == this || !altro.isActiveAndEnabled) continue;
+                if (altro.vistaDialogo != null && altro.testa == testa)
+                {
+                    enabled = false;
+                    return;
+                }
+            }
+        }
+
         _rotIniziale = transform.rotation;
 
         testa = testa ? testa : TrovaOsso("Head");
@@ -104,6 +126,29 @@ public class FungaioloAscolta : MonoBehaviour
         }
         if (player == null)
             Debug.LogWarning("[FungaioloAscolta] Giocatore non trovato: trascinalo nel campo 'Player'.", this);
+        else
+            _cameraGiocatore = player.GetComponentInChildren<Camera>(true);
+
+        // Il modello contiene un Main_Rig ruotato rispetto al suo GameObject.
+        // I due piedi indicano l'asse laterale effettivo del personaggio.
+        Transform piedeSx = TrovaOsso("Foot_L");
+        Transform piedeDx = TrovaOsso("Foot_R");
+        if (piedeSx && piedeDx)
+        {
+            Vector3 laterale = piedeDx.position - piedeSx.position;
+            laterale.y = 0f;
+            Vector3 avantiRadice = transform.forward;
+            avantiRadice.y = 0f;
+            if (laterale.sqrMagnitude > .0001f && avantiRadice.sqrMagnitude > .0001f)
+            {
+                Vector3 avantiRig = Vector3.Cross(laterale.normalized, Vector3.up);
+                // I nomi L/R dipendono dal modello: scegli il verso coerente
+                // con quello frontale della radice già utilizzato in questo livello.
+                if (Vector3.Dot(avantiRig, avantiRadice) < 0f)
+                    avantiRig = -avantiRig;
+                _disallineamentoRig = Vector3.SignedAngle(avantiRadice, avantiRig, Vector3.up);
+            }
+        }
     }
 
     void Update()
@@ -111,21 +156,47 @@ public class FungaioloAscolta : MonoBehaviour
         bool inDialogo = vistaDialogo != null && vistaDialogo.Attiva;
         if (player == null && !inDialogo) return;
 
+        // Il raggio continua ad essere misurato dal personaggio giocabile.
+        Vector3 distanzaPlayer = player ? player.position - transform.position : Vector3.zero;
+        distanzaPlayer.y = 0f;
+        StaAscoltando = inDialogo || (player != null && distanzaPlayer.magnitude <= raggio);
+
+        // In prima persona è più preciso guardare l'occhio (camera) che
+        // la radice del player, che può avere un offset orizzontale.
         Transform bersaglio = inDialogo ? vistaDialogo.transform : player;
+        if (!inDialogo && _cameraGiocatore && _cameraGiocatore.isActiveAndEnabled)
+        {
+            var pc = player.GetComponent<playercontroller>();
+            if (pc == null || !pc.IsGameplayBlocked)
+                bersaglio = _cameraGiocatore.transform;
+        }
         Vector3 versoPlayer = bersaglio.position - transform.position;
         versoPlayer.y = 0f;
-
-        StaAscoltando = inDialogo || versoPlayer.magnitude <= raggio;
         // Si gira (resta fermo dov'è, ruota solo su Y)
         Quaternion target = _rotIniziale;
         if (StaAscoltando && versoPlayer.sqrMagnitude > 0.01f)
-            target = Quaternion.LookRotation(versoPlayer.normalized) * Quaternion.Euler(0f, orientamentoModello, 0f);
+        {
+            float yaw = orientamentoModello;
+            if (!inDialogo)
+            {
+                if (correggiAsseRigInEsplorazione) yaw -= _disallineamentoRig;
+                yaw += correzioneEsplorazione;
+            }
+            target = Quaternion.LookRotation(versoPlayer.normalized) * Quaternion.Euler(0f, yaw, 0f);
+        }
 
-        if (StaAscoltando || tornaAllaRotazioneIniziale)
-            transform.rotation = Quaternion.Slerp(transform.rotation, target, Time.deltaTime * velocitaRotazione);
+        if (inDialogo && versoPlayer.sqrMagnitude > 0.01f)
+            transform.rotation = target;
+        else if (StaAscoltando || tornaAllaRotazioneIniziale)
+        {
+            transform.rotation = Quaternion.Slerp(transform.rotation, target,
+                1f - Mathf.Exp(-Mathf.Max(0f, velocitaRotazione) * Time.deltaTime));
+            if (Quaternion.Angle(transform.rotation, target) < .6f) transform.rotation = target;
+        }
 
         // Entra/esce piano dalla posa di ascolto
-        _blend = Mathf.MoveTowards(_blend, StaAscoltando ? 1f : 0f, Time.deltaTime * 2f);
+        float dtBlend = inDialogo ? Time.unscaledDeltaTime : Time.deltaTime;
+        _blend = Mathf.MoveTowards(_blend, StaAscoltando ? 1f : 0f, dtBlend * 2f);
 
         // Programma il prossimo "sì, sì" con la testa
         if (StaAscoltando && Time.time >= _prossimoAnnuire)
@@ -138,6 +209,18 @@ public class FungaioloAscolta : MonoBehaviour
     // LateUpdate: applicato dopo eventuali Animator, così il movimento si vede
     void LateUpdate()
     {
+        // ForestQuest può aprire il dialogo in Update dopo questo componente.
+        // Riallinea qui, prima di InquadraturaDialogo (execution order 500),
+        // così anche il primo frame della conversazione dopo il tetto è frontale.
+        if (vistaDialogo != null && vistaDialogo.Attiva)
+        {
+            Vector3 versoCamera = vistaDialogo.transform.position - transform.position;
+            versoCamera.y = 0f;
+            if (versoCamera.sqrMagnitude > 0.01f)
+                transform.rotation = Quaternion.LookRotation(versoCamera.normalized)
+                    * Quaternion.Euler(0f, orientamentoModello, 0f);
+        }
+
         float t = Time.time;
 
         // Respiro: sempre presente, anche quando non ascolta

@@ -28365,6 +28365,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -15.9642
       objectReference: {fileID: 0}
+    - target: {fileID: 8681542527949708809, guid: ef6100581f1565a4abd039e5408f2acf, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f0e9086a1ce354f54964b72e0960fe9e, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -300976,6 +300980,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Water
       objectReference: {fileID: 0}
+    - target: {fileID: 8681542527949708809, guid: ef6100581f1565a4abd039e5408f2acf, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f0e9086a1ce354f54964b72e0960fe9e, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -687555,7 +687563,7 @@ MonoBehaviour:
   bridgeCondition: {fileID: 1157329192}
   encounterPoint: {fileID: 581678107}
   ranger: {fileID: 1771162439}
-  testStartFromMiaEncounter: 0
+  testStartFromMiaEncounter: 1
   deerPoint: {fileID: 1157609716}
   deerView: {fileID: 2091387425}
   dialogueDistance: 1.9
@@ -863588,6 +863596,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1922007478}
   - component: {fileID: 1922007479}
+  - component: {fileID: 1922007480}
   m_Layer: 0
   m_Name: DialogueStyle_Level02
   m_TagString: Untagged
@@ -863628,6 +863637,30 @@ MonoBehaviour:
   playerColor: {r: 0.62, g: 0.9, b: 0.62, a: 1}
   textColor: {r: 1, g: 1, b: 1, a: 1}
   showPlayerName: 1
+--- !u!114 &1922007480
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1922007477}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04e760381e4b244f1b2c7ebafe47d187, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Level02NpcDialogueAudio
+  volume: 0.25
+  intervallo: 0.12
+  velocitaParlato: 2
+  espressivita: 0.16
+  peterClip: {fileID: 0}
+  noahClip: {fileID: 0}
+  rowanClip: {fileID: 0}
+  miaClip: {fileID: 0}
+  peterPitch: 1.08
+  noahPitch: 0.9
+  rowanPitch: 0.78
+  miaPitch: 1.3
 --- !u!1 &1922168628
 GameObject:
   m_ObjectHideFlags: 0

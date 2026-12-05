@@ -21,6 +21,10 @@ namespace Level02.DeerRescue
         public Transform encounterPoint;
         public Transform ranger;
 
+        [Header("Fine del livello")]
+        public Transform endPoint;
+
+
         [Header("Test")]
         [Tooltip("Salta ponte e missioni precedenti: Mia si avvicina subito all'avvio, con rete e kit già dati.")]
         public bool testStartFromMiaEncounter;
@@ -174,14 +178,27 @@ namespace Level02.DeerRescue
         bool PressE() { return Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame; }
         void UpdateMarker()
         {
-            Transform target = null; string text = "";
+            Transform target = null;
+            string text = "";
+
             switch (progress.Stage)
             {
+                case RescueStage.FreeDeer:
+                    target = RescueMarker;
+                    text = "Free the trapped deer";
+                    break;
 
-                case RescueStage.FreeDeer: target = RescueMarker; text = "Free the trapped deer"; break;
+                case RescueStage.TreatDeer:
+                    target = RescueMarker;
+                    text = "Help the injured deer";
+                    break;
 
-                case RescueStage.TreatDeer: target = RescueMarker; text = "Help the injured deer"; break;
+                case RescueStage.Complete:
+                    target = endPoint;
+                    text = "Reach the end of the valley";
+                    break;
             }
+
             marker.Show(target, text, view);
         }
         void Page(bool full)

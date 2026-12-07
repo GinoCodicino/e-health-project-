@@ -393,6 +393,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2006419571}
   - component: {fileID: 2006419572}
+  - component: {fileID: 2006419573}
   m_Layer: 0
   m_Name: photos
   m_TagString: Untagged
@@ -459,6 +460,27 @@ MonoBehaviour:
   musicVolume: 0.35
   nextSceneName: 
   allowSkip: 1
+--- !u!114 &2006419573
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2006419570}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a59f83b8d646340388222169c936ac51, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Level02MemoriesStyle
+  background: {r: 0.10980392, g: 0.09803922, b: 0.09019608, a: 1}
+  paper: {r: 0.92941177, g: 0.8784314, b: 0.7882353, a: 1}
+  ivory: {r: 1, g: 0.94509804, b: 0.8509804, a: 1}
+  gold: {r: 0.7019608, g: 0.5921569, b: 0.41960785, a: 1}
+  neutralPhotoTint: 1
+  eyebrow: CHAPTER II  /  GRANDPA'S MEMORIES
+  titleSize: 68
+  captionSize: 36
+  memoryCount: 3
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

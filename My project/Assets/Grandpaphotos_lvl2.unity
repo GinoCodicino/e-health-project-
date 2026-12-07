@@ -440,7 +440,7 @@ MonoBehaviour:
   title: The path Grandpa walked
   endText: 
   skipText: Press SPACE to skip
-  font: {fileID: 0}
+  font: {fileID: 11400000, guid: 63e590ab0ff9b49f3aeb596ffa68c245, type: 2}
   textColor: {r: 1, g: 0.95, b: 0.85, a: 1}
   titleSize: 56
   captionSize: 34
@@ -455,8 +455,8 @@ MonoBehaviour:
   photoTint: {r: 1, g: 0.93, b: 0.8, a: 1}
   vignette: 0.55
   filmFlicker: 1
-  music: {fileID: 0}
-  musicVolume: 0.7
+  music: {fileID: 8300000, guid: ec715452bd140406f908b657ff383e52, type: 3}
+  musicVolume: 0.35
   nextSceneName: 
   allowSkip: 1
 --- !u!1660057539 &9223372036854775807

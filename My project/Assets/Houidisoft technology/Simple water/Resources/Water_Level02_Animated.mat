@@ -165,7 +165,7 @@ Material:
     - _Texture_scale: 50
     - _WaterDepth: 1.5
     - _WaveScale: 1.2
-    - _WaveSpeed: 0.9
+    - _WaveSpeed: 0.41
     - _WaveStrength: 0.005
     - _Waves_Length: 1
     - _Waves_height: 1

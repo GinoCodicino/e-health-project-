@@ -61969,7 +61969,7 @@ AudioSource:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 211755641}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
@@ -364184,6 +364184,22 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4998427987946853051, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+      propertyPath: volume
+      value: 0.386
+      objectReference: {fileID: 0}
+    - target: {fileID: 4998427987946853051, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+      propertyPath: stepLength
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4998427987946853051, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+      propertyPath: grassSteps.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4998427987946853051, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+      propertyPath: 'grassSteps.Array.data[2]'
+      value: 
+      objectReference: {fileID: 8300000, guid: baa2ca22bbe424afd9d9bc839193f8c9, type: 3}
     - target: {fileID: 5438782228455477143, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
       propertyPath: m_IsActive
       value: 0

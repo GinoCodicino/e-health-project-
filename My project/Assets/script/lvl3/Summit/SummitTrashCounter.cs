@@ -23,6 +23,9 @@ public class SummitTrashCounter : MonoBehaviour
     private static SummitTrashCounter instance;
 
     public static bool AllCollected { get; private set; }
+
+    /// <summary>Only called by Level3Progress when the mountain scene is loaded (the litter is back).</summary>
+    public static void ResetCollected() => AllCollected = false;
     public int Collected { get; private set; }
     public int Total => trash.Count;
 
@@ -43,7 +46,7 @@ public class SummitTrashCounter : MonoBehaviour
     private void Awake()
     {
         instance = this;
-        AllCollected = false;
+        Level3Progress.OnSceneStart(gameObject.scene);
         trash.RemoveAll(t => t == null);
     }
 
@@ -55,8 +58,7 @@ public class SummitTrashCounter : MonoBehaviour
 
     private void Start()
     {
-        var pc = FindAnyObjectByType<playercontroller>();
-        if (pc != null) player = pc.transform;
+        player = Player.Transform;
     }
 
     private void HandlePickedUp()

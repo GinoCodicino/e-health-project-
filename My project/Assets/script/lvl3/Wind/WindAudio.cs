@@ -7,7 +7,7 @@ using UnityEngine;
 [RequireComponent(typeof(AudioSource), typeof(AudioLowPassFilter))]
 public class WindAudio : MonoBehaviour
 {
-    [Range(0f, 1f)] [SerializeField] private float volume = 0.4f;
+    [Range(0f, 1f)] [SerializeField] private float volume = 0.2f;
     [Tooltip("Share of the volume kept when the wind is calm.")]
     [Range(0f, 1f)] [SerializeField] private float calmVolume = 0.35f;
     [Tooltip("Low-pass cutoff when calm / at the peak of a gust (Hz): higher = whistling.")]

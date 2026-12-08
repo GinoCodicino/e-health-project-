@@ -26,8 +26,8 @@ public class WindParticles : MonoBehaviour
 
     private void Awake()
     {
-        var controller = FindFirstObjectByType<playercontroller>();
-        player = controller != null ? controller.transform : Camera.main != null ? Camera.main.transform : transform;
+        player = Player.Transform;
+        if (player == null) player = Camera.main != null ? Camera.main.transform : transform;
         if (material == null) material = new Material(Shader.Find("Universal Render Pipeline/Particles/Unlit"));
 
         streaks = Create("WindStreaks", streakColor, new Vector2(0.03f, 0.06f), 1.2f, true);

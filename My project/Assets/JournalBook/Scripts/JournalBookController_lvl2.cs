@@ -103,7 +103,15 @@ public class JournalBookController_lvl2 : MonoBehaviour
         }
 
         if (Keyboard.current[toggleKey].wasPressedThisFrame)
-            StartCoroutine(IsOpen ? PutAway() : TakeOut());
+            ToggleJournal();
+    }
+
+    // Apre/chiude il diario. La usano sia il tasto B sia il bottone della UI
+    // (Button -> On Click() -> JournalBookController_lvl2 -> ToggleJournal).
+    public void ToggleJournal()
+    {
+        if (busy) return; // sta già aprendo o chiudendo: ignora il click
+        StartCoroutine(IsOpen ? PutAway() : TakeOut());
     }
 
     // Il nipote ha completato una tappa: se il libro è chiuso, avvisa il giocatore.

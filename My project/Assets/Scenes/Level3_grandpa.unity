@@ -1099,6 +1099,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TrashPickup
   displayName: crushed bottle
   pickupDuration: 0.25
+  pickupSound: {fileID: 8300000, guid: a63bd202fdea7437c8f908acd54f470d, type: 3}
+  pickupVolume: 0.8
 --- !u!1001 &5613479
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -61931,7 +61933,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 97f210a51d67e488fb45fba43fe176bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WindAudio
-  volume: 0.4
+  volume: 0.2
   calmVolume: 0.35
   cutoff: {x: 350, y: 1600}
   response: 2
@@ -249944,6 +249946,8 @@ MonoBehaviour:
   bobAmplitude: 0.12
   swayAmplitude: 0.25
   pickupDuration: 0.3
+  pickupSound: {fileID: 8300000, guid: a63bd202fdea7437c8f908acd54f470d, type: 3}
+  pickupVolume: 0.8
 --- !u!1 &849824337
 GameObject:
   m_ObjectHideFlags: 0
@@ -493800,6 +493804,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TrashPickup
   displayName: chips bag
   pickupDuration: 0.25
+  pickupSound: {fileID: 8300000, guid: a63bd202fdea7437c8f908acd54f470d, type: 3}
+  pickupVolume: 0.8
 --- !u!1 &1667255339
 GameObject:
   m_ObjectHideFlags: 0
@@ -516051,6 +516057,8 @@ MonoBehaviour:
   bobAmplitude: 0.12
   swayAmplitude: 0.25
   pickupDuration: 0.3
+  pickupSound: {fileID: 8300000, guid: a63bd202fdea7437c8f908acd54f470d, type: 3}
+  pickupVolume: 0.8
 --- !u!1001 &1743610180
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -604000,6 +604008,8 @@ MonoBehaviour:
   bobAmplitude: 0.12
   swayAmplitude: 0.25
   pickupDuration: 0.3
+  pickupSound: {fileID: 8300000, guid: a63bd202fdea7437c8f908acd54f470d, type: 3}
+  pickupVolume: 0.8
 --- !u!1 &2025075732
 GameObject:
   m_ObjectHideFlags: 0

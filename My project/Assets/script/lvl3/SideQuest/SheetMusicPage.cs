@@ -18,6 +18,8 @@ public class SheetMusicPage : MonoBehaviour, IInteractable
     [SerializeField] private float bobAmplitude = 0.12f;
     [SerializeField] private float swayAmplitude = 0.25f;
     [SerializeField] private float pickupDuration = 0.3f;
+    [SerializeField] private AudioClip pickupSound;
+    [Range(0f, 1f)] [SerializeField] private float pickupVolume = 0.8f;
 
     /// <summary>A page was picked up (its fact is shown at the bottom of the screen).</summary>
     public static event System.Action<SheetMusicPage> PickedUp;
@@ -87,6 +89,7 @@ public class SheetMusicPage : MonoBehaviour, IInteractable
         pickedUp = true;
         LeoSheetQuest.FindPage(name);
         PickedUp?.Invoke(this);
+        TrashPickup.PlayPickupSound(pickupSound, pickupVolume);
         StartCoroutine(FlyToPlayer(interactor.transform));
     }
 

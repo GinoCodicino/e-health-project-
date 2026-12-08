@@ -3,12 +3,14 @@ using UnityEngine;
 
 /// <summary>
 /// A piece of litter on the summit: press E nearby to pick it up.
-/// It shrinks away and tells the SummitTrashCounter.
+/// It shrinks away (with the pickup sound) and tells the SummitTrashCounter.
 /// </summary>
 public class TrashPickup : MonoBehaviour, IInteractable
 {
     [SerializeField] private string displayName = "can";
     [SerializeField] private float pickupDuration = 0.25f;
+    [SerializeField] private AudioClip pickupSound;
+    [Range(0f, 1f)] [SerializeField] private float pickupVolume = 0.8f;
 
     private bool pickedUp;
 
@@ -30,7 +32,17 @@ public class TrashPickup : MonoBehaviour, IInteractable
         if (pickedUp) return;
         pickedUp = true;
         SummitTrashCounter.NotifyPickedUp(this);
+        PlayPickupSound(pickupSound, pickupVolume);
         StartCoroutine(Vanish());
+    }
+
+    /// <summary>Plays a pickup sound at the listener (full volume, not 3D).</summary>
+    public static void PlayPickupSound(AudioClip clip, float volume)
+    {
+        if (clip == null) return;
+        var listener = FindAnyObjectByType<AudioListener>();
+        Vector3 at = listener != null ? listener.transform.position : Vector3.zero;
+        AudioSource.PlayClipAtPoint(clip, at, volume);
     }
 
     private IEnumerator Vanish()

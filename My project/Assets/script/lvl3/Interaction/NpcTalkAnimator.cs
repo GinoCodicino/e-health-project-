@@ -243,9 +243,8 @@ public class NpcTalkAnimator : MonoBehaviour
         if (!lookAtPlayer || !Application.isPlaying) return 0f;
         if (player == null)
         {
-            var controller = FindAnyObjectByType<playercontroller>();
-            if (controller == null) return 0f;
-            player = controller.transform;
+            player = Player.Transform;
+            if (player == null) return 0f;
         }
         Vector3 local = transform.InverseTransformDirection(player.position - transform.position);
         if (new Vector2(local.x, local.z).sqrMagnitude < 0.0001f) return 0f;
@@ -267,13 +266,12 @@ public class NpcTalkAnimator : MonoBehaviour
     // --- Os et pose de repos --------------------------------------------------------------------
     public void FindBones()
     {
-        foreach (var t in GetComponentsInChildren<Transform>(true))
-        {
-            if (spine == null && t.name == "Spine00") spine = t;
-            else if (head == null && t.name == "Head") head = t;
-            else if (handLeft == null && t.name == "Arm_L") handLeft = t;
-            else if (handRight == null && t.name == "Arm_R") handRight = t;
-        }
+        // bones assigned by hand in the Inspector are kept
+        CubeRig bones = CubeRig.Find(transform);
+        spine = CubeRig.Keep(spine, bones.Spine);
+        head = CubeRig.Keep(head, bones.Head);
+        handLeft = CubeRig.Keep(handLeft, bones.HandLeft);
+        handRight = CubeRig.Keep(handRight, bones.HandRight);
     }
 
     public void CaptureRest()

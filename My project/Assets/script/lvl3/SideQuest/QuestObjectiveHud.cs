@@ -5,7 +5,7 @@ using UnityEngine;
 /// Tells the player what to do next in level 3, like a mission objective (GTA style):
 /// when the objective changes it shows big at the bottom of the screen for a few seconds,
 /// then stays small in the top left corner. Hidden during dialogues and cutscenes.
-/// The objective follows Leo's side quest (LeoSheetQuest) and Ethan leaving (EthanLeaves).
+/// The objective follows the level's progress (Level3Progress, LeoSheetQuest).
 /// </summary>
 public class QuestObjectiveHud : MonoBehaviour
 {
@@ -36,9 +36,9 @@ public class QuestObjectiveHud : MonoBehaviour
     // null = nothing left to do (no objective shown)
     private string Objective()
     {
-        if (ClimbGameSession.SummitReached)
+        if (Level3Progress.SummitReached)
         {
-            if (!SummitTrashCounter.AllCollected) return cleanSummit;
+            if (!Level3Progress.SummitClean) return cleanSummit;
             if (guestbook == null) guestbook = FindAnyObjectByType<Guestbook>();
             return guestbook != null && guestbook.IsOpen ? null : signGuestbook;
         }
@@ -46,7 +46,7 @@ public class QuestObjectiveHud : MonoBehaviour
         if (!LeoSheetQuest.Started) return meetLeo;
         if (!LeoSheetQuest.AllPagesFound) return findPages;
         if (!LeoSheetQuest.Done) return bringPages;
-        if (!EthanLeaves.Gone) return faceEthan;
+        if (!Level3Progress.SideQuestsDone) return faceEthan;
         return climb;
     }
 

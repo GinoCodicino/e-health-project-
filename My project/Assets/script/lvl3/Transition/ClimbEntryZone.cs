@@ -25,13 +25,13 @@ public class ClimbEntryZone : MonoBehaviour
     private GUIStyle style;
     private bool? shown;
 
-    private bool Unlocked => !requireQuests || (LeoSheetQuest.Done && EthanLeaves.Gone);
+    private bool Unlocked => !requireQuests || Level3Progress.ClimbUnlocked;
 
     private void Awake()
     {
         zone = GetComponent<Collider>();
         zone.isTrigger = true;
-        player = FindFirstObjectByType<playercontroller>();
+        player = Player.Controller;
         fader = FindFirstObjectByType<ScreenFader>();
     }
 

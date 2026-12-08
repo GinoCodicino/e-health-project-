@@ -44,7 +44,6 @@ public class MandolinPerformance : MonoBehaviour
     private Quaternion heldRot;
     private bool skipped;
     private GameObject hint;
-    private Behaviour[] lockedPlayer;
 
     public bool IsPlaying { get; private set; }
 
@@ -95,8 +94,7 @@ public class MandolinPerformance : MonoBehaviour
     {
         IsPlaying = true;
         skipped = false;
-        PlayerInteractor.Blocked = true; // no "Press E to talk" during the cutscene
-        LockPlayer(true);
+        PlayerControl.Lock(this); // can't move, and no "Press E to talk" during the cutscene
         var fader = FindAnyObjectByType<ScreenFader>();
         if (fader != null) yield return fader.FadeTo(1f, fadeDuration);
 
@@ -142,8 +140,7 @@ public class MandolinPerformance : MonoBehaviour
         if (performanceCamera != null) performanceCamera.enabled = false;
         if (fader != null) yield return fader.FadeTo(0f, fadeDuration);
 
-        LockPlayer(false);
-        PlayerInteractor.Blocked = false;
+        PlayerControl.Unlock(this);
         IsPlaying = false;
         onMusicFinished.Invoke();
     }
@@ -157,19 +154,6 @@ public class MandolinPerformance : MonoBehaviour
             yield return null;
         }
         source.volume = 0f;
-    }
-
-    // The player can't move or look around during the song.
-    private void LockPlayer(bool locked)
-    {
-        if (lockedPlayer == null)
-        {
-            var controller = FindAnyObjectByType<playercontroller>();
-            if (controller == null) return;
-            lockedPlayer = new Behaviour[] { controller, controller.GetComponent<playerinputcontroller>() };
-        }
-        foreach (var b in lockedPlayer)
-            if (b != null) b.enabled = !locked;
     }
 
     // "Space: skip" in the bottom right corner, like a cutscene.

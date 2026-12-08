@@ -12,8 +12,8 @@ public class MountainReturnPoint : MonoBehaviour
     {
         if (!ClimbGameSession.ConsumeArrival(ClimbGameSession.Arrival.Foot)) return;
 
-        var player = FindFirstObjectByType<playercontroller>();
-        if (player != null) PlayerPlacement.PlaceOnGround(player.transform, transform.position, transform.eulerAngles.y);
+        var player = Player.Transform;
+        if (player != null) PlayerPlacement.PlaceOnGround(player, transform.position, transform.eulerAngles.y);
 
         var fader = FindFirstObjectByType<ScreenFader>();
         if (fader != null)

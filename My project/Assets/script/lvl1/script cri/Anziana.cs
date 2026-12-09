@@ -147,6 +147,7 @@ public class Anziana : MonoBehaviour
         saltoRichiesto = false;
         player.canMove = false;
         AggiornaAnimazioneRiga();
+        Level01DialogueStyle.Show(this, nome, righeAttuali[indice], indice == righeAttuali.Length - 1);
     }
 
     void Avanti()
@@ -155,6 +156,7 @@ public class Anziana : MonoBehaviour
         if (indice >= righeAttuali.Length)
         {
             parlando = false;
+            Level01DialogueStyle.Hide(this);
             if (oldLadyAnimation != null) oldLadyAnimation.StopTalking();
             player.canMove = true;
             System.Action fine = allaFine;
@@ -164,6 +166,7 @@ public class Anziana : MonoBehaviour
         else
         {
             AggiornaAnimazioneRiga();
+            Level01DialogueStyle.Show(this, nome, righeAttuali[indice], indice == righeAttuali.Length - 1);
         }
     }
 
@@ -196,25 +199,7 @@ public class Anziana : MonoBehaviour
     {
         if (player == null) return;
 
-        if (parlando)
-        {
-            float w = Screen.width * 0.7f, h = 140f;
-            float x = (Screen.width - w) / 2f, y = Screen.height - h - 40f;
-            GUI.Box(new Rect(x, y, w, h), "");
-
-            GUIStyle n = new GUIStyle(GUI.skin.label) { fontSize = 22, fontStyle = FontStyle.Bold };
-            n.normal.textColor = new Color(1f, 0.85f, 0.4f);
-            GUI.Label(new Rect(x + 20, y + 10, w - 40, 30), nome, n);
-
-            GUIStyle t = new GUIStyle(GUI.skin.label) { fontSize = 20, wordWrap = true };
-            t.normal.textColor = Color.white;
-            GUI.Label(new Rect(x + 20, y + 45, w - 40, h - 70), righeAttuali[indice], t);
-
-            GUIStyle hint = new GUIStyle(GUI.skin.label) { fontSize = 14, alignment = TextAnchor.LowerRight };
-            hint.normal.textColor = new Color(1, 1, 1, 0.6f);
-            GUI.Label(new Rect(x, y, w - 15, h - 8), "[SPACE / Click] Continue    |    [E] Skip dialogue", hint);
-        }
-        else if (player.canMove && InRange())
+        if (!parlando && player.canMove && InRange())
         {
             GUIStyle s = new GUIStyle(GUI.skin.label) { fontSize = 22, alignment = TextAnchor.MiddleCenter };
             s.normal.textColor = Color.white;

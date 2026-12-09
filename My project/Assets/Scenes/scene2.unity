@@ -863415,6 +863415,7 @@ GameObject:
   - component: {fileID: 1922007478}
   - component: {fileID: 1922007479}
   - component: {fileID: 1922007480}
+  - component: {fileID: 1922007481}
   m_Layer: 0
   m_Name: DialogueStyle_Level02
   m_TagString: Untagged
@@ -863479,6 +863480,23 @@ MonoBehaviour:
   noahPitch: 0.9
   rowanPitch: 0.78
   miaPitch: 1.3
+--- !u!114 &1922007481
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1922007477}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a24a60a8c72c44f884ddd5647de7fe2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Level02DialogueSkip
+  skipKey: 19
+  acceptMissionOnSkip: 1
+  hintText: Press E to skip dialogue
+  hintColor: {r: 1, g: 0.85, b: 0.4, a: 1}
+  hintFontSize: 17
 --- !u!1 &1922168628
 GameObject:
   m_ObjectHideFlags: 0

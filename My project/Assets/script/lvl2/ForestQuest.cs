@@ -24,6 +24,8 @@ public class ForestQuest : MonoBehaviour
     [HideInInspector] public Transform gardenPoint;
     [Header("Personalizzazione")]
     public string speakerName = "Peter";
+    [Tooltip("Nome mostrato sopra le battute del nipote (le righe che iniziano con \"You:\").")]
+    public string playerName = "You";
     public InquadraturaDialogo vistaPeter;
     public float interactionDistance = 3f;
     [Range(0f, 0.1f)] public float typingSpeed = 0.025f;
@@ -73,7 +75,7 @@ public class ForestQuest : MonoBehaviour
 
     GameObject uiRoot, page;
     RectTransform canvas;
-    TMP_Text speech, counter, hint, centerMsg;
+    TMP_Text speech, counter, hint, centerMsg, nameLabel;
     GameObject marker;
     LineRenderer markerRing, markerBeam;
     TextMeshPro markerLabel;
@@ -90,6 +92,8 @@ public class ForestQuest : MonoBehaviour
     int found, target, lineIndex;
     string[] lines;
     Action afterLines;
+    // Il racconto iniziale si ascolta una volta sola: se il giocatore risponde "Later", al ritorno Peter va dritto alla domanda.
+    bool introHeard;
     readonly HashSet<int> collected = new HashSet<int>();
     readonly List<Vector2> slots = new List<Vector2>();
     int roundSeed, misses;
@@ -142,9 +146,11 @@ public class ForestQuest : MonoBehaviour
             CurrentStage = Stage.RoofRepaired;
             DiarioProgressi.Completa(DiarioProgressi.Tetto);    // ← AGGIUNGI QUESTA
             Speak(new[] {
-        "Thank you! With these planks the roof will keep the rain out again.",
-        "Your grandfather would be proud of you."
-    }, CloseDialogue);
+                "There we go! The roof is whole again, and the rain will stay outside where it belongs.",
+                "You: It looks as good as new.",
+                "Thank you, my boy. Your grandfather would be proud of you.",
+                "Go on, keep following his path. There is still a lot to see up the mountain."
+            }, CloseDialogue);
         }
         else if (Near(transform)) OpenDialogue(player);
     }
@@ -210,60 +216,62 @@ public class ForestQuest : MonoBehaviour
     {
         if (who != null) player = who;
         if (player == null || IsOpen) return;
+        int pieces = Mathf.Clamp(piecesToFind, 1, 6);
         switch (CurrentStage)
         {
-            case Stage.Introduction: Greeting(); break;
+            case Stage.Introduction:
+                if (introHeard)
+                    Speak(new[] { "You came back! The last mushrooms are still out there, hidden where the soil keeps a little moisture." }, QuestOffer);
+                else Greeting();
+                break;
             case Stage.FindMushrooms:
-                Speak(new[] { "Ready to look for the mushrooms I showed you?" }, SearchOffer); break;
+                Speak(new[] { "The last mushrooms are hiding where the ground is still a little damp. Ready to look for them?" }, SearchOffer); break;
             case Stage.ReportMushrooms:
-                Speak(new[] { "You found them all! Thank you.",
-                    "Now I have another problem. The long rains and the strong wind tore a section of my roof apart.",
-                    "Three wooden planks flew away and landed among the bushes in front of the house, on the other side of the path.",
-                    "Follow the marker to the area. When you get close, the right bush trembles and sparkles. Press E or click to push the branches aside.",
-                    "Bring all three planks back to the house so I can repair the roof." },
+                Speak(new[] { "You found them! Your grandfather had sharp eyes too.",
+                    "Thank you. But I need your help with one more thing... my roof.",
+                    "You: Your roof? What happened?",
+                    "Last week a terrible storm hit the mountain. The wind tore off part of the roof and carried the wooden beams away.",
+                    "Storms like that used to be rare up here. Now they come every year, and they are stronger than before.",
+                    "The beams landed among the bushes in front of the house, on the other side of the path.",
+                    "If I don't fix the roof before the next heavy rain, the water will pour straight into my house.",
+                    "Follow the marker. When you get close, the right bush trembles and sparkles. Press E to push the branches aside.",
+                    "Please bring back all " + pieces + " beams, so we can repair the roof together." },
                     () => { CurrentStage = Stage.FindRoofPieces; SetupBushes(); CloseDialogue(); }); break;
             case Stage.FindRoofPieces:
-                Speak(new[] { "Roof pieces found: " + piecesFound + " of " + Mathf.Clamp(piecesToFind,1,6) + ".",
-                    "Look for bushes that tremble and sparkle, in front of the house on the other side of the path." }, CloseDialogue); break;
+                Speak(new[] { "Beams found: " + piecesFound + " of " + pieces + ".",
+                    "Look for the bushes that tremble and sparkle, in front of the house on the other side of the path." }, CloseDialogue); break;
             case Stage.RepairRoof:
-                Speak(new[] { "You have all the pieces! Please bring them to the front of the house.",
-                    "Press E there to repair the roof." }, CloseDialogue); break;
+                Speak(new[] { "You found all the beams! Bring them to the front of the house.",
+                    "Press E there and we will put the roof back together." }, CloseDialogue); break;
             default:
-                Speak(new[] { "Thank you for helping. Enjoy the rest of the trail!" }, CloseDialogue); break;
+                Speak(new[] { "Thank you for your help. Keep following your grandfather's path!" }, CloseDialogue); break;
         }
     }
+    // Un unico discorso: Peter riconosce il nipote, racconta dei funghi e della siccità, poi chiede aiuto.
+    // Le righe che iniziano con "You:" sono dette dal nipote (il nome sopra il testo cambia da solo).
     void Greeting()
     {
-        Speak(new[] { "Good morning, traveler! What brings you here?" }, () => { });
-        // Le scelte sono visibili, ma diventano utilizzabili dopo la scrittura.
-        Choice("I am your old friend's grandchild.", -390, -103, 390, () => Branch(0));
-        Choice("Why are there so few mushrooms?", 10, -103, 390, () => Branch(1));
-        Choice("Have you lived here long?", 410, -103, 370, () => Branch(2));
-        // Rimuove il Next inutile dalla schermata iniziale.
-        nextButton.gameObject.SetActive(false);
-        closeButton.gameObject.SetActive(false);
+        Speak(new[] {
+            "Good morning! Not many people walk up this trail anymore...",
+            "Wait a moment, let me look at you. You have the same eyes as an old friend of mine.",
+            "You: I'm his grandson. I'm following the path my grandfather walked when he was young.",
+            "I knew it! My name is Peter. Your grandfather and I picked mushrooms together in these woods for years.",
+            "Every autumn we came home with baskets so full we could hardly carry them.",
+            "You: Really? I haven't seen a single mushroom on my way up.",
+            "That's the problem. Now I search all day and find almost nothing.",
+            "The summers have become longer and drier. The drought has baked the ground until it is as hard as stone.",
+            "When the heavy rains finally come, the water can't soak into the soil. It just sits in puddles or runs down the slope.",
+            "So the ground underneath stays dry. Without water there are no nutrients, and without nutrients the mushrooms can't grow.",
+            "You: So there are no mushrooms left at all?",
+            "A few still grow, hidden in the spots where the soil keeps a little moisture. But my eyes are not as good as they used to be..."
+        }, () => { introHeard = true; QuestOffer(); });
     }
     Button nextButton, closeButton;
-    void Branch(int branch)
-    {
-        string[][] branches = {
-            new [] { "Your grandfather! Sixty years ago, I walked this trail with him. I was just a child.",
-                "You: Did you pick mushrooms together?", "Yes! We found many. These days the ground often stays too dry." },
-            new [] { "We have found fewer lately. Long, hot, dry spells make it harder for mushrooms to appear.",
-                "You: Could climate change be part of the reason?", "Yes. It can change the moisture and temperatures they need." },
-            new [] { "Since I was a child! I often came here with your grandfather, sixty years ago.",
-                "You: What was the forest like then?", "We found many mushrooms. The bridge was whole, and a giant pine stood by the trail." }
-        };
-        List<string> text = new List<string>(branches[branch]);
-        text.Add("You: How can we help?");
-        text.Add("We can protect the forest floor and avoid trampling it. Will you help me collect the mushrooms I point out?");
-        Speak(text.ToArray(), QuestOffer);
-    }
     void QuestOffer()
     {
         ClearPage(false);
         Label(speakerName, -550, 116, 1000, 30, 22);
-        Label("Will you help me find the mushrooms?", -550, 35, 1100, 80);
+        Label("Will you help me find them, like your grandfather used to?", -550, 35, 1100, 80);
         Choice("Yes, I will help!", -285, -100, 530, () => { CurrentStage = Stage.FindMushrooms; BeginMushroomGame(); });
         Choice("I will come back later.", 285, -100, 530, CloseDialogue);
     }
@@ -280,7 +288,7 @@ public class ForestQuest : MonoBehaviour
         ClearPage(false);
         if (vistaPeter) vistaPeter.Apri(player);
         lines = text; lineIndex = 0; afterLines = done;
-        Label(speakerName, -550, 116, 1000, 30, 22);
+        nameLabel = Label(speakerName, -550, 116, 1000, 30, 22);
         speech = Label("", -550, 30, 1100, 110, 25);
         nextButton = Choice("Next / Show all", 270, -103, 520, Next);
         // Questo pulsante deve funzionare anche durante l'effetto di scrittura.
@@ -290,7 +298,16 @@ public class ForestQuest : MonoBehaviour
     }
     void TypeLine()
     {
-        speech.text = lines[lineIndex]; speech.maxVisibleCharacters = 0;
+        // "You: ..." = parla il nipote: cambia il nome (e il colore) sopra il testo e toglie il prefisso.
+        string line = lines[lineIndex];
+        bool playerLine = line.StartsWith("You:", StringComparison.Ordinal);
+        if (nameLabel != null)
+        {
+            nameLabel.text = playerLine ? playerName : speakerName;
+            nameLabel.color = playerLine ? new Color(1f, .85f, .45f) : Color.white;
+        }
+        speech.text = playerLine ? line.Substring(4).TrimStart() : line;
+        speech.maxVisibleCharacters = 0;
         speech.ForceMeshUpdate();
         typing = StartCoroutine(TypeText(speech.textInfo.characterCount));
     }
@@ -342,7 +359,7 @@ public class ForestQuest : MonoBehaviour
         world.localScale = new Vector3(zoom, zoom, 1);
         if (forestBackground != null)
         {
-            
+
             // Effetto "cover": l'immagine riempie la scena senza deformarsi, il resto viene tagliato.
             Image picture = MushroomUI.Image("Picture", world, Color.white);
             picture.sprite = forestBackground; picture.raycastTarget = false;
@@ -890,9 +907,9 @@ public class ForestQuest : MonoBehaviour
             if (piecesFound >= Mathf.Clamp(piecesToFind, 1, 6))
             {
                 CurrentStage = Stage.RepairRoof;
-                Toast("Roof plank found! All pieces collected - bring them back to the house.", 4f);
+                Toast("Roof beam found! All beams collected - bring them back to the house.", 4f);
             }
-            else Toast("Roof plank found! " + piecesFound + "/" + Mathf.Clamp(piecesToFind, 1, 6), 3f);
+            else Toast("Roof beam found! " + piecesFound + "/" + Mathf.Clamp(piecesToFind, 1, 6), 3f);
         }
         else Toast("Nothing here but leaves. Try another bush.", 2.5f);
     }
@@ -941,7 +958,7 @@ public class ForestQuest : MonoBehaviour
         float distance = Vector3.Distance(player.transform.position, target.position);
         float radius = CurrentStage == Stage.FindRoofPieces ? Mathf.Max(searchRadius, markerRadius) : markerRadius;
         if (CurrentStage == Stage.FindRoofPieces)
-            markerLabel.text = "ROOF PIECES " + piecesFound + "/" + Mathf.Clamp(piecesToFind, 1, 6) + "\n"
+            markerLabel.text = "ROOF BEAMS " + piecesFound + "/" + Mathf.Clamp(piecesToFind, 1, 6) + "\n"
                 + (InMarkerRange(target) ? "Search the bushes" : Mathf.CeilToInt(distance) + " m");
         else
             markerLabel.text = "REPAIR THE ROOF\n" + Mathf.CeilToInt(distance) + " m" + (Near(target) ? "\n[E] Repair" : "");
@@ -1018,7 +1035,7 @@ public class ForestQuest : MonoBehaviour
         {
             float distance = Vector3.Distance(player.transform.position, target.position);
             string objective = CurrentStage == Stage.FindRoofPieces
-                ? "OBJECTIVE: Find the roof pieces (" + piecesFound + "/" + Mathf.Clamp(piecesToFind, 1, 6) + ")\nFollow the marker - " + Mathf.CeilToInt(distance) + " m"
+                ? "OBJECTIVE: Find the roof beams (" + piecesFound + "/" + Mathf.Clamp(piecesToFind, 1, 6) + ")\nFollow the marker - " + Mathf.CeilToInt(distance) + " m"
                 : "OBJECTIVE: Repair the roof\nReturn to the house - " + Mathf.CeilToInt(distance) + " m";
             GUI.Box(new Rect(20, 20, 420, 58), objective);
             // Etichetta sullo schermo per localizzare il punto anche a distanza.
@@ -1030,7 +1047,7 @@ public class ForestQuest : MonoBehaviour
                 {
                     float x = Mathf.Clamp(screen.x, 110, Screen.width - 110);
                     float y = Mathf.Clamp(Screen.height - screen.y, 95, Screen.height - 115);
-                    GUI.Box(new Rect(x - 100, y - 20, 200, 40), (CurrentStage == Stage.FindRoofPieces ? "ROOF PIECES - " : "HOUSE - ") + Mathf.CeilToInt(distance) + " m");
+                    GUI.Box(new Rect(x - 100, y - 20, 200, 40), (CurrentStage == Stage.FindRoofPieces ? "ROOF BEAMS - " : "HOUSE - ") + Mathf.CeilToInt(distance) + " m");
                 }
                 else GUI.Box(new Rect(Screen.width / 2 - 160, 90, 320, 35), "Turn around to find the marker");
             }

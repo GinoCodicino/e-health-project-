@@ -34,12 +34,16 @@ public class EthanLeaves : MonoBehaviour
     private Npc npc;
     private bool leaving;
 
+    /// <summary>Ethan has flown away (kept when coming back from the climbing mini-game).</summary>
     public static bool Gone { get; private set; }
+
+    /// <summary>Only called by Level3Progress when the level starts over.</summary>
+    public static void ResetGone() => Gone = false;
 
     private void Awake()
     {
         npc = GetComponent<Npc>();
-        if (!ClimbGameSession.ComingBack) Gone = false;
+        Level3Progress.OnSceneStart(gameObject.scene);
         // he already left before the player went climbing
         if (Gone)
         {

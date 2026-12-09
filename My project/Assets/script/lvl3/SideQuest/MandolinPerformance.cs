@@ -24,6 +24,10 @@ public class MandolinPerformance : MonoBehaviour
     [SerializeField] private Camera performanceCamera;
     [SerializeField] private AudioClip music;
     [Range(0f, 1f)] [SerializeField] private float volume = 0.8f;
+    [Tooltip("How long Leo plays (s), 0 = the whole song. The flashback video starts 3 s into the song and lasts 15 s.")]
+    [SerializeField] private float songDuration = 19.5f;
+    [Tooltip("The music fades out over its last seconds.")]
+    [SerializeField] private float musicFadeOut = 2.5f;
     [SerializeField] private float fadeDuration = 0.4f;
     [SerializeField] private string skipHint = "Space: skip";
 
@@ -40,7 +44,6 @@ public class MandolinPerformance : MonoBehaviour
     private Quaternion heldRot;
     private bool skipped;
     private GameObject hint;
-    private Behaviour[] lockedPlayer;
 
     public bool IsPlaying { get; private set; }
 
@@ -91,8 +94,7 @@ public class MandolinPerformance : MonoBehaviour
     {
         IsPlaying = true;
         skipped = false;
-        PlayerInteractor.Blocked = true; // no "Press E to talk" during the cutscene
-        LockPlayer(true);
+        PlayerControl.Lock(this); // can't move, and no "Press E to talk" during the cutscene
         var fader = FindAnyObjectByType<ScreenFader>();
         if (fader != null) yield return fader.FadeTo(1f, fadeDuration);
 
@@ -114,16 +116,23 @@ public class MandolinPerformance : MonoBehaviour
         }
         onMusicStarted.Invoke();
 
-        float end = Time.time + (music != null ? music.length : 5f);
+        float length = music != null ? music.length : 5f;
+        if (songDuration > 0f) length = Mathf.Min(length, songDuration);
+        float end = Time.time + length;
         while (Time.time < end && !skipped)
         {
             var kb = Keyboard.current;
             if (kb != null && kb.spaceKey.wasPressedThisFrame) skipped = true;
+            // the song fades out instead of being cut
+            float left = end - Time.time;
+            source.volume = volume * (musicFadeOut > 0f ? Mathf.Clamp01(left / musicFadeOut) : 1f);
             yield return null;
         }
 
         ShowHint(false);
         onMusicStopping.Invoke();
+        // skipped: the music fades out with the screen
+        StartCoroutine(FadeVolume(fadeDuration));
         if (fader != null) yield return fader.FadeTo(1f, fadeDuration);
         source.Stop();
         if (leo != null) leo.PlayingMusic = false;
@@ -131,23 +140,20 @@ public class MandolinPerformance : MonoBehaviour
         if (performanceCamera != null) performanceCamera.enabled = false;
         if (fader != null) yield return fader.FadeTo(0f, fadeDuration);
 
-        LockPlayer(false);
-        PlayerInteractor.Blocked = false;
+        PlayerControl.Unlock(this);
         IsPlaying = false;
         onMusicFinished.Invoke();
     }
 
-    // The player can't move or look around during the song.
-    private void LockPlayer(bool locked)
+    private IEnumerator FadeVolume(float duration)
     {
-        if (lockedPlayer == null)
+        float from = source.volume;
+        for (float t = 0f; t < duration && source.isPlaying; t += Time.deltaTime)
         {
-            var controller = FindAnyObjectByType<playercontroller>();
-            if (controller == null) return;
-            lockedPlayer = new Behaviour[] { controller, controller.GetComponent<playerinputcontroller>() };
+            source.volume = Mathf.Lerp(from, 0f, t / duration);
+            yield return null;
         }
-        foreach (var b in lockedPlayer)
-            if (b != null) b.enabled = !locked;
+        source.volume = 0f;
     }
 
     // "Space: skip" in the bottom right corner, like a cutscene.

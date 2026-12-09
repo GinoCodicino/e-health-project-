@@ -12,8 +12,8 @@ public class SummitArrivalPoint : MonoBehaviour
     {
         if (!ClimbGameSession.ConsumeArrival(ClimbGameSession.Arrival.Summit)) return;
 
-        var player = FindAnyObjectByType<playercontroller>();
-        if (player != null) PlayerPlacement.PlaceOnGround(player.transform, transform.position, transform.eulerAngles.y);
+        var player = Player.Transform;
+        if (player != null) PlayerPlacement.PlaceOnGround(player, transform.position, transform.eulerAngles.y);
 
         var fader = FindAnyObjectByType<ScreenFader>();
         if (fader != null)

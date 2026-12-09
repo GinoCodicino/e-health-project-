@@ -71,11 +71,8 @@ public class EthanBrooksAnimator : MonoBehaviour
 
     private void Start()
     {
-        if (player == null)
-        {
-            var controller = FindAnyObjectByType<playercontroller>();
-            if (controller != null) player = controller.transform;
-        }
+        // the player set in the Inspector comes first
+        if (player == null) player = Player.Transform;
     }
 
     private void LateUpdate()
@@ -105,13 +102,12 @@ public class EthanBrooksAnimator : MonoBehaviour
     /// <summary>Finds the bones of the cubic character rig by name.</summary>
     public void FindBones()
     {
-        foreach (var t in GetComponentsInChildren<Transform>(true))
-        {
-            if (spine == null && t.name == "Spine00") spine = t;
-            else if (head == null && t.name == "Head") head = t;
-            else if (handLeft == null && t.name == "Arm_L") handLeft = t;
-            else if (handRight == null && t.name == "Arm_R") handRight = t;
-        }
+        // bones assigned by hand in the Inspector are kept
+        CubeRig bones = CubeRig.Find(transform);
+        spine = CubeRig.Keep(spine, bones.Spine);
+        head = CubeRig.Keep(head, bones.Head);
+        handLeft = CubeRig.Keep(handLeft, bones.HandLeft);
+        handRight = CubeRig.Keep(handRight, bones.HandRight);
     }
 
     /// <summary>Stores the current pose as the rest pose.</summary>

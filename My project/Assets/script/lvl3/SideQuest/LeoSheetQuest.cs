@@ -4,7 +4,7 @@ using System.Collections.Generic;
 /// <summary>
 /// State of Leo's side quest in level 3: the storm blew away his sheet music (written on the back of
 /// old IPCC report pages), the player finds the pages and brings them back.
-/// Reset by LeoQuestGiver when the level starts, but kept when coming back from the climbing mini-game.
+/// Reset by Level3Progress when the level starts, but kept when coming back from the climbing mini-game.
 /// </summary>
 public static class LeoSheetQuest
 {

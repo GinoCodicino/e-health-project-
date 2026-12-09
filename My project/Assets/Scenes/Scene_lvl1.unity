@@ -20265,6 +20265,114 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 9069115365609054727, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
   m_PrefabInstance: {fileID: 145092385}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &146373245
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 146373247}
+  - component: {fileID: 146373246}
+  m_Layer: 5
+  m_Name: PaginaDestra
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &146373246
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 146373245}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fa7bd0fb72896d4c95cc5959f8d6ae1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DiarioPaginaDestra
+  libro: {fileID: 0}
+  prefissoRighe: Rule_R
+  margineVerticale: 0.08
+  capovolgi: 0
+  sezioni:
+  - titolo: "I \xB7 The vegetable garden"
+    ricordoNonno: Today, I was welcomed by a kind old lady who proudly showed me her beautiful vegetable garden. She told me all about the plants she grows.
+    obiettivo: Meet the old lady
+    disegnoNonno: {fileID: 21300000, guid: 4858c93ac24c54028b1b8646adf705fd, type: 3}
+    risorsaNonno: 
+    tappe:
+    - id: lvl1_vegetable_garden
+      fatto: The old lady needs water from the dwindling stream.
+      daFare: 
+      immagine: {fileID: 0}
+    - id: lvl1_vegetable_garden_done
+      fatto: I collected clean water for her.
+      daFare: Collect clean water
+      immagine: {fileID: 0}
+  - titolo: "II \xB7 The green pastures"
+    ricordoNonno: I remember the beautiful green pastures surrounding the village, where cows and little calves used to graze freely.
+    obiettivo: Meet the shepherd
+    disegnoNonno: {fileID: 21300000, guid: ab83daf7d0b724b79bb04de62e051749, type: 3}
+    risorsaNonno: 
+    tappe:
+    - id: lvl1_green_pastures
+      fatto: The shepherd asked me to find his missing calf.
+      daFare: 
+      immagine: {fileID: 0}
+    - id: lvl1_green_pastures_done
+      fatto: I brought the calf safely back to him.
+      daFare: Find and return the calf
+      immagine: {fileID: 0}
+  - titolo: "III \xB7 The woodland walk"
+    ricordoNonno: I used to love walking through the woods near the village. They were full of wonderful creatures and ancient trees.
+    obiettivo: Meet the inventor in the woods
+    disegnoNonno: {fileID: 21300000, guid: 5f4a57a7a20214727a7e6156a9b77a58, type: 3}
+    risorsaNonno: 
+    tappe:
+    - id: lvl1_woodland_walk
+      fatto: The inventor needs sticks to build a shelter for wildlife.
+      daFare: 
+      immagine: {fileID: 0}
+    - id: lvl1_woodland_walk_done
+      fatto: Together we built a safe shelter for the woodland creatures.
+      daFare: Collect sticks and build a shelter
+      immagine: {fileID: 0}
+  etichettaNonno: "Grandfather's diary \u2013 Past"
+  etichettaNipote: "Present \u2013 Grandchild"
+  font: {fileID: 11400000, guid: 8a89fa14b10d46a99122fd4f73fca9a2, type: 2}
+  coloreTitolo: {r: 0.19999999, g: 0.12659767, b: 0.07358488, a: 1}
+  inchiostroNonno: {r: 0.2905661, g: 0.19473583, b: 0.10471344, a: 1}
+  inchiostroNipote: {r: 0.1, g: 0.1, b: 0.1, a: 1}
+  colorePolaroid: {r: 0.97, g: 0.95, b: 0.89, a: 1}
+  coloreNastro: {r: 0.93, g: 0.9, b: 0.78, a: 0.6}
+  scalaTesto: 0.85
+  larghezzaImmagine: 0.32
+  evidenziaProssimaMeta: 0
+  durataScrittura: 1.6
+  tastiDebug: 0
+--- !u!224 &146373247
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 146373245}
+  m_LocalRotation: {x: 0, y: -0, z: 0.015035517, w: -0.999887}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.85, y: 0.9, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 661835306}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 358.277}
+  m_AnchorMin: {x: 0.57, y: 0.2}
+  m_AnchorMax: {x: 0.81, y: 0.78}
+  m_AnchoredPosition: {x: -583, y: 24}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1001 &146575685
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21670,6 +21778,7 @@ MonoBehaviour:
   zonaPulitaFinale: 0.1
   margineFango: 0.12
   tempoMaxGoccia: 5
+  tolleranzaInput: 0.06
   ricordoNonno: "Dal taccuino del nonno:\n\xABMi fermai alla baita di una giovane del posto. Mi offr\xEC un pranzo abbondante, ma rifiutai: mi bast\xF2 l'acqua del torrente, freschissima e abbondante, bevuta a grandi sorsi.\xBB"
   presente: "Oggi il torrente \xE8 un rigagnolo fangoso. Riempi il secchio goccia dopo goccia, senza scivolare."
   istruzioni: "[A] o [D] = passo sulla roccia (premi il tasto indicato in tempo)\n[SPAZIO] = raccogli la goccia quando l'indicatore \xE8 nell'azzurro\nAttenzione al fango!"
@@ -69851,6 +69960,54 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 9069115365609054727, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
   m_PrefabInstance: {fileID: 510877551}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &511369541
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 511369542}
+  - component: {fileID: 511369543}
+  m_Layer: 0
+  m_Name: Journal_Level01
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &511369542
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 511369541}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.8598083, z: -0, w: 0.51061684}
+  m_LocalPosition: {x: 24.169998, y: 10.002204, z: -126.520035}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &511369543
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 511369541}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2759c7b0f584c4db8b897b0a6bb004c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Level01JournalProgress
+  anziana: {fileID: 939198763}
+  malgaro: {fileID: 1180283086}
+  inventore: {fileID: 518672713}
+  paginaDiario: {fileID: 146373246}
 --- !u!1001 &511377157
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -90167,6 +90324,109 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5440527854416705386, guid: fd3805dc159c039ef40235d56183dc17, type: 3}
   m_PrefabInstance: {fileID: 661834853}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &661835305
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 661835306}
+  - component: {fileID: 661835309}
+  - component: {fileID: 661835308}
+  - component: {fileID: 661835307}
+  m_Layer: 5
+  m_Name: FotoSulDiario
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &661835306
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 661835305}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0, y: 0, z: 0}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 146373247}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0, y: 0}
+--- !u!114 &661835307
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 661835305}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GraphicRaycaster
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+--- !u!114 &661835308
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 661835305}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
+  m_UiScaleMode: 1
+  m_ReferencePixelsPerUnit: 100
+  m_ScaleFactor: 1
+  m_ReferenceResolution: {x: 1920, y: 1080}
+  m_ScreenMatchMode: 0
+  m_MatchWidthOrHeight: 0.5
+  m_PhysicalUnit: 3
+  m_FallbackScreenDPI: 96
+  m_DefaultSpriteDPI: 96
+  m_DynamicPixelsPerUnit: 1
+  m_PresetInfoIsWorld: 0
+--- !u!223 &661835309
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 661835305}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 0
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 0
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 0
+  m_TargetDisplay: 0
 --- !u!1001 &662009581
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -309591,6 +309851,22 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5714425160536043505, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 946835968}
+    - target: {fileID: 5714425160536043505, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+      propertyPath: paginaDestra
+      value: 
+      objectReference: {fileID: 146373246}
+    - target: {fileID: 5714425160536043505, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+      propertyPath: fotoSulDiario
+      value: 
+      objectReference: {fileID: 661835305}
+    - target: {fileID: 5714425160536043505, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+      propertyPath: blockPlayerWhileReading
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 5663280633863113338, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
     - {fileID: 5196132931757940271, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
@@ -309621,6 +309897,8 @@ SceneRoots:
   - {fileID: 1518514101}
   - {fileID: 1994045792}
   - {fileID: 223294892}
+  - {fileID: 511369542}
+  - {fileID: 661835306}
   - {fileID: 1982554658}
   - {fileID: 1183270191}
   - {fileID: 771938830}

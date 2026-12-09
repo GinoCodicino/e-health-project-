@@ -226,7 +226,7 @@ public class Anziana : MonoBehaviour
 
         if (haParlato && punto != null && !punto.completato)
         {
-            GUI.Box(new Rect(20, 20, 420, 58), "OBJECTIVE: Collect water from the stream");
+            Level01ObjectiveHUD.Draw(this, "OBJECTIVE: Collect water from the stream");
         }
     }
 }

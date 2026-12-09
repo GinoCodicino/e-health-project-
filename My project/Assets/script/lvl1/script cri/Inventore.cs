@@ -263,7 +263,7 @@ public class Inventore : MonoBehaviour
 
         if (stato == Stato.InCorso)
         {
-            GUI.Box(new Rect(20, 20, 420, 58), "OBJECTIVE: Help the inventor collect the sticks");
+            Level01ObjectiveHUD.Draw(this, "OBJECTIVE: Help the inventor collect the sticks");
         }
     }
 }

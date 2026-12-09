@@ -252,11 +252,11 @@ public class Malgaro : MonoBehaviour
         {
             if (!punto.completato)
             {
-                GUI.Box(new Rect(20, 20, 420, 58), "OBJECTIVE: Find the calf among the rocks");
+                Level01ObjectiveHUD.Draw(this, "OBJECTIVE: Find the calf among the rocks");
             }
             else if (vitellino != null && !vitellino.consegnato)
             {
-                GUI.Box(new Rect(20, 20, 420, 58), "OBJECTIVE: Bring the calf back to the herdsman");
+                Level01ObjectiveHUD.Draw(this, "OBJECTIVE: Bring the calf back to the herdsman");
             }
         }
     }

@@ -126,6 +126,9 @@ public class QTEAcqua : MonoBehaviour
 
         ResetPartita();
         MostraIntro();
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        Debug.Log("[QTEAcqua] Developer shortcut ready: L.", this);
+#endif
     }
 
     void Chiudi()
@@ -168,6 +171,10 @@ public class QTEAcqua : MonoBehaviour
     // ------------------------------------------------------------
     void Update()
     {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        if (DebugShortcutPressed() && DebugCompleteWater())
+            return;
+#endif
         switch (fase)
         {
             case Fase.Intro:
@@ -181,6 +188,47 @@ public class QTEAcqua : MonoBehaviour
                 break;
         }
     }
+
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+    // Accept a held key as well as a press in case the input event happened
+    // between two game updates. The legacy backend is only read if enabled.
+    bool DebugShortcutPressed()
+    {
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard != null &&
+            (keyboard.lKey.wasPressedThisFrame || keyboard.lKey.isPressed))
+            return true;
+#if ENABLE_LEGACY_INPUT_MANAGER
+        if (Input.GetKeyDown(KeyCode.L) || Input.GetKey(KeyCode.L))
+            return true;
+#endif
+        return false;
+    }
+
+    // Backup for keyboard events received by the editor's Game view.
+    void OnGUI()
+    {
+        if (!InCorso || fase == Fase.Fermo) return;
+        Event e = Event.current;
+        if (e != null && e.type == EventType.KeyDown && e.keyCode == KeyCode.L)
+        {
+            e.Use();
+            DebugCompleteWater();
+        }
+    }
+
+    bool DebugCompleteWater()
+    {
+        if (!InCorso || fase == Fase.Fermo) return false;
+
+        // Follow the normal victory path, including quest and diary listeners.
+        // Chiudi changes the phase first, so victory cannot fire twice.
+        Chiudi();
+        onVittoria?.Invoke();
+        Debug.Log("[QTEAcqua] Debug L: victory event invoked.", this);
+        return true;
+    }
+#endif
 
     float Progresso()
     {

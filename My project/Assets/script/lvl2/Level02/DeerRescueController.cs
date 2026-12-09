@@ -603,26 +603,22 @@ namespace Level02.DeerRescue
         void OpenTreatment()
         {
             Close();
+
             careGame.Open(player, won =>
             {
                 closedFrame = Time.frameCount;
+
                 if (!won || !progress.CompleteCare()) return;
+
                 if (deerView != null) deerView.Heal();
-                void OpenTreatment()
+
+                DiarioProgressi.Completa(DiarioProgressi.Cervo);
+
+                Speak(rangerName, new[]
                 {
-                    Close();
-                    careGame.Open(player, won =>
-                    {
-                        closedFrame = Time.frameCount;
-                        if (!won || !progress.CompleteCare()) return;
-                        if (deerView != null) deerView.Heal();
-                        DiarioProgressi.Completa(DiarioProgressi.Cervo);   // ← AGGIUNGI QUESTA
-                        Speak(rangerName, new[]{"The deer is free and its injured leg is dressed. I will stay here while it rests.",
-            "You brought everyone together to help. Your grandfather would have loved that."}, Close);
-                    });
-                }
-                Speak(rangerName, new[]{"The deer is free and its injured leg is dressed. I will stay here while it rests.",
-                    "You brought everyone together to help. Your grandfather would have loved that."}, Close);
+                    "The deer is free and its injured leg is dressed. I will stay here while it rests.",
+                    "You brought everyone together to help. Your grandfather would have loved that."
+                }, Close);
             });
         }
         // Il vecchio componente di trascinamento puo restare nel progetto senza riferimenti mancanti.

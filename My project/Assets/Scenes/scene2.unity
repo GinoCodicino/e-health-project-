@@ -687531,7 +687531,7 @@ MonoBehaviour:
   encounterPoint: {fileID: 581678107}
   ranger: {fileID: 1771162439}
   endPoint: {fileID: 1174916308}
-  testStartFromMiaEncounter: 0
+  testStartFromMiaEncounter: 1
   deerPoint: {fileID: 1157609716}
   deerView: {fileID: 2091387425}
   dialogueDistance: 1.9

@@ -158927,6 +158927,8 @@ GameObject:
   - component: {fileID: 1183270190}
   - component: {fileID: 1183270189}
   - component: {fileID: 1183270192}
+  - component: {fileID: 1183270194}
+  - component: {fileID: 1183270193}
   m_Layer: 0
   m_Name: EndOfTheLevel
   m_TagString: Untagged
@@ -159012,6 +159014,50 @@ MonoBehaviour:
   giocatore: {fileID: 946835973}
   testoProssimoLivello: {fileID: 1915855087}
   nomeScenaSuccessiva: LVL1INTO2
+--- !u!114 &1183270193
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1183270188}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e03d3ef95d004d46a1212c1894164a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Level01ExitGuidance
+  player: {fileID: 946835968}
+  markerPoint: {fileID: 0}
+  journal: {fileID: 1543896532}
+  ringRadius: 3
+  labelHeight: 3.5
+  objectiveText: 'OBJECTIVE: Reach the end of the level'
+  markerText: NEXT LEVEL
+  showObjective: 1
+--- !u!114 &1183270194
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1183270188}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 001c4cb90f4acba46b0ea1cf963eb669, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::QuestMarker
+  target: {fileID: 0}
+  player: {fileID: 0}
+  radius: 3
+  height: 6
+  color: {r: 1, g: 0.7, b: 0.1, a: 1}
+  lineWidth: 0.08
+  ringSegments: 48
+  ringHeight: 0.1
+  showLabel: 1
+  title: OBJECTIVE
+  insideText: You are here
+  fontSize: 3
 --- !u!1001 &1183417764
 PrefabInstance:
   m_ObjectHideFlags: 0

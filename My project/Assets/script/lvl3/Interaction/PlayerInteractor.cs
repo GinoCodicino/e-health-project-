@@ -24,11 +24,17 @@ public class PlayerInteractor : MonoBehaviour
     /// <summary>The interactable the prompt is shown for, null if none.</summary>
     public IInteractable Current { get; private set; }
 
+    /// <summary>
+    /// The player is held by a dialogue or a cutscene (PlayerControl.IsLocked): no prompt, and E does nothing.
+    /// Kept for the scripts that read it (QuestObjectiveHud).
+    /// </summary>
+    public static bool Blocked => PlayerControl.IsLocked;
+
     private GUIStyle style;
 
     private void Update()
     {
-        Current = DialogueRunner.IsBusy ? null : FindClosest();
+        Current = DialogueRunner.IsBusy || PlayerControl.IsLocked ? null : FindClosest();
 
         var kb = Keyboard.current;
         if (Current != null && kb != null && kb.eKey.wasPressedThisFrame)

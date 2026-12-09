@@ -14,6 +14,18 @@ public static class ClimbGameSession
 
     private static Arrival pending = Arrival.None;
 
+    /// <summary>
+    /// True while the mountain scene is being loaded back from the mini-game (until the arrival point
+    /// reads it in Start): the level keeps its state (quest, Ethan gone...) instead of starting over.
+    /// </summary>
+    public static bool ComingBack => pending != Arrival.None;
+
+    /// <summary>The player won the mini-game and is (or was) on the summit.</summary>
+    public static bool SummitReached { get; private set; }
+
+    /// <summary>The level starts over (not coming back from the mini-game). Called by Level3Progress.Reset.</summary>
+    public static void ResetLevel() => SummitReached = false;
+
     public static void LoadClimbGame()
     {
         pending = Arrival.None;
@@ -31,6 +43,7 @@ public static class ClimbGameSession
     public static void GoToSummit()
     {
         pending = Arrival.Summit;
+        SummitReached = true;
         SceneManager.LoadScene(MountainScene);
     }
 

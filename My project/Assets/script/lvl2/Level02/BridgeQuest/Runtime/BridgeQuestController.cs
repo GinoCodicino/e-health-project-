@@ -14,6 +14,8 @@ namespace Level02.BridgeMission
         public playercontroller player;
         public Transform fisher;
         public Transform woodcutter;
+        public InquadraturaDialogo vistaNoah;
+        public InquadraturaDialogo vistaRowan;
         public Transform bridgeInteraction;
         public BridgeCondition bridge;
         [Header("Minigioco travi (in scena)")]
@@ -29,8 +31,10 @@ namespace Level02.BridgeMission
         {
             get
             {
+                
                 return !requireMushroomQuest ||
-                    (mushroomQuest != null && mushroomQuest.CurrentStage == ForestQuest.Stage.RepairRoof);
+                    (mushroomQuest != null && mushroomQuest.CurrentStage == ForestQuest.Stage.RoofRepaired);
+
             }
         }
         [Header("Dialoghi")]
@@ -316,6 +320,7 @@ namespace Level02.BridgeMission
         }
         void TalkFisher()
         {
+            if (vistaNoah) vistaNoah.Apri(player);
             if (progress.Stage == BridgeStage.MeetFisher)
             {
                 Speak(fisherName, new[] { "Oh, this bridge... Good morning! What brings you to the river?" }, () => { });
@@ -356,6 +361,7 @@ namespace Level02.BridgeMission
         }
         void TalkWoodcutter()
         {
+            if (vistaRowan) vistaRowan.Apri(player);
             if (progress.Stage == BridgeStage.MeetFisher)
             { Speak(woodcutterName, new[] { "Hello! If you need help with the bridge, speak to " + fisherName + " by the river first." }, Close); return; }
             if (progress.Stage == BridgeStage.FindWoodcutter)
@@ -394,6 +400,7 @@ namespace Level02.BridgeMission
         }
         void OfferPlanks()
         {
+            if (vistaRowan) vistaRowan.Apri(player);
             Speak(woodcutterName, new[] { "Good work! Here are three planks of different lengths.", "Take them to the bridge. Drag each plank into the gap with the same length." }, () =>
             {
                 if (progress.TakePlanks()) Close();
@@ -469,6 +476,7 @@ namespace Level02.BridgeMission
             if (progress.Stage == BridgeStage.ReportRepair)
             {
                 bridge.SetRepaired(true);
+                DiarioProgressi.Completa(DiarioProgressi.Ponte);   // ← AGGIUNGI QUESTA
                 Speak("BRIDGE REPAIRED", new[] { "All three planks fit. The bridge is safe to cross!", "Return to " + fisherName + " and tell him the good news." }, Close);
             }
             else puzzleFeedback.text = "Good fit! Drag the next plank into place.";
@@ -481,6 +489,8 @@ namespace Level02.BridgeMission
         }
         public void Close()
         {
+            if (vistaNoah) vistaNoah.Chiudi();
+            if (vistaRowan) vistaRowan.Chiudi();
             if (typing != null) StopCoroutine(typing);
             typing = null; isTyping = false;
             mode = ScreenMode.None;
@@ -499,7 +509,8 @@ namespace Level02.BridgeMission
             else if (Near(fisher) && Distance(fisher) <= Distance(woodcutter))
                 text = progress.Stage == BridgeStage.MeetFisher ? fisherName + ": 'That bridge... what a mess.'\nE - Talk" : "E - Talk to " + fisherName;
             else if (Near(woodcutter)) text = "E - Talk to " + woodcutterName;
-            if (text != "") GUI.Box(new Rect(Screen.width / 2 - 220, Screen.height - 105, 440, 65), text);
+            if (text != "")
+                GUI.Box(new Rect(Screen.width * 0.5f - 170f, Screen.height - 85f, 340f, 42f), text);
             if (showLegacyInventory && progress.Stage == BridgeStage.RepairBridge) GUI.Box(new Rect(20, 20, 280, 40), "Planks remaining: " + progress.Planks + " / 3");
         }
         void OnDisable() { UnbindBeam(); Close(); if (marker != null) marker.Hide(); }

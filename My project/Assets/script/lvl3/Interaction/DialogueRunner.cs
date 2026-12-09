@@ -56,7 +56,6 @@ public class DialogueRunner : MonoBehaviour
     private int index, convinced;
     private bool shown, endingAdded;
     private int shownFrame, closedFrame = -1;
-    private Behaviour[] lockedPlayer;
     private CursorLockMode oldCursorLock;
     private bool oldCursorVisible;
 
@@ -77,9 +76,10 @@ public class DialogueRunner : MonoBehaviour
     /// </summary>
     public static void Play(DialogueData data, string defaultSpeaker, Action onFinished = null, Action stage = null)
     {
-        if (data == null || data.lines == null || data.lines.Length == 0) { onFinished?.Invoke(); return; }
+        DialogueLine[] start = data != null ? data.StartLines : null;
+        if (start == null || start.Length == 0) { onFinished?.Invoke(); return; }
         if (instance == null) instance = new GameObject("DialogueRunner").AddComponent<DialogueRunner>();
-        instance.Open(data, defaultSpeaker, onFinished, stage);
+        instance.Open(data, start, defaultSpeaker, onFinished, stage);
     }
 
     /// <summary>Same as E / Space: shows the whole line if it is being typed, otherwise the next line.
@@ -104,11 +104,11 @@ public class DialogueRunner : MonoBehaviour
     /// <summary>True when the dialogue waits for the player to pick an answer.</summary>
     public static bool IsWaitingForAnswer => IsOpen && instance.shown && instance.WaitingForChoice;
 
-    private void Open(DialogueData data, string speaker, Action finished, Action stage)
+    private void Open(DialogueData data, DialogueLine[] start, string speaker, Action finished, Action stage)
     {
         dialogue = data;
         lines.Clear();
-        lines.AddRange(data.lines);
+        lines.AddRange(start);
         defaultSpeaker = speaker;
         onFinished = finished;
         index = 0;
@@ -162,12 +162,13 @@ public class DialogueRunner : MonoBehaviour
     }
 
     // The player's line and the NPC's reaction come right after the question.
+    // In a conversation tree, the reaction then offers the next answers of that branch.
     private void Choose(DialogueChoice choice)
     {
         convinced += choice.convince;
         ChoiceMade?.Invoke(choice);
         lines.Insert(index + 1, new DialogueLine { speaker = PlayerName, text = choice.playerLine, source = choice.source });
-        lines.Insert(index + 2, new DialogueLine { text = choice.reaction });
+        lines.Insert(index + 2, new DialogueLine { text = choice.reaction, choices = choice.next });
         Next();
     }
 
@@ -200,7 +201,7 @@ public class DialogueRunner : MonoBehaviour
 
     private bool IsLastLine => index >= lines.Count - 1 && (endingAdded || dialogue.endings == null || dialogue.endings.Length == 0);
 
-    // The player stops moving and the mouse cursor is freed to click the buttons.
+    // The player stops moving (PlayerControl) and the mouse cursor is freed to click the buttons.
     private void LockPlayer(bool locked)
     {
         if (locked)
@@ -209,21 +210,14 @@ public class DialogueRunner : MonoBehaviour
             oldCursorVisible = Cursor.visible;
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
+            PlayerControl.Lock(this);
         }
         else
         {
             Cursor.lockState = oldCursorLock;
             Cursor.visible = oldCursorVisible;
+            PlayerControl.Unlock(this);
         }
-
-        if (lockedPlayer == null)
-        {
-            var controller = FindFirstObjectByType<playercontroller>();
-            if (controller == null) return;
-            lockedPlayer = new Behaviour[] { controller, controller.GetComponent<playerinputcontroller>() };
-        }
-        foreach (var b in lockedPlayer)
-            if (b != null) b.enabled = !locked;
     }
 
     // ---------------- interface ----------------

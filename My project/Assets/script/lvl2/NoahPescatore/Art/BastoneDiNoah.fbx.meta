@@ -1,0 +1,33 @@
+fileFormatVersion: 2
+guid: 4de58da9c7f94d12901b2f0b6f4a72e8
+ModelImporter:
+  serializedVersion: 22200
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Tavolozza_Noah
+    second: {fileID: 2100000, guid: 93845c86933a441db16d92c58cc366ae, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+  isReadable: 0
+  meshes:
+    globalScale: 1
+    addColliders: 0
+    useFileUnits: 1
+    useFileScale: 1
+    preserveHierarchy: 1
+    bakeAxisConversion: 0
+    meshCompression: 0
+  tangentSpace:
+    normalImportMode: 0
+    tangentImportMode: 3
+  animationType: 0
+  importAnimation: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

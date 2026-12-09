@@ -2,6 +2,7 @@ using UnityEngine;
 
 /// <summary>
 /// Spins a helicopter's rotors and slows them down, as if the engine was just turned off.
+/// SpinUp() starts the engine again (e.g. before take-off).
 /// Put it on the helicopter and drag the main and tail rotor objects into the fields.
 /// </summary>
 public class HelicopterRotor : MonoBehaviour
@@ -28,6 +29,8 @@ public class HelicopterRotor : MonoBehaviour
     [SerializeField] private float easing = 2f;
 
     private float elapsed;
+    private bool spinningUp;
+    private float spinUpFrom, spinUpTo, spinUpDuration;
 
     /// <summary>Current main rotor speed in degrees per second.</summary>
     public float CurrentSpeed { get; private set; }
@@ -38,11 +41,26 @@ public class HelicopterRotor : MonoBehaviour
         CurrentSpeed = startSpeed;
     }
 
+    /// <summary>Starts the engine: the rotors speed up to targetSpeed in duration seconds.</summary>
+    public void SpinUp(float targetSpeed, float duration)
+    {
+        spinningUp = true;
+        elapsed = 0f;
+        spinUpFrom = CurrentSpeed;
+        spinUpTo = targetSpeed;
+        spinUpDuration = Mathf.Max(0.01f, duration);
+    }
+
     private void Update()
     {
         elapsed += Time.deltaTime;
-        float t = slowDownDuration > 0f ? Mathf.Clamp01(elapsed / slowDownDuration) : 1f;
-        CurrentSpeed = Mathf.Lerp(startSpeed, endSpeed, Mathf.Pow(t, easing));
+        if (spinningUp)
+            CurrentSpeed = Mathf.Lerp(spinUpFrom, spinUpTo, Mathf.SmoothStep(0f, 1f, elapsed / spinUpDuration));
+        else
+        {
+            float t = slowDownDuration > 0f ? Mathf.Clamp01(elapsed / slowDownDuration) : 1f;
+            CurrentSpeed = Mathf.Lerp(startSpeed, endSpeed, Mathf.Pow(t, easing));
+        }
 
         if (CurrentSpeed <= 0.01f) return;
 

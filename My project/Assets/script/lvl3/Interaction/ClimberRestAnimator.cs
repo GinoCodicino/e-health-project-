@@ -57,6 +57,24 @@ public class ClimberRestAnimator : MonoBehaviour
 
     private Vector3 spineRestPos, headRestPos, leftRestPos, rightRestPos, footLeftRestPos, footRightRestPos;
     private Quaternion spineRestRot, headRestRot, leftRestRot, rightRestRot;
+    [Header("Playing music (MandolinPerformance)")]
+    [Tooltip("Where the left hand holds the neck of the instrument.")]
+    [SerializeField] private Transform neckHold;
+    [Tooltip("Where the right hand picks the strings.")]
+    [SerializeField] private Transform strumPoint;
+    [Tooltip("Tremolo picking: strokes per second.")]
+    [SerializeField] private float strumRate = 6f;
+    [SerializeField] private float strumAmplitude = 0.03f;
+
+    /// <summary>He sits up, holds the instrument and plays it (hands on neckHold and strumPoint).</summary>
+    public bool PlayingMusic { get; set; }
+
+    public void SetInstrument(Transform neck, Transform strum)
+    {
+        neckHold = neck;
+        strumPoint = strum;
+    }
+
     private Transform rig;
     private Vector3 rigRestPos;
     private bool restCaptured;
@@ -73,11 +91,8 @@ public class ClimberRestAnimator : MonoBehaviour
 
     private void Start()
     {
-        if (player == null)
-        {
-            var controller = FindAnyObjectByType<playercontroller>();
-            if (controller != null) player = controller.transform;
-        }
+        // the player set in the Inspector comes first
+        if (player == null) player = Player.Transform;
     }
 
     private void LateUpdate()
@@ -105,15 +120,14 @@ public class ClimberRestAnimator : MonoBehaviour
     /// <summary>Finds the bones of the cubic character rig by name.</summary>
     public void FindBones()
     {
-        foreach (var t in GetComponentsInChildren<Transform>(true))
-        {
-            if (spine == null && t.name == "Spine00") spine = t;
-            else if (head == null && t.name == "Head") head = t;
-            else if (handLeft == null && t.name == "Arm_L") handLeft = t;
-            else if (handRight == null && t.name == "Arm_R") handRight = t;
-            else if (footLeft == null && t.name == "Foot_L") footLeft = t;
-            else if (footRight == null && t.name == "Foot_R") footRight = t;
-        }
+        // bones assigned by hand in the Inspector are kept
+        CubeRig bones = CubeRig.Find(transform);
+        spine = CubeRig.Keep(spine, bones.Spine);
+        head = CubeRig.Keep(head, bones.Head);
+        handLeft = CubeRig.Keep(handLeft, bones.HandLeft);
+        handRight = CubeRig.Keep(handRight, bones.HandRight);
+        footLeft = CubeRig.Keep(footLeft, bones.FootLeft);
+        footRight = CubeRig.Keep(footRight, bones.FootRight);
         if (spine != null) rig = spine.parent;
     }
 
@@ -214,6 +228,8 @@ public class ClimberRestAnimator : MonoBehaviour
             summitPitch = -Mathf.Clamp(Mathf.Atan2(local.y, new Vector2(local.x, local.z).magnitude) * Mathf.Rad2Deg, 0f, 35f);
         }
 
+        if (PlayingMusic && neckHold != null && strumPoint != null) { EvaluatePlaying(t); return; }
+
         // Body: slumped forward, a little straighter when he looks up or at the player.
         float lean = slump * (1f - 0.5f * up - 0.3f * playerWeight) + breath * 1.5f - sigh * 5f;
         spine.localPosition = spineRestPos + new Vector3(0f, breath * breathing + sigh * 0.12f, 0f);
@@ -232,6 +248,25 @@ public class ClimberRestAnimator : MonoBehaviour
         handRight.localPosition = handsOnKnees + bob;
         handLeft.localRotation = leftRestRot * Quaternion.Euler(20f, 0f, 0f);
         handRight.localRotation = rightRestRot * Quaternion.Euler(20f, 0f, 0f);
+    }
+
+    // Sitting up with the instrument: slow sway with the music, eyes on the strings now and then,
+    // left hand on the neck, right hand picking fast and small (mandolin tremolo).
+    private void EvaluatePlaying(float t)
+    {
+        float sway = Mathf.Sin(t * 1.1f);
+        spine.localPosition = spineRestPos;
+        spine.localRotation = spineRestRot * Quaternion.Euler(4f + Mathf.Sin(t * 0.55f) * 2f, sway * 4f, sway * 3f);
+
+        float lookDown = Mathf.Clamp01(Mathf.Sin(t * 0.3f) * 1.5f) * 18f;
+        head.localPosition = headRestPos;
+        head.localRotation = headRestRot * Quaternion.Euler(6f + lookDown, -15f + sway * 8f, -sway * 6f);
+
+        handLeft.position = neckHold.position;
+        handLeft.rotation = neckHold.rotation;
+        float pick = Mathf.Sin(t * Mathf.PI * 2f * strumRate) * strumAmplitude;
+        handRight.position = strumPoint.position + strumPoint.right * pick;
+        handRight.rotation = strumPoint.rotation;
     }
 
     private void OnDisable()

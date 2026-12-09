@@ -1,0 +1,47 @@
+DIARIO DEL NONNO - pagina destra
+================================
+
+All'inizio ogni sezione mostra il ricordo del nonno (disegno a seppia + frase) e la
+prossima meta del giocatore. Quando il nipote completa una tappa, la riga si riscrive:
+foto con lo scotch + frase del nipote in inchiostro blu.
+
+1) INSTALLAZIONE
+   - Trascina questa cartella "Diario" in Assets/JournalBook/.
+     La sottocartella Resources/Diario deve tenere questo nome (i disegni si caricano da lì).
+   - Sostituisci il CONTENUTO del tuo JournalBookController.cs con la nuova versione
+     (non aggiungerlo come secondo file: due classi con lo stesso nome non compilano).
+
+2) LA PAGINA
+   - In JournalBook > Book_Hinge_Back > Book_Content_Right disattiva Photo_Glacier,
+     Photo_Glacier_Frame, Photo_Tape_BotRight, Photo_Tape_TopLeft, Text_Caption_Placeholder.
+   - Crea un Canvas "FotoSulDiario" e dentro un oggetto vuoto "PaginaDestra"
+     con il componente Diario Pagina Destra.
+   - Nel campo "Libro" di Diario Pagina Destra trascina JournalBook: la pagina si appoggia
+     da sola sulle righe Rule_R_01...Rule_R_10 della pagina destra (giusta a ogni risoluzione).
+     Testo capovolto? spunta "Capovolgi". Pagina sinistra? Prefisso Righe = Rule_L.
+   - Per provare senza giocare tutto: spunta "Tasti Debug" e, a diario aperto,
+     premi 1 funghi, 2 tetto, 3 ponte, 4 cervo, 0 azzera.
+   - Testi, titoli e immagini si cambiano nell'Inspector (sezione "Sezioni").
+     Per tornare ai testi predefiniti: menu (tre puntini) del componente > Reset.
+
+3) COLLEGARE LE QUEST (scegli un modo)
+   a) Una riga nel punto in cui la quest è finita:
+        DiarioProgressi.Completa(DiarioProgressi.Funghi);  // game1_funghi
+        DiarioProgressi.Completa(DiarioProgressi.Tetto);   // Quest_RoofSearchArea_MOV
+        DiarioProgressi.Completa(DiarioProgressi.Ponte);   // Level02_BridgeQuest
+        DiarioProgressi.Completa(DiarioProgressi.Cervo);   // Level02_DeerRescue
+   b) Senza codice: oggetto vuoto sempre attivo + DiarioTappaTrigger.
+        - "Quando Oggetto Si Attiva": ponte riparato / tetto nuovo che compare a fine quest
+        - "Quando Oggetto Si Disattiva O Sparisce": ponte rotto / albero sul cervo che sparisce
+        - "Solo Da Evento": chiama Completa() da un UnityEvent o Animation Event
+
+4) FOTO VERE DEL LUOGO (facoltativo, consigliato per il ponte)
+   - Oggetto vuoto "FotoPonte" + DiarioPuntoFoto, Id Tappa = ponte.
+   - Inquadra il ponte nella Scene view, seleziona FotoPonte, Ctrl+Shift+F.
+   - A quest finita (dopo "Ritardo" secondi) il gioco scatta la foto e la incolla nel diario.
+   - Senza punto foto si usa il disegno a penna blu di riserva.
+
+5) NEL JOURNALBOOK (facoltativo)
+   - Pagina Destra: trascina PaginaDestra.
+   - Immagine Ingrandita: l'Image dentro FotoIngrandita -> il tasto F mostra l'ultima foto del nipote.
+   - Avviso Aggiornamento: un testo HUD tipo "Diario aggiornato [B]", appare per qualche secondo.

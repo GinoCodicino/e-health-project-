@@ -57,6 +57,8 @@ public class Inventore : MonoBehaviour
     string[] righeAttuali;
     int indice;
     bool parlando;
+    int frameAperturaDialogo = -1;
+    bool saltoRichiesto;
     System.Action allaFine;
     playerinputcontroller inputController;
 
@@ -102,12 +104,42 @@ public class Inventore : MonoBehaviour
                     transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(dir), Time.deltaTime * 4f);
             }
 
-            if (InterazionePremuta() || (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame))
+            // La E che apre il dialogo non deve anche saltarlo.
+            if (Time.frameCount == frameAperturaDialogo) return;
+
+            bool salta = Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame;
+            bool spazio = Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame;
+            bool click = Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
+            bool interazione = inputController != null && inputController.ConsumeInteractRequest();
+
+            // Evita che SPACE lasci una richiesta di salto fisico al giocatore.
+            if (inputController != null) inputController.ConsumeJumpRequest();
+
+            if (salta)
+            {
+                // Completa il dialogo dopo gli Update degli altri oggetti.
+                saltoRichiesto = true;
+            }
+            else if (spazio || click || interazione)
+            {
                 Avanti();
+            }
             return;
         }
 
-        if (InRange() && InterazionePremuta()) Interagisci();
+        if (player.canMove && InRange() && InterazionePremuta()) Interagisci();
+    }
+
+    void LateUpdate()
+    {
+        if (!saltoRichiesto) return;
+        saltoRichiesto = false;
+        if (!parlando || righeAttuali == null || righeAttuali.Length == 0) return;
+
+        // Usa la stessa chiusura dell'ultima battuta: mantiene missioni,
+        // animazioni, minigiochi e notifiche/eventi già esistenti.
+        indice = righeAttuali.Length - 1;
+        Avanti();
     }
 
     bool InterazionePremuta()
@@ -148,6 +180,8 @@ public class Inventore : MonoBehaviour
         indice = 0;
         allaFine = fine;
         parlando = true;
+        frameAperturaDialogo = Time.frameCount;
+        saltoRichiesto = false;
         player.canMove = false;
         AggiornaAnimazioneRiga();
     }
@@ -160,8 +194,9 @@ public class Inventore : MonoBehaviour
             parlando = false;
             if (inventoreAnimation != null) inventoreAnimation.ResumeWorking();
             player.canMove = true;
-            if (allaFine != null) allaFine();
+            System.Action fine = allaFine;
             allaFine = null;
+            fine?.Invoke();
         }
         else
         {
@@ -214,9 +249,9 @@ public class Inventore : MonoBehaviour
 
             GUIStyle hint = new GUIStyle(GUI.skin.label) { fontSize = 14, alignment = TextAnchor.LowerRight };
             hint.normal.textColor = new Color(1, 1, 1, 0.6f);
-            GUI.Label(new Rect(x, y, w - 15, h - 8), "[" + interactKey + "] continue", hint);
+            GUI.Label(new Rect(x, y, w - 15, h - 8), "[SPACE / Click] Continue    |    [E] Skip dialogue", hint);
         }
-        else if (InRange())
+        else if (player.canMove && InRange())
         {
             GUIStyle s = new GUIStyle(GUI.skin.label) { fontSize = 22, alignment = TextAnchor.MiddleCenter };
             s.normal.textColor = Color.white;

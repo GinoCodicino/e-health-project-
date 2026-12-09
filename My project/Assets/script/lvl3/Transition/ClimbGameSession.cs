@@ -23,7 +23,7 @@ public static class ClimbGameSession
     /// <summary>The player won the mini-game and is (or was) on the summit.</summary>
     public static bool SummitReached { get; private set; }
 
-    /// <summary>The level starts over (not coming back from the mini-game).</summary>
+    /// <summary>The level starts over (not coming back from the mini-game). Called by Level3Progress.Reset.</summary>
     public static void ResetLevel() => SummitReached = false;
 
     public static void LoadClimbGame()

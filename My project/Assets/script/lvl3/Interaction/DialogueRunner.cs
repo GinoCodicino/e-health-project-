@@ -56,7 +56,6 @@ public class DialogueRunner : MonoBehaviour
     private int index, convinced;
     private bool shown, endingAdded;
     private int shownFrame, closedFrame = -1;
-    private Behaviour[] lockedPlayer;
     private CursorLockMode oldCursorLock;
     private bool oldCursorVisible;
 
@@ -202,7 +201,7 @@ public class DialogueRunner : MonoBehaviour
 
     private bool IsLastLine => index >= lines.Count - 1 && (endingAdded || dialogue.endings == null || dialogue.endings.Length == 0);
 
-    // The player stops moving and the mouse cursor is freed to click the buttons.
+    // The player stops moving (PlayerControl) and the mouse cursor is freed to click the buttons.
     private void LockPlayer(bool locked)
     {
         if (locked)
@@ -211,21 +210,14 @@ public class DialogueRunner : MonoBehaviour
             oldCursorVisible = Cursor.visible;
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
+            PlayerControl.Lock(this);
         }
         else
         {
             Cursor.lockState = oldCursorLock;
             Cursor.visible = oldCursorVisible;
+            PlayerControl.Unlock(this);
         }
-
-        if (lockedPlayer == null)
-        {
-            var controller = FindFirstObjectByType<playercontroller>();
-            if (controller == null) return;
-            lockedPlayer = new Behaviour[] { controller, controller.GetComponent<playerinputcontroller>() };
-        }
-        foreach (var b in lockedPlayer)
-            if (b != null) b.enabled = !locked;
     }
 
     // ---------------- interface ----------------

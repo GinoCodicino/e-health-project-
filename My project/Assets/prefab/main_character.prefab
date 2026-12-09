@@ -313,6 +313,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8dae8aba6698a71458739b6a2d08b140, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5196132931757940271}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8dae8aba6698a71458739b6a2d08b140, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4998427987946853051}
   m_SourcePrefab: {fileID: 100100000, guid: 8dae8aba6698a71458739b6a2d08b140, type: 3}
 --- !u!1 &71717131789341169 stripped
 GameObject:
@@ -442,6 +445,26 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterWalkAnimation
   minimumWalkSpeed: 0.05
+--- !u!114 &4998427987946853051
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 71717131789341169}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 037316fc36048491da5eca12007ae2dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerFootsteps
+  grassSteps:
+  - {fileID: 8300000, guid: a5006daea297e4bff97a920178dc74de, type: 3}
+  - {fileID: 8300000, guid: 4fba306d763ad43deb63fa94ecaa91f5, type: 3}
+  volume: 0.5
+  pitchRange: {x: 0.9, y: 1.1}
+  volumeVariation: {x: 0.85, y: 1}
+  stepLength: 1.8
+  teleportDistance: 1
 --- !u!4 &843610146619607883 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8dae8aba6698a71458739b6a2d08b140, type: 3}

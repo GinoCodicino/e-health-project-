@@ -8,7 +8,7 @@ import json
 import torch
 
 from core.LLM import AnswerStore, LLMGeneration, LLMLoader, PersonaLoader
-from core.interaction import add_reply, interact
+from core.interaction import DIALOGUE_CONTEXT_FILE, add_reply, interact, load_dialogue_persona
 from scripts.options import DEFAULT_MODEL, argument_parser, output_folder
 
 TEMPERATURE = 1
@@ -26,7 +26,7 @@ def print_tree(node, level=0):
 
 def load_generation(model_name, persona_number, folder):
     (folder / "log").mkdir(parents=True, exist_ok=True)
-    persona = PersonaLoader().load(persona_number)
+    persona = load_dialogue_persona(PersonaLoader().load(persona_number), folder)
     model = LLMLoader().load(model_name)
     return LLMGeneration(model, persona, AnswerStore(folder / "log/interaction.txt"))
 
@@ -40,6 +40,9 @@ def run_interaction(command, argument=None, model_name=DEFAULT_MODEL, persona_nu
         generation = load_generation(model_name, persona_number, folder)
         answer = interact(generation, argument, temperature=TEMPERATURE)
         run = {"model": model_name, "persona": persona_number, "seed": seed}
+        context_file = folder / DIALOGUE_CONTEXT_FILE
+        if context_file.exists():
+            run["dialogue_context"] = str(context_file)
         tree = {"id": "0", "stance": None, "player": argument, "persona": answer, "children": []}
     else:
         with open(tree_file) as f:

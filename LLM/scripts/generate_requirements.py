@@ -4,13 +4,13 @@ import torch
 from core.LLM import AnswerStore, LLMGeneration, LLMLoader, PersonaLoader
 from pipeline.Interview import RecordStore, RequirementWriter, run_info
 from pipeline.prompts import ANALYST
-from scripts.options import DEFAULT_MODEL, argument_parser, load_interview, output_folder
+from scripts.options import DEFAULT_MODEL, add_questions_option, argument_parser, load_interview, output_folder
 
 
-def generate_requirements(model_name=DEFAULT_MODEL, persona_number=1, folder=None, seed=42):
+def generate_requirements(model_name=DEFAULT_MODEL, persona_number=1, folder=None, seed=42, questions_file=None):
     # Get the interview we already generated 
     folder = output_folder(persona_number, folder)
-    questions, answers = load_interview(folder, persona_number) # also checks that the saved interview belongs to this persona.
+    questions, answers = load_interview(folder, persona_number, questions_file) # also checks that the saved interview belongs to this persona.
     persona = PersonaLoader().load(persona_number)
 
     # The seed helps us reproduce a run. Create the log folder if it doesn't exist yet.
@@ -41,8 +41,9 @@ def generate_requirements(model_name=DEFAULT_MODEL, persona_number=1, folder=Non
 
 if __name__ == "__main__":
     # Entry point when we run: python -m scripts.generate_requirements
-    # The shared parser reads --model, --persona, --folder and --seed.
-    parser = argument_parser(__doc__)
+    # The shared parser reads --model, --persona, --folder and --seed, plus --questions
+    # (default: the questions file the interview was made with).
+    parser = add_questions_option(argument_parser(__doc__))
     args = parser.parse_args()
     # Turn the parsed options into named arguments for the function above.
     try:

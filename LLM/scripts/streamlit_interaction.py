@@ -10,7 +10,16 @@ import streamlit as st
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from core.LLM import AnswerStore, LLMGeneration, LLMLoader, PersonaLoader
-from core.interaction import MAX_TURNS, STANCES, add_reply, branch_history, find_node, interact
+from core.interaction import (
+    DIALOGUE_CONTEXT_FILE,
+    MAX_TURNS,
+    STANCES,
+    add_reply,
+    branch_history,
+    find_node,
+    interact,
+    load_dialogue_persona,
+)
 from scripts.interact import TEMPERATURE, TREE_FILE
 from scripts.options import DEFAULT_MODEL, output_folder
 
@@ -26,7 +35,7 @@ def load_model(model_name):
 
 def load_generation(model_name, persona_number, folder):
     (folder / "log").mkdir(parents=True, exist_ok=True)
-    persona = PersonaLoader().load(persona_number)
+    persona = load_dialogue_persona(PersonaLoader().load(persona_number), folder)
     return LLMGeneration(load_model(model_name), persona, AnswerStore(folder / "log/interaction.txt"))
 
 
@@ -120,6 +129,9 @@ with st.sidebar:
             st.warning("Starting a new tree replaces the one in this folder.")
         if st.form_submit_button("Start") and first_line.strip():
             run = {"model": model_name, "persona": persona_number}
+            context_file = folder / DIALOGUE_CONTEXT_FILE
+            if context_file.exists():
+                run["dialogue_context"] = str(context_file)
             with st.spinner("The persona answers..."):
                 answer = interact(load_generation(model_name, persona_number, folder), first_line.strip(),
                                   temperature=TEMPERATURE)

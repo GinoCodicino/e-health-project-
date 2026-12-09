@@ -1,12 +1,15 @@
+import json
 import re
+from pathlib import Path
 
-from core.LLM import AnswerStore, LLMGeneration, LLMLoader, PersonaLoader
+from core.LLM import AnswerStore, LLMGeneration, LLMLoader, Persona, PersonaLoader
 
 SITUATION = "You are at the base camp of a mountain whose glacier has disappeared. You came here by helicopter."
+DIALOGUE_CONTEXT_FILE = "dialogue_context.json"
+
 # the scene and the rules are given once, in the system prompt: each turn only holds what the player says,
 # so that it looks like the turns of the history (otherwise the model repeats itself)
 CHAT_RULES = (
-    f"\n{SITUATION} A visitor (the player) talks to you.\n"
     "Speak naturally in first person, directly to the player, like in a real spoken conversation.\n"
     "Answer the player's last message first: what they just said, not the beginning of the conversation.\n"
     "Each answer must bring something new: a new argument, a personal story, a doubt, a concession or a feeling. "
@@ -27,6 +30,31 @@ STANCES = {1: "agree", 2: "respectful_disagreement", 3: "angry_disagreement"}
 MAX_TURNS = 5
 
 
+def load_dialogue_persona(persona, folder):
+    """Apply a folder-specific role brief while retaining the selected persona's climate profile."""
+    context_file = Path(folder) / DIALOGUE_CONTEXT_FILE
+    if not context_file.exists():
+        return persona
+
+    with context_file.open() as file:
+        context = json.load(file)
+    if not isinstance(context, dict) or context.get("base_persona") != persona.number:
+        raise ValueError(f"{context_file} must target persona {persona.number}.")
+
+    profile = context.get("profile")
+    if not isinstance(profile, dict) or not isinstance(profile.get("dialogue_situation"), str):
+        raise ValueError(f"{context_file} must contain a profile with a dialogue_situation.")
+
+    return Persona(number=persona.number, data={**persona.data, **profile})
+
+
+def chat_instructions(generation):
+    persona_data = generation.persona.data
+    situation = persona_data.get("dialogue_situation", SITUATION)
+    guidance = persona_data.get("dialogue_guidelines", "")
+    return f"\n{situation} A visitor (the player) talks to you.\n{guidance}\n{CHAT_RULES}"
+
+
 def keep_first_turn(answer, max_sentences=MAX_SENTENCES):
     """Cut the answer where the model starts writing the next lines of the dialogue itself,
     and after max_sentences sentences (the model does not always respect the length asked)."""
@@ -34,12 +62,12 @@ def keep_first_turn(answer, max_sentences=MAX_SENTENCES):
     return " ".join(SENTENCE_REGEX.split(answer)[:max_sentences])
 
 
-def interact(generation, player_text, max_new_tokens=600, temperature=0.7, history=None):
+def interact(generation, player_text, max_new_tokens=128, temperature=0.7, history=None):
     """Send the player's sentence to the persona.
     history: previous messages of the conversation, given to the model before this sentence."""
     answer = generation.generate(
         player_text, max_new_tokens=max_new_tokens, temperature=temperature, history=history,
-        instructions=CHAT_RULES, thinking=False,
+        instructions=chat_instructions(generation), thinking=False,
     )
     return keep_first_turn(answer)
 

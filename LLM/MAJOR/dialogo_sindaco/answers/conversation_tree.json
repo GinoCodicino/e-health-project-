@@ -1,0 +1,301 @@
+{
+  "run": {
+    "model": "Qwen/Qwen3-1.7B",
+    "persona": 2,
+    "seed": 42,
+    "dialogue_context": "MAJOR/dialogo_sindaco/dialogue_context.json"
+  },
+  "tree": {
+    "id": "0",
+    "stance": null,
+    "player": "I'm following the trail my grandfather walked years ago. He told me there used to be a glacier above the village. What has changed here?",
+    "persona": "The glacier has gone, and the water we once relied on has become less reliable. It's not just a distant memory—it's part of what's happening here. The climate is changing, and that affects everything we do.",
+    "children": [
+      {
+        "id": "0.2",
+        "stance": "respectful_disagreement",
+        "player": "I understand the water is less reliable, but how do you know climate change is behind it and not just a temporary dry spell?",
+        "persona": "It's not just a temporary dry spell. The patterns are changing, and the evidence is clear. The glacier is disappearing, and that's linked to long-term warming.",
+        "children": [
+          {
+            "id": "0.2.1",
+            "stance": "agree",
+            "player": "The glacier and the water changing together does make the problem harder to dismiss. What steps are you taking to protect the supply?",
+            "persona": "We're working with the community to save what we have. Simple actions like fixing leaks and collecting rainwater can make a difference. But it's all about working together and making sure every drop counts.",
+            "children": [
+              {
+                "id": "0.2.1.1",
+                "stance": "agree",
+                "player": "What are residents doing together to protect the water that remains?",
+                "persona": "We're all doing our part—some by saving water, others by maintaining taps and toilets. The key is that when we work together, even small efforts add up. It's about being mindful and supporting each other.",
+                "children": []
+              },
+              {
+                "id": "0.2.1.2",
+                "stance": "respectful_disagreement",
+                "player": "Could both the glacier and the way the village manages water be affecting the supply?",
+                "persona": "Yes, both factors are at play. The glacier is gone, and our water management is shaping what's left. We need to be smart about how we use what's available.",
+                "children": []
+              },
+              {
+                "id": "0.2.1.3",
+                "stance": "angry_disagreement",
+                "player": "If the cause is so clear, why are people still struggling to get enough water?",
+                "persona": "Because even with the best efforts, it's a tough challenge. We're not just fighting the problem—we're learning how to live with it. It's about adapting, sharing, and being mindful of what we take.",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "0.2.2",
+            "stance": "respectful_disagreement",
+            "player": "I see why you connect them, but could water use or old pipes also contribute? How is the village checking?",
+            "persona": "The water is being used carefully, but there are still leaks and old pipes that waste it. We're working on fixing them, but it's a slow process. We need everyone to help keep the water flowing.",
+            "children": [
+              {
+                "id": "0.2.2.1",
+                "stance": "agree",
+                "player": "It’s good that the village is checking more than one cause; what have you learned so far?",
+                "persona": "We've noticed the water is less reliable, and the glacier is gone. We're also seeing more extreme weather, like longer winters and earlier springs. But the biggest change is how the water flows—and that's tied to climate change.",
+                "children": []
+              },
+              {
+                "id": "0.2.2.2",
+                "stance": "respectful_disagreement",
+                "player": "Until you know the cause, how can you choose the right solution?",
+                "persona": "We don’t know the exact cause, but the effects are clear. The glacier is gone, and that’s linked to climate change. We need to act on what we see, not wait for certainty.",
+                "children": []
+              },
+              {
+                "id": "0.2.2.3",
+                "stance": "angry_disagreement",
+                "player": "So you don’t really know what’s causing the shortage, do you?",
+                "persona": "I don’t have all the answers, but I do know the patterns are different. The glacier is gone, and that’s part of the problem. We’re looking at the data, but it’s hard to see exactly what’s causing it.",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "0.2.3",
+            "stance": "angry_disagreement",
+            "player": "You’re still blaming climate change, but how can you prove it isn’t the village’s own water system failing?",
+            "persona": "It’s not just the village’s water system—it’s part of a bigger picture. The ice is melting, and that’s happening because of global warming. We can’t control that, but we can work together to make sure every drop counts.",
+            "children": [
+              {
+                "id": "0.2.3.1",
+                "stance": "agree",
+                "player": "Maybe I was too quick to accuse you; what evidence has convinced you that climate change is involved?",
+                "persona": "The glacier is gone, and the water is less reliable. That’s not just a local issue—it’s part of a global pattern. The science is clear, and the evidence is in the changing weather, the melting ice, and the impact on our daily lives.",
+                "children": []
+              },
+              {
+                "id": "0.2.3.2",
+                "stance": "respectful_disagreement",
+                "player": "I’m not convinced yet, but I’m willing to listen—what changes have you observed over time?",
+                "persona": "The ice is gone, the streams are smaller, and the seasons are different. We used to have snowfall in spring, but now it’s late and unreliable. These changes are real, and they’re linked to climate change.",
+                "children": []
+              },
+              {
+                "id": "0.2.3.3",
+                "stance": "angry_disagreement",
+                "player": "You still haven’t proved it. Why should anyone believe you?",
+                "persona": "Because the ice is melting, and that's happening because of global warming. We can’t control that, but we can work together to make sure every drop counts.",
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "0.1",
+        "stance": "agree",
+        "player": "“That must be hard for the whole village. What changes have people noticed in their daily lives?”",
+        "persona": "It's been hard for everyone. We used to have a steady water supply, but now it's unpredictable. Some days are too dry, others too wet.",
+        "children": [
+          {
+            "id": "0.1.2",
+            "stance": "respectful_disagreement",
+            "player": "I understand, though I wonder whether water use or the village’s infrastructure also play a part. How do you separate those from climate change?",
+            "persona": "It's true—water use and infrastructure are part of the picture, but climate change is the main driver. The glacier is gone, and that's what's causing the changes. We're not just using more water; we're using it in ways that don't work anymore.",
+            "children": [
+              {
+                "id": "0.1.2.1",
+                "stance": "agree",
+                "player": "That makes sense; looking at both climate and the water system would give a clearer picture",
+                "persona": "I agree. It's like looking at a broken bridge—both the weather and the way we've used water have contributed. But the main issue is the glacier, and we need to focus on what's there.",
+                "children": []
+              },
+              {
+                "id": "0.1.2.2",
+                "stance": "respectful_disagreement",
+                "player": "What evidence would help distinguish climate effects from infrastructure problems?",
+                "persona": "We need to look at the long-term changes, not just short-term fluctuations. If the water is getting harder to come by over time, that's a clue. Also, if the ice is melting faster than it used to, that's a sign of climate change.",
+                "children": []
+              },
+              {
+                "id": "0.1.2.3",
+                "stance": "angry_disagreement",
+                "player": "So no one can say what caused it, yet you’re still telling people to change?",
+                "persona": "We can’t blame anyone for the changes, but we can choose how we respond. Small actions matter, and when we work together, they can make a difference. It’s not about blame—it’s about what we do together.",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "0.1.3",
+            "stance": "angry_disagreement",
+            "player": "So families are expected to ration water and just accept it? What is the village actually doing?",
+            "persona": "We're trying to be practical. We're saving every drop, sharing what we have, and working together. But it's not easy.",
+            "children": [
+              {
+                "id": "0.1.3.1",
+                "stance": "agree",
+                "player": "If the village is already taking steps, I’d like to hear what has helped the most",
+                "persona": "The small things matter. When we turn off the tap, carry water, and share, it makes a difference. Even tiny changes can add up.",
+                "children": []
+              },
+              {
+                "id": "0.1.3.2",
+                "stance": "respectful_disagreement",
+                "player": "I hear you, but are these measures enough to protect families during a shortage?",
+                "persona": "We're doing our best, but it's clear we need more. The problem is bigger than any one person or group can handle alone. We're building reservoirs, collecting rainwater, and encouraging conservation, but we need to think differently.",
+                "children": []
+              },
+              {
+                "id": "0.1.3.3",
+                "stance": "angry_disagreement",
+                "player": "Those sound like small gestures. When will the council take real action?",
+                "persona": "The council is listening. They want to understand, and they're taking steps. We're building new water systems, and we're educating everyone.",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "0.1.1",
+            "stance": "agree",
+            "player": "That sounds difficult for everyone. I can see why saving water has become part of daily life",
+            "persona": "I know it's become a part of our routine, but it's not just about saving water—it's about being mindful of what we have. Every drop matters, and together, we can make a difference.",
+            "children": [
+              {
+                "id": "0.1.1.1",
+                "stance": "agree",
+                "player": "It sounds like families have had to adapt a lot; I respect how the village is pulling together",
+                "persona": "I'm glad to hear that. It's a testament to our resilience. Every person has their own way of adapting, but when we work together, even small changes can make a big impact.",
+                "children": []
+              },
+              {
+                "id": "0.1.1.2",
+                "stance": "respectful_disagreement",
+                "player": "I understand, but are household changes enough if the water supply itself keeps changing?",
+                "persona": "Yes, but it's not just about households. The whole village needs to work together. If we don't adapt, the water will get worse.",
+                "children": []
+              },
+              {
+                "id": "0.1.1.3",
+                "stance": "angry_disagreement",
+                "player": "Why should residents keep making sacrifices if the people in charge aren’t fixing the supply?",
+                "persona": "Because fixing the supply isn't our responsibility. We can't bring the glacier back, but we can take care of what's left. It's about being proactive, not waiting for someone else to act.",
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "0.3",
+        "stance": "angry_disagreement",
+        "player": "It’s easy to blame climate change for everything. How can you be sure you’re not using it to explain problems the village doesn’t know how to fix?",
+        "persona": "I understand your concern. The glacier is gone, and the water is harder to find. But we’re not just blaming climate change—we’re working with it.",
+        "children": [
+          {
+            "id": "0.3.1",
+            "stance": "agree",
+            "player": "Maybe I came in too ready to argue. I can see you’re trying to help; what has the village done so far?",
+            "persona": "We’ve started saving water, repairing the old wells, and keeping an eye on the ice. But it’s not enough. We need more.",
+            "children": [
+              {
+                "id": "0.3.1.1",
+                "stance": "agree",
+                "player": "Thank you for hearing me out; what would you like visitors like me to understand about the village?",
+                "persona": "We need to stay connected, share what we learn, and keep the water safe. Every drop matters, and when we work together, we can make a difference.",
+                "children": []
+              },
+              {
+                "id": "0.3.1.2",
+                "stance": "respectful_disagreement",
+                "player": "I appreciate that, though I still wonder how much one person’s effort can really change",
+                "persona": "It’s easy to think one person’s effort matters, but when we all do what we can—like fixing leaks, using water wisely, and supporting each other—we make a difference. It’s not about being perfect, but about being present.",
+                "children": []
+              },
+              {
+                "id": "0.3.1.3",
+                "stance": "angry_disagreement",
+                "player": "Listening is fine, but it doesn’t put water back in the taps, does it?",
+                "persona": "It’s true—listening is part of what we do. But water isn’t just about listening. It’s about action.",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "0.3.2",
+            "stance": "respectful_disagreement",
+            "player": "I hear your concern, but I want to know what can be done beyond asking residents to save water. What role does the council have?",
+            "persona": "The council helps us make decisions about the village’s future. We’ve started small changes, like repairing leaks and using rainwater harvesting. But we need more—like better infrastructure and support for sustainable practices.",
+            "children": [
+              {
+                "id": "0.3.2.1",
+                "stance": "agree",
+                "player": "That sounds fair; what could the council do first to support those changes?",
+                "persona": "We could begin by sharing the village’s water map and educating everyone about where the water goes. Then, we can work together to fix leaks and collect rainwater. It’s about taking small steps together.",
+                "children": []
+              },
+              {
+                "id": "0.3.2.2",
+                "stance": "respectful_disagreement",
+                "player": "I agree the council matters, but how will you make sure poorer families don’t carry the whole burden?",
+                "persona": "We’ve already provided some help, like low-cost water filters and shared storage tanks. But we need to ensure everyone has access—maybe through community gardens or cooperative projects. It’s about fairness, not just saving water.",
+                "children": []
+              },
+              {
+                "id": "0.3.2.3",
+                "stance": "angry_disagreement",
+                "player": "It’s the council’s job to fix this, not just tell residents to change their habits",
+                "persona": "I know you think it’s the council’s job to fix everything, but we’re doing what we can. We’re listening, learning, and working together. Change takes time, and it’s not just about what the council does—it’s about how we all act.",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "0.3.3",
+            "stance": "angry_disagreement",
+            "player": "You’re still avoiding the question. What are you, as mayor, going to do about the water shortage?",
+            "persona": "I know it’s hard to see the big picture, but we’re not standing idle. We’re working with the community to find solutions—like saving water, sharing resources, and preparing for the future. It’s a slow process, but every small step counts.",
+            "children": [
+              {
+                "id": "0.3.3.1",
+                "stance": "agree",
+                "player": "I’d like to know what you’ve already started and how residents can take part",
+                "persona": "We’ve started small things—like repairing leaks and setting up rainwater collection systems. Residents are encouraged to help by reducing use and sharing what they can. It’s about doing what we can together, not waiting for a miracle.",
+                "children": []
+              },
+              {
+                "id": "0.3.3.2",
+                "stance": "respectful_disagreement",
+                "player": "What will you do if those measures don’t make the water supply reliable again?",
+                "persona": "If the measures don’t work, we’ll need to think creatively. We’ll look for alternative water sources, build storage systems, and educate everyone on conservation. It’s not easy, but we’re not giving up.",
+                "children": []
+              },
+              {
+                "id": "0.3.3.3",
+                "stance": "angry_disagreement",
+                "player": "You should already have a plan. Why haven’t you fixed it yet?",
+                "persona": "I know the plan is in motion, but it’s not just about plans—it’s about action. We’re building resilience, but it takes time. The truth is, we’re all learning together, and every day brings new steps forward.",
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

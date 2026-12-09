@@ -5,7 +5,9 @@ public class Malgaro : MonoBehaviour
 {
     public playercontroller player;
     public PuntoMinigioco punto;     // trascina qui l'oggetto con PuntoMinigioco
-    public string nome = "Il malgaro";
+    public MalgaroAnimation malgaroAnimation;
+    public VitellinoRaccoglibile vitellino;
+    public string nome = "The herdsman";
     public KeyCode interactKey = KeyCode.E;
     public float interactDistance = 3f;
     [SerializeField] float orientamentoModello = 0f;
@@ -13,35 +15,42 @@ public class Malgaro : MonoBehaviour
     [TextArea(2, 4)]
     public string[] dialogoIniziale = new string[]
     {
-        "Ah, un escursionista! Meno male, ho bisogno di una mano.",
-        "Guarda questi pascoli: ai tempi di mio padre erano verdi fino al torrente. Adesso è tutto giallo e secco.",
-        "Le mucche si sono sparpagliate in cerca d'erba, fin sopra le rocce.",
-        "E un vitellino è rimasto indietro, troppo debole per seguire le altre.",
-        "Lo sento muggire da qualche parte, tra le rocce e i cespugli lassù. Puoi cercarlo?"
+        "Ah, a hiker! Thank goodness, I need a hand.",
+        "Look at these pastures: in my father's day they were green all the way to the stream. Now everything is yellow and dry.",
+        "The cows have scattered in search of grass, all the way up among the rocks.",
+        "And one calf was left behind, too weak to follow the others.",
+        "I can hear it mooing somewhere among the rocks and bushes up there. Can you look for it?"
     };
 
     [TextArea(2, 4)]
     public string[] dialogoPromemoria = new string[]
     {
-        "Il vitellino è tra le rocce e i cespugli, in alto. Sbrigati: con questo caldo non resiste molto."
+        "The calf is among the rocks and bushes, up high. Hurry: it will not last long in this heat."
     };
 
     [TextArea(2, 4)]
     public string[] dialogoFinale = new string[]
     {
-        "Il mio vitellino! Grazie, ragazzo.",
-        "Una volta il caldo così non c'era nemmeno a luglio..."
+        "My calf! Thank you, boy.",
+        "Once, it was not even this hot in July..."
     };
 
     string[] righeAttuali;
     int indice;
     bool parlando;
+    bool staPuntando;
     bool haParlato;
     System.Action allaFine;
     playerinputcontroller inputController;
 
     void Start()
     {
+        if (malgaroAnimation == null)
+            malgaroAnimation = GetComponent<MalgaroAnimation>();
+
+        if (vitellino == null)
+            vitellino = FindAnyObjectByType<VitellinoRaccoglibile>(FindObjectsInactive.Include);
+
         if (player == null && Camera.main != null)
             player = Camera.main.GetComponentInParent<playercontroller>();
 
@@ -75,15 +84,18 @@ public class Malgaro : MonoBehaviour
 
         if (parlando)
         {
-            Vector3 dir = player.transform.position - transform.position;
-            dir.y = 0;
-            if (dir.sqrMagnitude > 0.01f)
+            if (!staPuntando)
             {
-                Quaternion rotazioneVersoPlayer =
-                    Quaternion.LookRotation(dir) *
-                    Quaternion.Euler(0f, orientamentoModello, 0f);
-                transform.rotation = Quaternion.Slerp(
-                    transform.rotation, rotazioneVersoPlayer, Time.deltaTime * 4f);
+                Vector3 dir = player.transform.position - transform.position;
+                dir.y = 0;
+                if (dir.sqrMagnitude > 0.01f)
+                {
+                    Quaternion rotazioneVersoPlayer =
+                        Quaternion.LookRotation(dir) *
+                        Quaternion.Euler(0f, orientamentoModello, 0f);
+                    transform.rotation = Quaternion.Slerp(
+                        transform.rotation, rotazioneVersoPlayer, Time.deltaTime * 4f);
+                }
             }
 
             if (InterazionePremuta() ||
@@ -105,7 +117,9 @@ public class Malgaro : MonoBehaviour
 
     void Inizia()
     {
-        if (punto != null && punto.completato)
+        bool vitellinoConsegnato = (vitellino == null || vitellino.consegnato);
+
+        if (punto != null && punto.completato && vitellinoConsegnato)
             Dialogo(dialogoFinale, null);
         else if (!haParlato)
             Dialogo(dialogoIniziale, () => { haParlato = true; if (punto != null) punto.abilitato = true; });
@@ -121,6 +135,7 @@ public class Malgaro : MonoBehaviour
         allaFine = fine;
         parlando = true;
         player.canMove = false;
+        AggiornaAnimazioneRiga();
     }
 
     void Avanti()
@@ -129,9 +144,31 @@ public class Malgaro : MonoBehaviour
         if (indice >= righeAttuali.Length)
         {
             parlando = false;
+            staPuntando = false;
+            if (malgaroAnimation != null) malgaroAnimation.StopPointing();
             player.canMove = true;
             if (allaFine != null) allaFine();
             allaFine = null;
+        }
+        else
+        {
+            AggiornaAnimazioneRiga();
+        }
+    }
+
+    void AggiornaAnimazioneRiga()
+    {
+        if (malgaroAnimation == null) return;
+
+        if (righeAttuali[indice].Contains("among the rocks and bushes"))
+        {
+            staPuntando = true;
+            malgaroAnimation.PointAtCalf();
+        }
+        else
+        {
+            staPuntando = false;
+            malgaroAnimation.StopPointing();
         }
     }
 
@@ -165,21 +202,28 @@ public class Malgaro : MonoBehaviour
 
             GUIStyle hint = new GUIStyle(GUI.skin.label) { fontSize = 14, alignment = TextAnchor.LowerRight };
             hint.normal.textColor = new Color(1, 1, 1, 0.6f);
-            GUI.Label(new Rect(x, y, w - 15, h - 8), "[" + interactKey + "] continua", hint);
+            GUI.Label(new Rect(x, y, w - 15, h - 8), "[" + interactKey + "] continue", hint);
         }
         else if (InRange())
         {
             GUIStyle s = new GUIStyle(GUI.skin.label) { fontSize = 22, alignment = TextAnchor.MiddleCenter };
             s.normal.textColor = Color.white;
             GUI.Label(new Rect(0, Screen.height * 0.75f, Screen.width, 40),
-                      "[" + interactKey + "] Parla con " + nome, s);
+                      "[" + interactKey + "] Talk to " + nome, s);
         }
 
-        if (haParlato && punto != null && !punto.completato)
+        if (parlando) return;
+
+        if (haParlato && punto != null)
         {
-            GUIStyle o = new GUIStyle(GUI.skin.label) { fontSize = 18 };
-            o.normal.textColor = new Color(1f, 0.85f, 0.4f);
-            GUI.Label(new Rect(20, 20, 700, 30), "Obiettivo: trova il vitellino tra le rocce", o);
+            if (!punto.completato)
+            {
+                GUI.Box(new Rect(20, 20, 420, 58), "OBJECTIVE: Find the calf among the rocks");
+            }
+            else if (vitellino != null && !vitellino.consegnato)
+            {
+                GUI.Box(new Rect(20, 20, 420, 58), "OBJECTIVE: Bring the calf back to the herdsman");
+            }
         }
     }
 }

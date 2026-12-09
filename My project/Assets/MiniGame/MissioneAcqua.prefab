@@ -232,23 +232,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Anziana
   player: {fileID: 0}
   punto: {fileID: 1767294079566508195}
-  nome: La signora della baita
+  nome: The cabin lady
   interactKey: 101
   interactDistance: 3
   dialogoIniziale:
-  - Buongiorno, ragazzo. Non sei di queste parti, vero?
-  - "Vedi quel rigagnolo laggi\xF9? Quando ero giovane era un torrente vero, largo
-    e rumoroso. Scendeva dal ghiacciaio e non finiva mai."
-  - "Adesso il ghiacciaio si \xE8 ritirato, in alto, e l'acqua non arriva quasi pi\xF9.
-    Non ne ho abbastanza nemmeno per cucinare."
-  - "Se riesci a riempirmi questo secchio, te ne sar\xF2 grata. Ma attento alle rocce:
-    scivolano, e l'acqua \xE8 poca e fangosa."
+  - Good morning, boy. You are not from around here, are you?
+  - "See that stream down there? When I was young, it was a real river, wide and
+    noisy. It came down from the glacier and never ran dry."
+  - "Now the glacier has retreated uphill, and almost no water reaches us. I do not
+    even have enough to cook."
+  - "If you can fill this bucket for me, I will be grateful. But be careful on the
+    rocks: they are slippery, and the water is scarce and muddy."
   dialogoPromemoria:
-  - "Il torrente \xE8 l\xEC sotto. Scendi piano e non prendere il fango: quello non
-    si beve."
+  - "The stream is down there. Go down slowly and do not collect mud: it is not safe
+    to drink."
   dialogoFinale:
-  - "Acqua pulita... non ne vedevo cos\xEC da tanto tempo."
-  - Grazie, ragazzo. Una volta bastava allungare una mano per berne quanta ne volevi.
+  - "Clean water... I have not seen water like this in a long time."
+  - Thank you, boy. Once, all you had to do was reach out a hand to drink as much as you wanted.
 --- !u!1 &5934410054169265145
 GameObject:
   m_ObjectHideFlags: 0

@@ -5,7 +5,7 @@ public class MainMenu : MonoBehaviour
 {
     public void StartGame()
     {
-        SceneManager.LoadScene("Scene_lvl1");
+        SceneManager.LoadScene("INTRO");
     }
 
     [SerializeField] private GameObject settingsPopup;

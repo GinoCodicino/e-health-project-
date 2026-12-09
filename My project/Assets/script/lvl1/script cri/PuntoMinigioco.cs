@@ -6,7 +6,7 @@ public class PuntoMinigioco : MonoBehaviour
     public MemoryMinigame minigioco;
     public KeyCode interactKey = KeyCode.E;
     public float interactDistance = 3.5f;
-    public string testo = "Cerca il vitellino tra le rocce";
+    public string testo = "Find the calf among the rocks";
 
     [HideInInspector] public bool abilitato = false;   // lo attiva il malgaro
     [HideInInspector] public bool completato = false;

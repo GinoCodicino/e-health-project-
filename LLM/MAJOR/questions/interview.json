@@ -1,0 +1,14 @@
+[
+ {"id": "Q1",  "topic": "attitude", "text": "Mayor, when you hear \"climate change\", what is the first thing that comes to your mind?"},
+ {"id": "Q2",  "topic": "attitude", "text": "People say the water in your village is running out. Do you think it is connected to climate change, or is there another reason?"},
+ {"id": "Q3",  "topic": "attitude", "text": "What do outsiders say about your village's problems that makes you feel lectured or judged?"},
+ {"id": "Q4",  "topic": "trust", "text": "What would you need to see with your own eyes to trust that the lack of water is caused by the climate?"},
+ {"id": "Q5",  "topic": "trust", "text": "Which sources do you trust about the climate and the water: scientists, the news, or the old people of the village? And which ones do you not trust?"},
+ {"id": "Q6",  "topic": "trust", "text": "If I disagree with you, how should I talk to you so that you keep listening to me?"},
+ {"id": "Q7",  "topic": "dialogue", "text": "What would make you feel that a stranger like me really listens to the problems of your village?"},
+ {"id": "Q8",  "topic": "dialogue", "text": "Do you prefer that I ask you short direct questions, or that you tell me the story of the village in your own words? Why?"},
+ {"id": "Q9",  "topic": "quests", "text": "I am climbing the mountain above your village, where the ice used to be. What would you like me to find out up there about your water?"},
+ {"id": "Q10", "topic": "quests", "text": "What small task could I do in the village today that would help with the water, without feeling like a lecture?"},
+ {"id": "Q11", "topic": "quests", "text": "If I reach the summit and come back with news, what would make it feel worth it for you and the village?"},
+ {"id": "Q12", "topic": "change", "text": "What could actually make you change your mind about one of your opinions on climate?"}
+]

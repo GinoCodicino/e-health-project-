@@ -2,10 +2,10 @@ using UnityEngine;
 
 public class AreaRecinto : MonoBehaviour
 {
-    [Tooltip("Gli angoli del recinto, in ordine lungo il perimetro (almeno 3)")]
+    [Tooltip("The enclosure corners, in perimeter order (at least 3)")]
     public Transform[] angoli;
 
-    [Tooltip("Distanza minima dalla recinzione per le mete scelte")]
+    [Tooltip("Minimum distance from the fence for selected destinations")]
     public float margine = 0.8f;
 
     public bool Valido
@@ -94,7 +94,7 @@ public class AreaRecinto : MonoBehaviour
         return Centro(y);
     }
 
-    [ContextMenu("Crea 4 angoli")]
+    [ContextMenu("Create 4 corners")]
     void CreaAngoli()
     {
         if (angoli != null && angoli.Length > 0) return;
@@ -103,7 +103,7 @@ public class AreaRecinto : MonoBehaviour
         angoli = new Transform[4];
         for (int i = 0; i < 4; i++)
         {
-            GameObject g = new GameObject("Angolo " + (i + 1));
+            GameObject g = new GameObject("Corner " + (i + 1));
             g.transform.SetParent(transform, false);
             g.transform.position = transform.position + new Vector3(off[i].x, 0f, off[i].y);
             angoli[i] = g.transform;

@@ -1,0 +1,8 @@
+[
+ {"id": "B1", "topic": "trend", "text": "Is the climate warming faster today than it did in the past?"},
+ {"id": "B2", "topic": "attribution", "text": "Who or what is causing the warming people talk about?"},
+ {"id": "B3", "topic": "impact", "text": "Is climate change a serious problem for this village and its people?"},
+ {"id": "B4", "topic": "response", "text": "Can a small village like this one do anything about climate change, and are climate policies worth their cost?"},
+ {"id": "B5", "topic": "response", "text": "Can technology solve climate change without people changing how they live?"},
+ {"id": "B6", "topic": "impact", "text": "The weather around here is getting wild: storms, drought, rockfalls from the mountain. Is that climate change?"}
+]

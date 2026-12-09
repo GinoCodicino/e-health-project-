@@ -7,7 +7,7 @@ using UnityEditor;
 [DisallowMultipleComponent]
 public class AutoBoxCollider : MonoBehaviour
 {
-    [ContextMenu("Adatta Box Collider alle mesh")]
+    [ContextMenu("Fit Box Collider to meshes")]
     public void FitBoxCollider()
     {
         MeshFilter[] meshFilters =
@@ -62,7 +62,7 @@ public class AutoBoxCollider : MonoBehaviour
         if (!hasBounds)
         {
             Debug.LogWarning(
-                "Nessuna mesh trovata nel prefab.", this
+                "No mesh found in the prefab.", this
             );
             return;
         }

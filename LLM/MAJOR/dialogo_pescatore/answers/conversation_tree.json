@@ -1,0 +1,300 @@
+{
+  "run": {
+    "model": "Qwen/Qwen3-1.7B",
+    "persona": 3,
+    "dialogue_context": "MAJOR/dialogo_pescatore/dialogue_context.json"
+  },
+  "tree": {
+    "id": "0",
+    "stance": null,
+    "player": "“Rachel? My grandfather told me you were an old friend of his. What happened to the bridge, and why are you waiting here?”",
+    "persona": "The bridge was destroyed by a flood linked to climate change. It’s not just a broken span—it’s a reminder of how quickly things can turn violent. I need your help to get it rebuilt.",
+    "children": [
+      {
+        "id": "0.1",
+        "stance": "agree",
+        "player": "I’m sorry the flood took it out. I’ll help you work out what it will take to rebuild the bridge",
+        "persona": "I’m glad you’re willing to help. But rebuilding a bridge isn’t just about strength—it’s about connection. The bridge was more than a structure; it was a link between our village and the world.",
+        "children": [
+          {
+            "id": "0.1.1",
+            "stance": "agree",
+            "player": "You’ve watched this river for years—do you think human-caused warming is making floods like this more damaging, and what kind of bridge could still protect the village?",
+            "persona": "Yes, the river is changing. The floods are stronger, deeper, and come faster. A bridge that can hold the weight of a storm and withstand the force of the water would be needed.",
+            "children": [
+              {
+                "id": "0.1.1.1",
+                "stance": "agree",
+                "player": "If human-caused warming is intensifying floods, do you think the river will keep changing even if the village adapts?",
+                "persona": "Adaptation is possible, but the river is a force of nature. It won’t stop changing. But we can learn from it.",
+                "children": []
+              },
+              {
+                "id": "0.1.1.2",
+                "stance": "respectful_disagreement",
+                "player": "Could land use or river management also influence the damage, and how would you separate those effects from climate change?",
+                "persona": "The land use and river management are part of the equation, but they’re not the main cause. Climate change is the driver. If we fix the land use, it might help, but the root problem is the warming planet.",
+                "children": []
+              },
+              {
+                "id": "0.1.1.3",
+                "stance": "angry_disagreement",
+                "player": "If fossil-fuel emissions are driving this warming, what can people in a small village realistically do to slow it while the biggest emitters keep going?",
+                "persona": "I know it’s not enough, but every step counts. If we build better infrastructure, improve water management, and raise awareness, we can protect our home. But we need support—community, council, and the right policies.",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "0.1.2",
+            "stance": "respectful_disagreement",
+            "player": "If climate change is altering the river, shouldn’t the council plan for future floods rather than simply rebuild the old bridge?",
+            "persona": "Yes, the council should plan for future floods. But the bridge isn’t just a structure—it’s a symbol of our community. We’ve already lost too much to just rebuild what’s gone.",
+            "children": [
+              {
+                "id": "0.1.2.1",
+                "stance": "agree",
+                "player": "What have you seen in the river or among the fish that makes climate warming feel undeniable to you?",
+                "persona": "I’ve seen the fish disappear in waves, the water level rise faster than it used to, and the river now smells different—more acidic. It’s not just the weather; it’s the life around us. Climate change isn’t just a theory—it’s what’s happening here.",
+                "children": []
+              },
+              {
+                "id": "0.1.2.2",
+                "stance": "respectful_disagreement",
+                "player": "How can you tell these shifts are due to long-term warming rather than a few unusually wet seasons?",
+                "persona": "I don’t know for sure, but the patterns are there. The river’s behavior—how it rises and falls, how it affects the land—has changed over time. It’s not just a few years of rain.",
+                "children": []
+              },
+              {
+                "id": "0.1.2.3",
+                "stance": "angry_disagreement",
+                "player": "If the evidence is clear, why are you so sure planning is pointless?",
+                "persona": "Because planning is about more than numbers. It’s about trust. The council must show they’re listening.",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "0.1.3",
+            "stance": "angry_disagreement",
+            "player": "If you think warming will keep making floods worse, what’s the point of rebuilding a bridge that could be destroyed again?",
+            "persona": "You’re right, the floods are worse. But rebuilding isn’t about stopping the storm—it’s about keeping our village safe. The bridge is a symbol of our resilience.",
+            "children": [
+              {
+                "id": "0.1.3.1",
+                "stance": "agree",
+                "player": "Even if the village can’t stop global warming, could adapting still protect people and the local fishery?",
+                "persona": "Adapting doesn’t mean staying the same. We’re already seeing changes in the river’s flow and the fish population. Adaptation helps us survive what’s coming, not avoid it.",
+                "children": []
+              },
+              {
+                "id": "0.1.3.2",
+                "stance": "respectful_disagreement",
+                "player": "Shouldn’t cutting emissions and preparing for floods be treated as two parts of the same response?",
+                "persona": "Yes, they are linked. Fighting climate change isn’t just about stopping floods—it’s about protecting our future. But I know it’s hard to see the whole picture.",
+                "children": []
+              },
+              {
+                "id": "0.1.3.3",
+                "stance": "angry_disagreement",
+                "player": "If emissions keep rising and floods worsen, aren’t local efforts just delaying a bigger loss?",
+                "persona": "Yes, delays are inevitable. But local efforts are the first line of defense. We can’t wait for the big flood to come—there’s no point in waiting.",
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "0.2",
+        "stance": "respectful_disagreement",
+        "player": "I want to help, but shouldn’t we first check the damage and make sure the crossing can be rebuilt safely?",
+        "persona": "I know you want to help, but we need to be careful. The flood wasn’t just a natural event—it’s part of a bigger picture. The bridge isn’t just a structure; it’s a lifeline.",
+        "children": [
+          {
+            "id": "0.2.1",
+            "stance": "agree",
+            "player": "I agree safety matters; has the changing climate made the river unpredictable enough that the new bridge needs a different design?",
+            "persona": "Yes, the river’s behavior has changed. The flood wasn’t just a storm—it was a signal. We need a bridge that can handle what’s coming.",
+            "children": [
+              {
+                "id": "0.2.1.1",
+                "stance": "agree",
+                "player": "Have warmer seasons changed the timing of fish runs or the river’s flow?",
+                "persona": "The fish runs are earlier now, but the river still carries the same weight. The problem isn’t just the timing—it’s the intensity. We need a bridge that can withstand what’s coming, not just what’s been.",
+                "children": []
+              },
+              {
+                "id": "0.2.1.2",
+                "stance": "respectful_disagreement",
+                "player": "How much of that change can you attribute to climate change rather than other pressures on the river?",
+                "persona": "Part of it, but not all. The river’s changing—floods are more frequent, deeper, and stronger. But there are other factors too.",
+                "children": []
+              },
+              {
+                "id": "0.2.1.3",
+                "stance": "angry_disagreement",
+                "player": "If the river is becoming unpredictable, what can a fisher do besides wait for the next bad season?",
+                "persona": "I know you’re thinking of ways to survive, but the river’s not just a place to hide. It’s a partner in the fight. We need to build a bridge that works with the land, not against it.",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "0.2.2",
+            "stance": "respectful_disagreement",
+            "player": "I understand, but can a temporary crossing really help if climate change is making floods more dangerous?",
+            "persona": "You’re right, but a temporary crossing isn’t a permanent solution. The bridge needs to be rebuilt—not just repaired. It’s not about quick fixes; it’s about long-term resilience.",
+            "children": [
+              {
+                "id": "0.2.2.1",
+                "stance": "agree",
+                "player": "Do you still think local adaptation matters, even if it can’t stop global warming on its own?",
+                "persona": "Yes, local adaptation is crucial. It’s about protecting what we have—our homes, our livelihoods, our community. Climate change isn’t just about the global scale; it’s about the immediate impact.",
+                "children": []
+              },
+              {
+                "id": "0.2.2.2",
+                "stance": "respectful_disagreement",
+                "player": "Would action from governments and industry change the river’s future more than household choices?",
+                "persona": "I know you’re asking the big question. But the bridge isn’t just about the river—it’s about people. We can’t wait for the government to fix everything.",
+                "children": []
+              },
+              {
+                "id": "0.2.2.3",
+                "stance": "angry_disagreement",
+                "player": "If the biggest polluters keep emitting, why should this community bear the cost of adapting?",
+                "persona": "Because adaptation is part of the solution. We’re not just fighting the effects—we’re shaping the future. The cost shouldn’t be borne by the vulnerable.",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "0.2.3",
+            "stance": "angry_disagreement",
+            "player": "We keep talking about inspections, but if nothing we do can slow global warming, how is a new bridge supposed to solve anything?",
+            "persona": "You’re right—nothing we do alone can stop the planet from warming. But a bridge isn’t just a steel and concrete thing. It’s a symbol of connection, of community.",
+            "children": [
+              {
+                "id": "0.2.3.1",
+                "stance": "agree",
+                "player": "So you accept that warming is serious, but feel local efforts can only limit the damage?",
+                "persona": "Yes, I accept that warming is serious. But local efforts are just one piece of the puzzle. The bridge is more than a structure—it’s a testament to what we’ve lost and a reminder of what we still need to do.",
+                "children": []
+              },
+              {
+                "id": "0.2.3.2",
+                "stance": "respectful_disagreement",
+                "player": "Could coordinated action by communities and governments reduce future risks enough to be worth trying?",
+                "persona": "Coordinated action is the only way forward. The flood was a warning, not a final answer. We can’t fix the planet alone, but we can build something that lasts—something that keeps people connected.",
+                "children": []
+              },
+              {
+                "id": "0.2.3.3",
+                "stance": "angry_disagreement",
+                "player": "When you say nothing can change, aren’t you letting the industries driving warming off the hook?",
+                "persona": "Yes, I understand your point. It’s easy to blame the big picture when you’re trying to fix what’s in front of you. But the bridge is more than just a structure—it’s a chance to show that even small actions, when done together, can make a difference.",
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "0.3",
+        "stance": "angry_disagreement",
+        "player": "You’re asking a passer-by to rebuild a bridge? Why hasn’t the village handled this?",
+        "persona": "The village hasn’t taken action because they’re stuck between two forces: the greed of the timber industry and the inertia of government policy. They want a bridge, but it’s not happening. I’ve seen the plans, and they’re too slow.",
+        "children": [
+          {
+            "id": "0.3.1",
+            "stance": "agree",
+            "player": "Maybe I was too quick to judge. You know this river—what makes you think rebuilding can still help when the climate is changing?",
+            "persona": "I know this river better than most. The flood wasn’t just a storm—it was a symptom of something deeper. Rebuilding the bridge isn’t about fixing a broken span; it’s about showing the village that we’re still here, fighting for what matters.",
+            "children": [
+              {
+                "id": "0.3.1.1",
+                "stance": "agree",
+                "player": "What changes in the river have convinced you that warming is already affecting fishing?",
+                "persona": "The fish are coming in earlier, and the water’s warmer. I’ve seen the nets empty, and the fish don’t even bother to bite. It’s not just the weather—it’s the way the river’s changing.",
+                "children": []
+              },
+              {
+                "id": "0.3.1.2",
+                "stance": "respectful_disagreement",
+                "player": "Could the changes you’ve noticed be due to warming and other pressures at the same time?",
+                "persona": "Yes, but it’s not just warming. The river’s behavior is a mirror of the whole region—rising seas, shifting weather patterns, and the quiet erosion of nature. We’re not just rebuilding a bridge; we’re restoring a part of what’s been lost.",
+                "children": []
+              },
+              {
+                "id": "0.3.1.3",
+                "stance": "angry_disagreement",
+                "player": "If you can see the climate changing here, why have you given up on responding?",
+                "persona": "I’ve seen the damage, but I’ve also seen the resilience. The village isn’t just waiting for the government to act—they’re building it themselves. It’s not about me giving up—it’s about proving that even small actions can make a difference.",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "0.3.2",
+            "stance": "respectful_disagreement",
+            "player": "If residents alone can’t address human-caused warming, what should the council or industry do to protect the bridge and village?",
+            "persona": "The council and industry need to act now—before the bridge is gone. They can invest in sustainable materials, fund flood defenses, and push for policies that prevent future disasters. But they need to stop waiting for the village to act alone.",
+            "children": [
+              {
+                "id": "0.3.2.1",
+                "stance": "agree",
+                "player": "What should governments and industry do to limit warming and protect rivers like this one?",
+                "persona": "Governments must lead with bold policies: tax carbon emissions, invest in renewable energy, and protect natural habitats. Industry needs to adapt—shift from polluting to sustainable practices. Only then can rivers like this one survive.",
+                "children": []
+              },
+              {
+                "id": "0.3.2.2",
+                "stance": "respectful_disagreement",
+                "player": "Would you support climate policies if they showed measurable benefits for river communities?",
+                "persona": "I’d support them, but only if they’re grounded in science and not just politics. The river’s health matters, and if the policies can protect it, I’ll back them. But don’t let short-term gains distract from the bigger picture.",
+                "children": []
+              },
+              {
+                "id": "0.3.2.3",
+                "stance": "angry_disagreement",
+                "player": "If people with the most power won’t act, what reason do you have to keep trying?",
+                "persona": "I know it’s hard, but the bridge is more than a structure—it’s a lifeline. If we don’t rebuild it, the village will be cut off, and the people who depend on it will suffer. I’ve seen the damage, and I’ve seen the hope in the faces of those who want to protect what’s left.",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "0.3.3",
+            "stance": "angry_disagreement",
+            "player": "You know the warming is human-caused and floods may get worse, yet you’re asking me to help rebuild—why should I believe it won’t happen again?",
+            "persona": "Because I’ve seen the damage already. The river is angry, and it’s not just about one bridge. If we don’t act, the next flood will be worse.",
+            "children": [
+              {
+                "id": "0.3.3.1",
+                "stance": "agree",
+                "player": "What would convince you that cutting emissions and adapting can still reduce harm to the river and the people who depend on it?",
+                "persona": "I’d need to see evidence that these actions are more than idealism. The community must be involved, and the money must be real. If we don’t act, the river will continue to punish us.",
+                "children": []
+              },
+              {
+                "id": "0.3.3.2",
+                "stance": "respectful_disagreement",
+                "player": "Can we tell that this flood reflects a changing climate from one event, or do we need longer-term evidence?",
+                "persona": "It’s not just one event—it’s a pattern. The floods are getting worse, and the river is rising faster than it used to. We need more than one flood to see the truth.",
+                "children": []
+              },
+              {
+                "id": "0.3.3.3",
+                "stance": "angry_disagreement",
+                "player": "If warming is human-caused and its effects are already here, do you really think there’s no point trying to limit what comes next?",
+                "persona": "I know it’s hard, but the damage is already done. The bridge is a symbol of what’s at stake. We can’t let it be the only thing that breaks.",
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -7,11 +7,11 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(playerinputcontroller))]
 public class playercontroller : MonoBehaviour
 {
-    [Header("Modalità adattatore")]
-    [Tooltip("Attivalo se il personaggio ha già il suo controller. Questo script non muoverà nulla, ma potrà bloccare i componenti indicati durante dialoghi e minigiochi.")]
+    [Header("Adapter Mode")]
+    [Tooltip("Enable if the character already has its own controller. This script will not move anything, but it can block the components listed during dialogues and minigames.")]
     [SerializeField] private bool soloBlocco = false;
 
-    [Tooltip("Componenti da disattivare quando canMove è false, ad esempio PlayerInput, script di interazione, arma, ecc.")]
+    [Tooltip("Components to disable when canMove is false, such as PlayerInput, interaction scripts, weapons, etc.")]
     [SerializeField] private Behaviour[] componentiDaBloccare;
 
     [Header("Movement")]

@@ -2,6 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Events;
+using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.UI;
 using UnityEngine.UI;
 
@@ -24,6 +25,11 @@ public class QTEAcqua : MonoBehaviour
     public float zonaPulitaFinale = 0.10f;
     public float margineFango = 0.12f;
     public float tempoMaxGoccia = 5f;
+
+    [Header("Input timing")]
+    [Range(0f, 0.15f)]
+    [Tooltip("Small input tolerance in seconds, limited to half the mud margin.")]
+    public float tolleranzaInput = 0.06f;
 
     [Header("Text")]
     [TextArea(3, 6)]
@@ -165,7 +171,7 @@ public class QTEAcqua : MonoBehaviour
         switch (fase)
         {
             case Fase.Intro:
-                if (Input.GetKeyDown(KeyCode.Space)) IniziaRound();
+                if (TastoPremuto(KeyCode.Space)) IniziaRound();
                 break;
             case Fase.Passo:
                 UpdatePasso();
@@ -205,14 +211,14 @@ public class QTEAcqua : MonoBehaviour
         timerFase -= Time.deltaTime;
         ImpostaPasso(Mathf.Clamp01(timerFase / durataFase));
 
-        if (Input.GetKeyDown(tastoRichiesto))
+        if (TastoPremuto(tastoRichiesto))
         {
             IniziaGoccia();
             return;
         }
 
         KeyCode altro = tastoRichiesto == KeyCode.A ? KeyCode.D : KeyCode.A;
-        if (Input.GetKeyDown(altro) || timerFase <= 0f)
+        if (TastoPremuto(altro) || timerFase <= 0f)
             Scivolata();
     }
 
@@ -234,19 +240,36 @@ public class QTEAcqua : MonoBehaviour
         MuoviMarker(Mathf.PingPong(markerT, 1f));
     }
 
+    // Read the same Input System used by the rest of the level.
+    bool TastoPremuto(KeyCode tasto)
+    {
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard == null) return false;
+
+        switch (tasto)
+        {
+            case KeyCode.Space: return keyboard.spaceKey.wasPressedThisFrame;
+            case KeyCode.A: return keyboard.aKey.wasPressedThisFrame;
+            case KeyCode.D: return keyboard.dKey.wasPressedThisFrame;
+            default: return false;
+        }
+    }
+
     void UpdateGoccia()
     {
+        // Test the position already displayed on screen, before advancing
+        // the marker for the next frame.
+        if (TastoPremuto(KeyCode.Space))
+        {
+            ValutaGoccia(Mathf.PingPong(markerT, 1f));
+            return;
+        }
+
         markerT += Time.deltaTime * velocita;
-        float p = Mathf.PingPong(markerT, 1f);
-        MuoviMarker(p);
+        MuoviMarker(Mathf.PingPong(markerT, 1f));
 
         timerFase -= Time.deltaTime;
-
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            ValutaGoccia(p);
-        }
-        else if (timerFase <= 0f)
+        if (timerFase <= 0f)
         {
             messaggio.text = "Too slow: the drop fell.";
             fase = Fase.Pausa;
@@ -256,7 +279,11 @@ public class QTEAcqua : MonoBehaviour
 
     void ValutaGoccia(float p)
     {
-        bool pulita = p >= zonaStart && p <= zonaStart + zonaW;
+        // Compensate for small input/display delays at either edge.
+        // Leave at least half the mud margin as a real penalty zone.
+        float tolleranza = Mathf.Min(Mathf.Max(0f, tolleranzaInput) * Mathf.Abs(velocita),
+                                    Mathf.Max(0f, margineFango) * 0.5f);
+        bool pulita = p >= zonaStart - tolleranza && p <= zonaStart + zonaW + tolleranza;
         bool torbida = !pulita &&
                        p >= zonaStart - margineFango &&
                        p <= zonaStart + zonaW + margineFango;

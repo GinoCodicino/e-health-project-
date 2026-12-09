@@ -95402,7 +95402,7 @@ Material:
     - _ZWrite: 1
     m_Colors:
     - _BaseColor: {r: 0.7058824, g: 0.68235296, b: 0.59607846, a: 1}
-    - _Color: {r: 0.7058824, g: 0.68235296, b: 0.5960784, a: 1}
+    - _Color: {r: 0.7058823, g: 0.68235296, b: 0.5960784, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []
@@ -126236,7 +126236,7 @@ GameObject:
   m_Component:
   - component: {fileID: 937615257}
   m_Layer: 0
-  m_Name: ALBERI VILLAGGIO
+  m_Name: GameObject
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -190680,6 +190680,87 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2202446546567733789, guid: 607d09893c338d4d3579bdd08c5886b1, type: 3}
   m_PrefabInstance: {fileID: 1426218883}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1426924203
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1426924204}
+  - component: {fileID: 1426924206}
+  - component: {fileID: 1426924205}
+  m_Layer: 0
+  m_Name: QuestMarker
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1426924204
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1426924203}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 22.127893, y: 10.002199, z: 43.45567}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1426924205
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1426924203}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98d3c009068f440ef8f55a640abe4171, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Level01QuestGuidance
+  player: {fileID: 0}
+  herdsman: {fileID: 0}
+  cabinLady: {fileID: 0}
+  inventor: {fileID: 0}
+  calfSearchPoint: {fileID: 0}
+  waterPoint: {fileID: 0}
+  herdsmanReturnPoint: {fileID: 0}
+  inventorPoint: {fileID: 0}
+  searchRadius: 3
+  npcRadius: 2
+  labelHeight: 3.5
+  showObjectivePanel: 0
+--- !u!114 &1426924206
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1426924203}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 001c4cb90f4acba46b0ea1cf963eb669, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::QuestMarker
+  target: {fileID: 0}
+  player: {fileID: 0}
+  radius: 3
+  height: 6
+  color: {r: 1, g: 0.7, b: 0.1, a: 1}
+  lineWidth: 0.08
+  ringSegments: 48
+  ringHeight: 0.1
+  showLabel: 1
+  title: OBJECTIVE
+  insideText: You are here
+  fontSize: 3
 --- !u!1001 &1426982097
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -309531,6 +309612,7 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 1319659954}
+  - {fileID: 1426924204}
   - {fileID: 1423178129}
   - {fileID: 1713434253}
   - {fileID: 1608459390}

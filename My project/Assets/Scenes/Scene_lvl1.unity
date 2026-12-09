@@ -69970,6 +69970,7 @@ GameObject:
   m_Component:
   - component: {fileID: 511369542}
   - component: {fileID: 511369543}
+  - component: {fileID: 511369544}
   m_Layer: 0
   m_Name: Journal_Level01
   m_TagString: Untagged
@@ -70008,6 +70009,27 @@ MonoBehaviour:
   malgaro: {fileID: 1180283086}
   inventore: {fileID: 518672713}
   paginaDiario: {fileID: 146373246}
+--- !u!114 &511369544
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 511369541}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ef21057e0e754f3685119dbe099b6e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Level01JournalNotifications
+  journal: {fileID: 1543896532}
+  bookButton: {fileID: 0}
+  bookSprite: {fileID: 1283571207217587820, guid: 0d245497925bd6c498510f2ec385719f, type: 3}
+  buttonSize: {x: 220, y: 94}
+  margin: {x: 24, y: 24}
+  badgeColor: {r: 0.94, g: 0.19, b: 0.22, a: 1}
+  repeatEvery: 5
+  shakeAngle: 8
+  shakeDuration: 0.55
 --- !u!1001 &511377157
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -205378,6 +205400,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8507292317315484226, guid: 345a6f9426c2fc88b39d10bafb014779, type: 3}
   m_PrefabInstance: {fileID: 1543293834}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1543896532 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5714425160536043505, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+  m_PrefabInstance: {fileID: 810582190470326613}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71111b31d3fb2448cb4dc7d11d7ab4bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JournalBookController
 --- !u!1001 &1544581887
 PrefabInstance:
   m_ObjectHideFlags: 0

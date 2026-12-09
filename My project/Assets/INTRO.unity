@@ -290,6 +290,88 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1240218951
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1240218953}
+  - component: {fileID: 1240218952}
+  m_Layer: 0
+  m_Name: GrandpaMemories
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1240218952
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1240218951}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f9a8fa0a012ab4429c01588af145133, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GrandpaMemories
+  photos:
+  - photo: {fileID: 4345251304254751243, guid: 19132b72a3b3d41cf870c4ed32a9c9a7, type: 3}
+    caption: 
+    duration: 4
+  - photo: {fileID: 4394694302168372352, guid: 5fd7325a3d1264921aa549bef1fedf1c, type: 3}
+    caption: 
+    duration: 3
+  - photo: {fileID: 1355614726226069272, guid: 78d6bc9b5f80b47728df94de48dc8073, type: 3}
+    caption: 
+    duration: 3
+  - photo: {fileID: -385356845140849381, guid: a8daa2b0d208540938afa81f740848eb, type: 3}
+    caption: 
+    duration: 3
+  - photo: {fileID: 7265662035700481436, guid: 72a6e7d4db0384394b791b4170b72320, type: 3}
+    caption: 
+    duration: 4
+  title: The path Grandpa walked
+  endText: 
+  skipText: Press SPACE to skip
+  font: {fileID: 0}
+  textColor: {r: 1, g: 0.95, b: 0.85, a: 1}
+  titleSize: 56
+  captionSize: 34
+  photoDuration: 5
+  fadeDuration: 1.2
+  endTextDuration: 3
+  fillScreen: 1
+  slowZoom: 0
+  maxZoom: 1.15
+  letterbox: 1
+  letterboxHeight: 0.11
+  photoTint: {r: 1, g: 0.93, b: 0.8, a: 1}
+  vignette: 0.55
+  filmFlicker: 1
+  music: {fileID: 0}
+  musicVolume: 0.7
+  nextSceneName: 
+  allowSkip: 1
+--- !u!4 &1240218953
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1240218951}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 39.35354, y: 0, z: 55.96291}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2080584754
 GameObject:
   m_ObjectHideFlags: 0
@@ -424,3 +506,4 @@ SceneRoots:
   - {fileID: 916798634}
   - {fileID: 2080584757}
   - {fileID: 429957111}
+  - {fileID: 1240218953}

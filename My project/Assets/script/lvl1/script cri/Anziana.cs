@@ -5,42 +5,49 @@ public class Anziana : MonoBehaviour
 {
     public playercontroller player;
     public PuntoTorrente punto;
-    public string nome = "La signora della baita";
+    public OldLadyAnimation oldLadyAnimation;
+    public string nome = "The cabin lady";
     public KeyCode interactKey = KeyCode.E;
     public float interactDistance = 3f;
     [SerializeField] float orientamentoModello = 180f;
 
     [TextArea(2, 4)]
     public string[] dialogoIniziale = new string[]
-    {
-        "Buongiorno, ragazzo. Non sei di queste parti, vero?",
-        "Vedi quel rigagnolo laggiù? Quando ero giovane era un torrente vero, largo e rumoroso. Scendeva dal ghiacciaio e non finiva mai.",
-        "Adesso il ghiacciaio si è ritirato, in alto, e l'acqua non arriva quasi più. Non ne ho abbastanza nemmeno per cucinare.",
-        "Se riesci a riempirmi questo secchio, te ne sarò grata. Ma attento alle rocce: scivolano, e l'acqua è poca e fangosa."
-    };
+{
+        "Good morning, boy. You are not from around here, are you?",
+        "See that stream down there? When I was young, it was a real river, wide and noisy. It came down from the glacier and never ran dry.",
+        "Now the glacier has retreated uphill, and almost no water reaches us. I do not even have enough to cook.",
+        "I used to have a lush vegetable garden, full of tomatoes, beans and cabbages. Now, with this heat and so little water, I fear I will lose what is left of it.",
+        "If you can fill this bucket for me, I will be grateful. But be careful on the rocks: they are slippery, and the water is scarce and muddy."
+};
 
     [TextArea(2, 4)]
     public string[] dialogoPromemoria = new string[]
     {
-        "Il torrente è lì sotto. Scendi piano e non prendere il fango: quello non si beve."
+        "The stream is down there. Go down slowly and do not collect mud: it is not safe to drink."
     };
 
     [TextArea(2, 4)]
     public string[] dialogoFinale = new string[]
     {
-        "Acqua pulita... non ne vedevo così da tanto tempo.",
-        "Grazie, ragazzo. Una volta bastava allungare una mano per berne quanta ne volevi."
+        "Clean water... I have not seen water like this in a long time.",
+        "Thank you, boy. Once, all you had to do was reach out a hand to drink as much as you wanted."
     };
 
     string[] righeAttuali;
     int indice;
     bool parlando;
+    int frameAperturaDialogo = -1;
+    bool saltoRichiesto;
     bool haParlato;
     System.Action allaFine;
     playerinputcontroller inputController;
 
     void Start()
     {
+        if (oldLadyAnimation == null)
+            oldLadyAnimation = GetComponent<OldLadyAnimation>();
+
         if (player == null && Camera.main != null)
             player = Camera.main.GetComponentInParent<playercontroller>();
 
@@ -57,26 +64,59 @@ public class Anziana : MonoBehaviour
 
         if (parlando)
         {
-            Vector3 dir = player.transform.position - transform.position;
-            dir.y = 0;
-            if (dir.sqrMagnitude > 0.01f)
+            if (oldLadyAnimation == null)
             {
-                Quaternion rotazioneVersoPlayer =
-                    Quaternion.LookRotation(dir) *
-                    Quaternion.Euler(0f, orientamentoModello, 0f);
+                Vector3 dir = player.transform.position - transform.position;
+                dir.y = 0;
+                if (dir.sqrMagnitude > 0.01f)
+                {
+                    Quaternion rotazioneVersoPlayer =
+                        Quaternion.LookRotation(dir) *
+                        Quaternion.Euler(0f, orientamentoModello, 0f);
 
-                transform.rotation = Quaternion.Slerp(
-                    transform.rotation,
-                    rotazioneVersoPlayer,
-                    Time.deltaTime * 4f);
+                    transform.rotation = Quaternion.Slerp(
+                        transform.rotation,
+                        rotazioneVersoPlayer,
+                        Time.deltaTime * 4f);
+                }
             }
 
-            if (InterazionePremuta() || (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame))
+            // La E che apre il dialogo non deve anche saltarlo.
+            if (Time.frameCount == frameAperturaDialogo) return;
+
+            bool salta = Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame;
+            bool spazio = Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame;
+            bool click = Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
+            bool interazione = inputController != null && inputController.ConsumeInteractRequest();
+
+            // Evita che SPACE lasci una richiesta di salto fisico al giocatore.
+            if (inputController != null) inputController.ConsumeJumpRequest();
+
+            if (salta)
+            {
+                // Completa il dialogo dopo gli Update degli altri oggetti.
+                saltoRichiesto = true;
+            }
+            else if (spazio || click || interazione)
+            {
                 Avanti();
+            }
             return;
         }
 
-        if (InRange() && InterazionePremuta()) Inizia();
+        if (player.canMove && InRange() && InterazionePremuta()) Inizia();
+    }
+
+    void LateUpdate()
+    {
+        if (!saltoRichiesto) return;
+        saltoRichiesto = false;
+        if (!parlando || righeAttuali == null || righeAttuali.Length == 0) return;
+
+        // Usa la stessa chiusura dell'ultima battuta: mantiene missioni,
+        // animazioni, minigiochi e notifiche/eventi già esistenti.
+        indice = righeAttuali.Length - 1;
+        Avanti();
     }
 
     bool InterazionePremuta()
@@ -104,7 +144,11 @@ public class Anziana : MonoBehaviour
         indice = 0;
         allaFine = fine;
         parlando = true;
+        frameAperturaDialogo = Time.frameCount;
+        saltoRichiesto = false;
         player.canMove = false;
+        AggiornaAnimazioneRiga();
+        Level01DialogueStyle.Show(this, nome, righeAttuali[indice], indice == righeAttuali.Length - 1);
     }
 
     void Avanti()
@@ -113,9 +157,32 @@ public class Anziana : MonoBehaviour
         if (indice >= righeAttuali.Length)
         {
             parlando = false;
+            Level01DialogueStyle.Hide(this);
+            if (oldLadyAnimation != null) oldLadyAnimation.StopTalking();
             player.canMove = true;
-            if (allaFine != null) allaFine();
+            System.Action fine = allaFine;
             allaFine = null;
+            fine?.Invoke();
+        }
+        else
+        {
+            AggiornaAnimazioneRiga();
+            Level01DialogueStyle.Show(this, nome, righeAttuali[indice], indice == righeAttuali.Length - 1);
+        }
+    }
+
+    void AggiornaAnimazioneRiga()
+    {
+        if (oldLadyAnimation == null) return;
+
+        string frase = righeAttuali[indice];
+        if (frase.Contains("stream down there") || frase.Contains("The stream is down there"))
+        {
+            oldLadyAnimation.PointAtRiver();
+        }
+        else
+        {
+            oldLadyAnimation.StartTalking();
         }
     }
 
@@ -133,37 +200,19 @@ public class Anziana : MonoBehaviour
     {
         if (player == null) return;
 
-        if (parlando)
-        {
-            float w = Screen.width * 0.7f, h = 140f;
-            float x = (Screen.width - w) / 2f, y = Screen.height - h - 40f;
-            GUI.Box(new Rect(x, y, w, h), "");
-
-            GUIStyle n = new GUIStyle(GUI.skin.label) { fontSize = 22, fontStyle = FontStyle.Bold };
-            n.normal.textColor = new Color(1f, 0.85f, 0.4f);
-            GUI.Label(new Rect(x + 20, y + 10, w - 40, 30), nome, n);
-
-            GUIStyle t = new GUIStyle(GUI.skin.label) { fontSize = 20, wordWrap = true };
-            t.normal.textColor = Color.white;
-            GUI.Label(new Rect(x + 20, y + 45, w - 40, h - 70), righeAttuali[indice], t);
-
-            GUIStyle hint = new GUIStyle(GUI.skin.label) { fontSize = 14, alignment = TextAnchor.LowerRight };
-            hint.normal.textColor = new Color(1, 1, 1, 0.6f);
-            GUI.Label(new Rect(x, y, w - 15, h - 8), "[" + interactKey + "] continua", hint);
-        }
-        else if (InRange())
+        if (!parlando && player.canMove && InRange())
         {
             GUIStyle s = new GUIStyle(GUI.skin.label) { fontSize = 22, alignment = TextAnchor.MiddleCenter };
             s.normal.textColor = Color.white;
             GUI.Label(new Rect(0, Screen.height * 0.75f, Screen.width, 40),
-                      "[" + interactKey + "] Parla con " + nome, s);
+                      "[" + interactKey + "] Talk to " + nome, s);
         }
+
+        if (parlando) return;
 
         if (haParlato && punto != null && !punto.completato)
         {
-            GUIStyle o = new GUIStyle(GUI.skin.label) { fontSize = 18 };
-            o.normal.textColor = new Color(1f, 0.85f, 0.4f);
-            GUI.Label(new Rect(20, 20, 700, 30), "Obiettivo: raccogli l'acqua dal torrente", o);
+            Level01ObjectiveHUD.Draw(this, "OBJECTIVE: Collect water from the stream");
         }
     }
 }

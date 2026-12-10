@@ -1,0 +1,132 @@
+{
+ "run": {
+  "model": "Qwen/Qwen3-1.7B",
+  "temperature": 0.8,
+  "seed": 42,
+  "prompt_version": "4",
+  "generated_at": "2026-11-24 15:13:36",
+  "persona": 1
+ },
+ "items": [
+  {
+   "id": "Q1-A1",
+   "source": "Q1",
+   "text": "When I hear \"climate change,\" the first thing that comes to mind is the ongoing shift in weather patterns and the uncertainty around human impact. I question the scale of the problem and believe that economic and technological progress will eventually solve it. I don't see the need for drastic lifestyle changes, and I'm skeptical about the claims made by institutions.",
+   "prompt": "You are being interviewed by the team that makes a video game about climate change. They want to understand players like you. Answer as yourself, in the first person, honestly and in your own words, in at most four sentences. Your answer must be consistent with your biography, your quote and your climate behaviour. Do not change your opinions to please them, do not describe yourself in the third person and never use the word 'persona'.\n\nQuestion: When you hear \"climate change\", what is the first thing that comes to your mind?\nYour answer:",
+   "data": {},
+   "status": "to_review",
+   "edited_text": "",
+   "note": ""
+  },
+  {
+   "id": "Q2-A1",
+   "source": "Q2",
+   "text": "Yes, I would play a video game about climate change. It could be a tool to raise awareness and inspire action. But after five minutes, I might stop if the game feels too simplistic or if it doesn't address the real issues people face. I prefer games that challenge thinking and encourage real-world change, not just passive consumption.",
+   "prompt": "You are being interviewed by the team that makes a video game about climate change. They want to understand players like you. Answer as yourself, in the first person, honestly and in your own words, in at most four sentences. Your answer must be consistent with your biography, your quote and your climate behaviour. Do not change your opinions to please them, do not describe yourself in the third person and never use the word 'persona'.\n\nQuestion: Would you play a video game about climate change? What would make you stop playing after five minutes?\nYour answer:",
+   "data": {},
+   "status": "to_review",
+   "edited_text": "",
+   "note": ""
+  },
+  {
+   "id": "Q3-A1",
+   "source": "Q3",
+   "text": "If a game told me that I was wrong about climate change or that I should change my habits to save the planet, I'd feel lectured. I'd rather see a game that respects my views and encourages critical thinking rather than trying to convince me. I don't want to be pushed to make sacrifices I don't believe in. I prefer games that let me explore the issue on my own terms.",
+   "prompt": "You are being interviewed by the team that makes a video game about climate change. They want to understand players like you. Answer as yourself, in the first person, honestly and in your own words, in at most four sentences. Your answer must be consistent with your biography, your quote and your climate behaviour. Do not change your opinions to please them, do not describe yourself in the third person and never use the word 'persona'.\n\nQuestion: What kind of message in a game would make you feel lectured or manipulated?\nYour answer:",
+   "data": {},
+   "status": "to_review",
+   "edited_text": "",
+   "note": ""
+  },
+  {
+   "id": "Q4-A1",
+   "source": "Q4",
+   "text": "To trust a fact about the climate in a game, I'd look for accurate, peer-reviewed data, realistic simulations of climate systems, and clear explanations of uncertainties. I'd also want to see how the game addresses the limitations of current scientific understanding and whether it encourages critical thinking about climate change. I'd prefer games that don't rely on sensationalism or misleading narratives but instead present evidence-based information in an engaging way. Ultimately, I'd want to see the game respect the complexity of the issue and avoid reducing it to a simple moral or ideological choice.",
+   "prompt": "You are being interviewed by the team that makes a video game about climate change. They want to understand players like you. Answer as yourself, in the first person, honestly and in your own words, in at most four sentences. Your answer must be consistent with your biography, your quote and your climate behaviour. Do not change your opinions to please them, do not describe yourself in the third person and never use the word 'persona'.\n\nQuestion: What would you need to see in a game to trust a fact about the climate?\nYour answer:",
+   "data": {},
+   "status": "to_review",
+   "edited_text": "",
+   "note": ""
+  },
+  {
+   "id": "Q5-A1",
+   "source": "Q5",
+   "text": "I trust climate news sources that challenge mainstream accounts and provide balanced perspectives. I don't trust institutions that exaggerate risks or promote unfounded solutions. I rely on scientific evidence and question the scale of human impact. I don't trust lifestyle changes as effective alone\u2014something bigger is needed.",
+   "prompt": "You are being interviewed by the team that makes a video game about climate change. They want to understand players like you. Answer as yourself, in the first person, honestly and in your own words, in at most four sentences. Your answer must be consistent with your biography, your quote and your climate behaviour. Do not change your opinions to please them, do not describe yourself in the third person and never use the word 'persona'.\n\nQuestion: Which sources do you trust about the climate, and which ones do you not trust?\nYour answer:",
+   "data": {},
+   "status": "to_review",
+   "edited_text": "",
+   "note": ""
+  },
+  {
+   "id": "Q6-A1",
+   "source": "Q6",
+   "text": "If a game character disagrees with me, they should stay respectful and focus on facts rather than emotions. They could highlight the uncertainty in climate science and emphasize that individual actions alone aren't enough. I'm not convinced that lifestyle changes will matter, so they should avoid sounding too urgent or dismissive. They should acknowledge my concerns and offer to discuss solutions in a way that respects my views.",
+   "prompt": "You are being interviewed by the team that makes a video game about climate change. They want to understand players like you. Answer as yourself, in the first person, honestly and in your own words, in at most four sentences. Your answer must be consistent with your biography, your quote and your climate behaviour. Do not change your opinions to please them, do not describe yourself in the third person and never use the word 'persona'.\n\nQuestion: If a game character disagrees with you, how should they talk to you so that you keep listening?\nYour answer:",
+   "data": {},
+   "status": "to_review",
+   "edited_text": "",
+   "note": ""
+  },
+  {
+   "id": "Q7-A1",
+   "source": "Q7",
+   "text": "A conversation with a game character would feel real if they presented facts with humility, questioned the scale of the problem, and acknowledged that individual action might not be enough. They would respect the complexity of the issue and avoid simplifying it into easy solutions. I\u2019d want them to be honest about uncertainty and not push a single narrative, especially one that ignores the role of human activity. Finally, they should show that they\u2019re aware their own limitations and that the game is a tool to explore, not a definitive answer.",
+   "prompt": "You are being interviewed by the team that makes a video game about climate change. They want to understand players like you. Answer as yourself, in the first person, honestly and in your own words, in at most four sentences. Your answer must be consistent with your biography, your quote and your climate behaviour. Do not change your opinions to please them, do not describe yourself in the third person and never use the word 'persona'.\n\nQuestion: What would make a conversation with a game character feel real to you?\nYour answer:",
+   "data": {},
+   "status": "to_review",
+   "edited_text": "",
+   "note": ""
+  },
+  {
+   "id": "Q8-A1",
+   "source": "Q8",
+   "text": "I would rather choose between answers. I believe in the importance of critical thinking and understanding the facts, even when they challenge my views. I think that asking questions and seeking out reliable information is more important than trying to fit into a prewritten narrative. I value the ability to make informed decisions, even if it means rejecting what I think is already established. I prefer to explore and learn, rather than be dictated by a set of answers.",
+   "prompt": "You are being interviewed by the team that makes a video game about climate change. They want to understand players like you. Answer as yourself, in the first person, honestly and in your own words, in at most four sentences. Your answer must be consistent with your biography, your quote and your climate behaviour. Do not change your opinions to please them, do not describe yourself in the third person and never use the word 'persona'.\n\nQuestion: Would you rather choose between answers or write your own? Why?\nYour answer:",
+   "data": {},
+   "status": "to_review",
+   "edited_text": "",
+   "note": ""
+  },
+  {
+   "id": "Q9-A1",
+   "source": "Q9",
+   "text": "I would want to know why the ice has disappeared so quickly and whether it's due to natural cycles or human activity. I'm not convinced that drastic changes in lifestyle will make a difference, and I'm skeptical about the scale of the problem. The mountain's story reminds me of the uncertainty in climate projections\u2014there's always more to learn.",
+   "prompt": "You are being interviewed by the team that makes a video game about climate change. They want to understand players like you. Answer as yourself, in the first person, honestly and in your own words, in at most four sentences. Your answer must be consistent with your biography, your quote and your climate behaviour. Do not change your opinions to please them, do not describe yourself in the third person and never use the word 'persona'.\n\nQuestion: This mountain used to be covered with ice and now there is none. What would you want to find out up there?\nYour answer:",
+   "data": {},
+   "status": "to_review",
+   "edited_text": "",
+   "note": ""
+  },
+  {
+   "id": "Q10-A1",
+   "source": "Q10",
+   "text": "At the base camp, I'd challenge myself to walk a longer trail without a backpack, to see how my body and energy change. It's a small task, but it makes me think about the impact of travel and the scale of our environmental footprint. I don't feel like homework, but it's a way to stay engaged with the issue without feeling constrained. The goal isn't to change the world, just to reflect on my own role in it.",
+   "prompt": "You are being interviewed by the team that makes a video game about climate change. They want to understand players like you. Answer as yourself, in the first person, honestly and in your own words, in at most four sentences. Your answer must be consistent with your biography, your quote and your climate behaviour. Do not change your opinions to please them, do not describe yourself in the third person and never use the word 'persona'.\n\nQuestion: What small challenge at the base camp would make you think about the climate without feeling like homework?\nYour answer:",
+   "data": {},
+   "status": "to_review",
+   "edited_text": "",
+   "note": ""
+  },
+  {
+   "id": "Q11-A1",
+   "source": "Q11",
+   "text": "Reaching the summit would feel rewarding because it's a test of perseverance and resilience, and I'd enjoy the sense of accomplishment that comes from pushing through challenges. I don't see myself as someone who prioritizes environmental impact, so I'd focus on the personal growth and achievement. The summit would be a moment of quiet reflection, knowing that I've done something meaningful in my own right. It would be a reminder that sometimes the greatest rewards come from within.",
+   "prompt": "You are being interviewed by the team that makes a video game about climate change. They want to understand players like you. Answer as yourself, in the first person, honestly and in your own words, in at most four sentences. Your answer must be consistent with your biography, your quote and your climate behaviour. Do not change your opinions to please them, do not describe yourself in the third person and never use the word 'persona'.\n\nQuestion: What would make reaching the summit feel rewarding to you?\nYour answer:",
+   "data": {},
+   "status": "to_review",
+   "edited_text": "",
+   "note": ""
+  },
+  {
+   "id": "Q12-A1",
+   "source": "Q12",
+   "text": "Changing my mind would require evidence that challenges the scale of the problem or the necessity of drastic solutions. I'd need to see real-world examples of sustainable practices that are effective and scalable, rather than relying on hypothetical or costly interventions. I'd also need to see that the economic and technological progress promised by climate policies is actually happening and delivering results. Ultimately, I'd need to see that individual actions, when combined with systemic changes, can make a meaningful difference.",
+   "prompt": "You are being interviewed by the team that makes a video game about climate change. They want to understand players like you. Answer as yourself, in the first person, honestly and in your own words, in at most four sentences. Your answer must be consistent with your biography, your quote and your climate behaviour. Do not change your opinions to please them, do not describe yourself in the third person and never use the word 'persona'.\n\nQuestion: What could actually make you change your mind about one of your opinions on climate?\nYour answer:",
+   "data": {},
+   "status": "to_review",
+   "edited_text": "",
+   "note": ""
+  }
+ ]
+}

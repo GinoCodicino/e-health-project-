@@ -2,22 +2,22 @@ using UnityEngine;
 
 public class PlayerFPS : MonoBehaviour
 {
-    [Header("Modalità adattatore (per personaggi con un controller proprio)")]
-    [Tooltip("Spunta se il personaggio ha già il suo controller: questo script non muove niente, blocca soltanto i componenti indicati qui sotto durante dialoghi e minigiochi")]
+    [Header("Adapter Mode (for characters with their own controller)")]
+    [Tooltip("Enable if the character already has its own controller: this script does not move anything, it only blocks the components listed below during dialogues and minigames")]
     public bool soloBlocco = false;
     public Behaviour[] componentiDaBloccare;
 
-    [Header("Movimento (ignorato con Solo Blocco)")]
+    [Header("Movement (ignored with Block Only)")]
     public float walkSpeed = 3.5f;
     public float runSpeed = 6f;
     public float gravity = -20f;
     public float jumpHeight = 0.9f;
 
-    [Header("Sguardo (ignorato con Solo Blocco)")]
+    [Header("Look (ignored with Block Only)")]
     public float mouseSensitivity = 2f;
     public float maxLookAngle = 80f;
 
-    [Header("Riferimenti")]
+    [Header("References")]
     public Transform cameraTransform;   // se vuoto, usa Camera.main
 
     bool puoMuoversi = true;

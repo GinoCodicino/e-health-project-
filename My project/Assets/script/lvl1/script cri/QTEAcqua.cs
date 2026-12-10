@@ -2,12 +2,13 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Events;
+using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.UI;
 using UnityEngine.UI;
 
 public class QTEAcqua : MonoBehaviour
 {
-    [Header("Regole")]
+    [Header("Rules")]
     public int goccieMax = 12;
     public int scivolateMax = 3;
     public int fangoMax = 3;
@@ -15,7 +16,7 @@ public class QTEAcqua : MonoBehaviour
     public float acquaPerFango = 8f;
     public float acquaPersaScivolata = 20f;
 
-    [Header("Difficoltà (da primo a ultimo turno)")]
+    [Header("Difficulty (from first to last round)")]
     public float tempoPassoIniziale = 1.4f;
     public float tempoPassoFinale = 0.9f;
     public float velocitaIniziale = 0.9f;   // barre al secondo
@@ -25,21 +26,26 @@ public class QTEAcqua : MonoBehaviour
     public float margineFango = 0.12f;
     public float tempoMaxGoccia = 5f;
 
-    [Header("Testi")]
+    [Header("Input timing")]
+    [Range(0f, 0.15f)]
+    [Tooltip("Small input tolerance in seconds, limited to half the mud margin.")]
+    public float tolleranzaInput = 0.06f;
+
+    [Header("Text")]
     [TextArea(3, 6)]
     public string ricordoNonno =
-        "Dal taccuino del nonno:\n«Mi fermai alla baita di una giovane del posto. Mi offrì un pranzo abbondante, ma rifiutai: mi bastò l'acqua del torrente, freschissima e abbondante, bevuta a grandi sorsi.»";
+        "From Grandpa's notebook:\n\"I stopped at the cabin of a local young woman. She offered me a hearty lunch, but I refused: the stream water was enough for me, fresh and plentiful, drunk in great gulps.\"";
     [TextArea(3, 6)]
     public string presente =
-        "Oggi il torrente è un rigagnolo fangoso. Riempi il secchio goccia dopo goccia, senza scivolare.";
+        "Today the stream is a muddy trickle. Fill the bucket one drop at a time without slipping.";
     [TextArea(3, 6)]
     public string istruzioni =
-        "[A] o [D] = passo sulla roccia (premi il tasto indicato in tempo)\n[SPAZIO] = raccogli la goccia quando l'indicatore è nell'azzurro\nAttenzione al fango!";
+        "[A] or [D] = step on the rock (press the indicated key in time)\n[SPACE] = collect the drop when the marker is in the blue zone\nWatch out for the mud!";
 
-    [Header("Riferimenti")]
+    [Header("References")]
     public playercontroller player;
 
-    [Header("Eventi")]
+    [Header("Events")]
     public UnityEvent onVittoria;
     public UnityEvent onSconfitta;
 
@@ -120,6 +126,9 @@ public class QTEAcqua : MonoBehaviour
 
         ResetPartita();
         MostraIntro();
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        Debug.Log("[QTEAcqua] Developer shortcut ready: L.", this);
+#endif
     }
 
     void Chiudi()
@@ -148,8 +157,8 @@ public class QTEAcqua : MonoBehaviour
     void MostraIntro()
     {
         fase = Fase.Intro;
-        introTesto.text = "Il torrente quasi in secca\n\n" + ricordoNonno + "\n\n" + presente + "\n\n" +
-                          istruzioni + "\n\n[SPAZIO] per iniziare";
+        introTesto.text = "The stream is almost dry\n\n" + ricordoNonno + "\n\n" + presente + "\n\n" +
+                          istruzioni + "\n\n[SPACE] to start";
         introGroup.gameObject.SetActive(true);
         giocoGroup.gameObject.SetActive(false);
         btnRiprova.SetActive(false);
@@ -162,10 +171,14 @@ public class QTEAcqua : MonoBehaviour
     // ------------------------------------------------------------
     void Update()
     {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        if (DebugShortcutPressed() && DebugCompleteWater())
+            return;
+#endif
         switch (fase)
         {
             case Fase.Intro:
-                if (Input.GetKeyDown(KeyCode.Space)) IniziaRound();
+                if (TastoPremuto(KeyCode.Space)) IniziaRound();
                 break;
             case Fase.Passo:
                 UpdatePasso();
@@ -175,6 +188,47 @@ public class QTEAcqua : MonoBehaviour
                 break;
         }
     }
+
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+    // Accept a held key as well as a press in case the input event happened
+    // between two game updates. The legacy backend is only read if enabled.
+    bool DebugShortcutPressed()
+    {
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard != null &&
+            (keyboard.lKey.wasPressedThisFrame || keyboard.lKey.isPressed))
+            return true;
+#if ENABLE_LEGACY_INPUT_MANAGER
+        if (Input.GetKeyDown(KeyCode.L) || Input.GetKey(KeyCode.L))
+            return true;
+#endif
+        return false;
+    }
+
+    // Backup for keyboard events received by the editor's Game view.
+    void OnGUI()
+    {
+        if (!InCorso || fase == Fase.Fermo) return;
+        Event e = Event.current;
+        if (e != null && e.type == EventType.KeyDown && e.keyCode == KeyCode.L)
+        {
+            e.Use();
+            DebugCompleteWater();
+        }
+    }
+
+    bool DebugCompleteWater()
+    {
+        if (!InCorso || fase == Fase.Fermo) return false;
+
+        // Follow the normal victory path, including quest and diary listeners.
+        // Chiudi changes the phase first, so victory cannot fire twice.
+        Chiudi();
+        onVittoria?.Invoke();
+        Debug.Log("[QTEAcqua] Debug L: victory event invoked.", this);
+        return true;
+    }
+#endif
 
     float Progresso()
     {
@@ -194,7 +248,7 @@ public class QTEAcqua : MonoBehaviour
         passoGroup.gameObject.SetActive(true);
         barraGroup.gameObject.SetActive(false);
 
-        prompt.text = "Passo sulla roccia: premi  " + tastoRichiesto;
+        prompt.text = "Step on the rock: press  " + tastoRichiesto;
         messaggio.text = "";
         ImpostaPasso(1f);
         AggiornaHUD();
@@ -205,14 +259,14 @@ public class QTEAcqua : MonoBehaviour
         timerFase -= Time.deltaTime;
         ImpostaPasso(Mathf.Clamp01(timerFase / durataFase));
 
-        if (Input.GetKeyDown(tastoRichiesto))
+        if (TastoPremuto(tastoRichiesto))
         {
             IniziaGoccia();
             return;
         }
 
         KeyCode altro = tastoRichiesto == KeyCode.A ? KeyCode.D : KeyCode.A;
-        if (Input.GetKeyDown(altro) || timerFase <= 0f)
+        if (TastoPremuto(altro) || timerFase <= 0f)
             Scivolata();
     }
 
@@ -229,26 +283,43 @@ public class QTEAcqua : MonoBehaviour
         markerT = Random.value * 2f;
         timerFase = tempoMaxGoccia;
 
-        prompt.text = "Premi SPAZIO quando l'indicatore è nell'azzurro";
+        prompt.text = "Press SPACE when the marker is in the blue zone";
         DisegnaZone();
         MuoviMarker(Mathf.PingPong(markerT, 1f));
     }
 
+    // Read the same Input System used by the rest of the level.
+    bool TastoPremuto(KeyCode tasto)
+    {
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard == null) return false;
+
+        switch (tasto)
+        {
+            case KeyCode.Space: return keyboard.spaceKey.wasPressedThisFrame;
+            case KeyCode.A: return keyboard.aKey.wasPressedThisFrame;
+            case KeyCode.D: return keyboard.dKey.wasPressedThisFrame;
+            default: return false;
+        }
+    }
+
     void UpdateGoccia()
     {
+        // Test the position already displayed on screen, before advancing
+        // the marker for the next frame.
+        if (TastoPremuto(KeyCode.Space))
+        {
+            ValutaGoccia(Mathf.PingPong(markerT, 1f));
+            return;
+        }
+
         markerT += Time.deltaTime * velocita;
-        float p = Mathf.PingPong(markerT, 1f);
-        MuoviMarker(p);
+        MuoviMarker(Mathf.PingPong(markerT, 1f));
 
         timerFase -= Time.deltaTime;
-
-        if (Input.GetKeyDown(KeyCode.Space))
+        if (timerFase <= 0f)
         {
-            ValutaGoccia(p);
-        }
-        else if (timerFase <= 0f)
-        {
-            messaggio.text = "Troppo lento: la goccia è caduta.";
+            messaggio.text = "Too slow: the drop fell.";
             fase = Fase.Pausa;
             StartCoroutine(FineRound());
         }
@@ -256,7 +327,11 @@ public class QTEAcqua : MonoBehaviour
 
     void ValutaGoccia(float p)
     {
-        bool pulita = p >= zonaStart && p <= zonaStart + zonaW;
+        // Compensate for small input/display delays at either edge.
+        // Leave at least half the mud margin as a real penalty zone.
+        float tolleranza = Mathf.Min(Mathf.Max(0f, tolleranzaInput) * Mathf.Abs(velocita),
+                                    Mathf.Max(0f, margineFango) * 0.5f);
+        bool pulita = p >= zonaStart - tolleranza && p <= zonaStart + zonaW + tolleranza;
         bool torbida = !pulita &&
                        p >= zonaStart - margineFango &&
                        p <= zonaStart + zonaW + margineFango;
@@ -264,17 +339,17 @@ public class QTEAcqua : MonoBehaviour
         if (pulita)
         {
             acquaChiara += acquaPerGoccia;
-            messaggio.text = "Acqua limpida! Una goccia in più.";
+            messaggio.text = "Clear water! One more drop.";
         }
         else if (torbida)
         {
             acquaTorbida += acquaPerFango;
             fango++;
-            messaggio.text = "Hai preso del fango...";
+            messaggio.text = "You collected mud...";
         }
         else
         {
-            messaggio.text = "Mancata: solo un filo d'acqua che scivola via.";
+            messaggio.text = "Missed: only a thin trickle of water slipped away.";
         }
 
         float t = Totale;
@@ -302,7 +377,7 @@ public class QTEAcqua : MonoBehaviour
             acquaTorbida *= k;
         }
 
-        messaggio.text = "Il piede scivola! Parte dell'acqua si rovescia.";
+        messaggio.text = "Your foot slips! Some of the water spills.";
         fase = Fase.Pausa;
         StartCoroutine(FineRound());
     }
@@ -314,14 +389,14 @@ public class QTEAcqua : MonoBehaviour
 
         if (fango >= fangoMax)
         {
-            Fine("L'acqua è troppo torbida: non si può bere.");
+            Fine("The water is too muddy to drink.");
             yield break;
         }
 
         if (Totale >= 99.9f)
         {
             fase = Fase.Fine;
-            messaggio.text = "Il secchio è pieno! Non è molta, ma è acqua pulita. Per lei vale oro.";
+            messaggio.text = "The bucket is full! It is not much, but it is clean water. To her, it is worth gold.";
             passoGroup.SetActive(false);
             barraGroup.SetActive(false);
             prompt.text = "";
@@ -333,13 +408,13 @@ public class QTEAcqua : MonoBehaviour
 
         if (scivolate >= scivolateMax)
         {
-            Fine("Le rocce sono troppo scivolose: devi fermarti a riprendere fiato.");
+            Fine("The rocks are too slippery: you need to stop and catch your breath.");
             yield break;
         }
 
         if (round >= goccieMax)
         {
-            Fine("Hai finito le forze prima di riempire il secchio.");
+            Fine("You ran out of strength before filling the bucket.");
             yield break;
         }
 
@@ -349,10 +424,10 @@ public class QTEAcqua : MonoBehaviour
     void Fine(string motivo)
     {
         fase = Fase.Fine;
-        messaggio.text = motivo + " Vuoi riprovare?";
+        messaggio.text = motivo + " Do you want to try again?";
         passoGroup.SetActive(false);
         barraGroup.SetActive(false);
-        prompt.text = "Per oggi basta così";
+        prompt.text = "That is enough for today";
         btnRiprova.SetActive(true);
         btnEsci.SetActive(true);
     }
@@ -470,7 +545,7 @@ public class QTEAcqua : MonoBehaviour
 
         // Secchio: acqua dentro, etichetta e barra di riempimento
         acquaSecchio = Poly(giocoGroup, acquaLimpida, 88, 263, 152, 263, 150, 276, 90, 276);
-        TestoScena(giocoGroup, 120, 360, 100, 20, 15, TextAnchor.MiddleCenter, Hex("#F1F3EC")).text = "Secchio";
+        TestoScena(giocoGroup, 120, 360, 100, 20, 15, TextAnchor.MiddleCenter, Hex("#F1F3EC")).text = "Bucket";
         Poly(giocoGroup, "#4D4A48", 70, 366, 170, 366, 166, 378, 74, 378);
         fillAcqua = Poly(giocoGroup, acquaLimpida, 70, 366, 100, 366, 96, 378, 74, 378);
         fillFango = Poly(giocoGroup, acquaFango, 100, 366, 118, 366, 114, 378, 96, 378);
@@ -495,18 +570,18 @@ public class QTEAcqua : MonoBehaviour
 
         Color legendaCol = Hex("#C7D2D8");
         Poly(barraGroup, acquaLimpida, 200, 146, 212, 146, 210, 156, 198, 156);
-        TestoScena(barraGroup, 218, 155, 60, 18, 15, TextAnchor.MiddleLeft, legendaCol).text = "acqua";
+        TestoScena(barraGroup, 218, 155, 60, 18, 15, TextAnchor.MiddleLeft, legendaCol).text = "water";
         Poly(barraGroup, acquaFango, 290, 146, 302, 146, 300, 156, 288, 156);
-        TestoScena(barraGroup, 308, 155, 60, 18, 15, TextAnchor.MiddleLeft, legendaCol).text = "fango";
+        TestoScena(barraGroup, 308, 155, 60, 18, 15, TextAnchor.MiddleLeft, legendaCol).text = "mud";
         Poly(barraGroup, "#8C8987", 380, 146, 392, 146, 390, 156, 378, 156);
-        TestoScena(barraGroup, 398, 155, 70, 18, 15, TextAnchor.MiddleLeft, legendaCol).text = "niente";
+        TestoScena(barraGroup, 398, 155, 70, 18, 15, TextAnchor.MiddleLeft, legendaCol).text = "nothing";
 
         // HUD a destra
         Placca(giocoGroup, new Color(0.12f, 0.16f, 0.19f, 0.88f), 526, 44, 650, 168, 6);
-        TestoScena(giocoGroup, 540, 68, 70, 20, 15, TextAnchor.MiddleLeft, legendaCol).text = "Goccia";
+        TestoScena(giocoGroup, 540, 68, 70, 20, 15, TextAnchor.MiddleLeft, legendaCol).text = "Drops";
         gocciaTesto = TestoScena(giocoGroup, 636, 68, 60, 22, 18, TextAnchor.MiddleRight, Hex("#F2F5F7"));
-        TestoScena(giocoGroup, 540, 98, 90, 20, 15, TextAnchor.MiddleLeft, legendaCol).text = "Scivolate";
-        TestoScena(giocoGroup, 540, 134, 90, 20, 15, TextAnchor.MiddleLeft, legendaCol).text = "Fango";
+        TestoScena(giocoGroup, 540, 98, 90, 20, 15, TextAnchor.MiddleLeft, legendaCol).text = "Slips";
+        TestoScena(giocoGroup, 540, 134, 90, 20, 15, TextAnchor.MiddleLeft, legendaCol).text = "Mud";
 
         int ns = Mathf.Clamp(scivolateMax, 1, 5);
         pipScivolate = new PoligonoUI[ns];
@@ -524,8 +599,8 @@ public class QTEAcqua : MonoBehaviour
         // ---------- Messaggio e pulsanti (fuori dalla scena) ----------
         messaggio = CreaTesto("Messaggio", pan, new Vector2(820, 60), new Vector2(0, -225), 22,
                               TextAnchor.MiddleCenter, new Color(0.15f, 0.2f, 0.23f));
-        btnRiprova = CreaBottone("Riprova", pan, "Riprova", new Vector2(-110, -288), Riprova);
-        btnEsci = CreaBottone("Esci", pan, "Esci", new Vector2(110, -288), Esci);
+        btnRiprova = CreaBottone("TryAgain", pan, "Try again", new Vector2(-110, -288), Riprova);
+        btnEsci = CreaBottone("Exit", pan, "Exit", new Vector2(110, -288), Esci);
 
         canvasGO.SetActive(false);
     }

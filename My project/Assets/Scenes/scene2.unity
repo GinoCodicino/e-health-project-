@@ -527178,7 +527178,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PassaggioLivello
   giocatore: {fileID: 1773431040}
   testoProssimoLivello: {fileID: 1050550017}
-  nomeScenaSuccessiva: Grandpaphotos_lvl2
+  nomeScenaSuccessiva: LVL2INTO3
 --- !u!54 &1174916306
 Rigidbody:
   m_ObjectHideFlags: 0

@@ -7,43 +7,43 @@ using UnityEngine.UI;
 
 public class RaccoltaLegnetti : MonoBehaviour
 {
-    [Header("Immagini (PNG importati come Sprite)")]
+    [Header("Images (PNGs imported as Sprites)")]
     public Sprite sfondo;
     public Sprite cesta;
     public Sprite[] legnetti = new Sprite[3];
     public Sprite pigna;
 
-    [Header("Regole")]
+    [Header("Rules")]
     public int legnettiDaRaccogliere = 12;   // la catasta ne mostra al massimo 12
     public int vite = 3;
     [Range(0f, 0.6f)] public float probabilitaPigna = 0.25f;
 
-    [Header("Velocità (pixel al secondo, bassa di proposito)")]
+    [Header("Speed (pixels per second, intentionally low)")]
     public float cadutaIniziale = 150f;
     public float cadutaFinale = 240f;
     public float intervalloIniziale = 1.5f;
     public float intervalloFinale = 1.0f;
     public float velocitaCesta = 520f;
 
-    [Header("Dimensioni (pixel)")]
+    [Header("Size (pixels)")]
     public float larghezzaCesta = 150f;
     public float dimensioneOggetto = 76f;
 
-    [Header("Testi")]
+    [Header("Text")]
     [TextArea(3, 6)]
     public string ricordoNonno =
-        "Dal taccuino del nonno:\n«Su un sentiero incontrai un bambino che passava i pomeriggi nel bosco a osservare più specie possibile: scoiattoli, picchi, ghiri. Ogni giorno ne scopriva una nuova.»";
+        "From Grandpa's notebook:\n\"On a trail I met a child who spent his afternoons in the forest observing as many species as possible: squirrels, woodpeckers, dormice. Every day he discovered a new one.\"";
     [TextArea(3, 6)]
     public string presente =
-        "Oggi il bosco ha perso molti alberi e la fauna si è ritirata. Quel bambino è diventato un adulto che costruisce rifugi per animali: cataste di legno che fanno ombra e tana.";
+        "Today the forest has lost many trees and the wildlife has retreated. That child grew up to build shelters for animals: wood piles that provide shade and a den.";
     [TextArea(3, 6)]
     public string istruzioni =
-        "[← →] oppure [A] [D] = muovi la cesta\nRaccogli i legnetti per costruire il rifugio. Evita le pigne: non servono!";
+        "[← →] or [A] [D] = move the basket\nCollect sticks to build the shelter. Avoid the pinecones: they are not useful!";
 
-    [Header("Riferimenti")]
+    [Header("References")]
     public playercontroller player;
 
-    [Header("Eventi")]
+    [Header("Events")]
     public UnityEvent onVittoria;
     public UnityEvent onSconfitta;
 
@@ -113,7 +113,7 @@ public class RaccoltaLegnetti : MonoBehaviour
         MostraIntro();
     }
 
-    [ContextMenu("Prova (solo in Play)")]
+    [ContextMenu("Test (Play Mode only)")]
     void Prova()
     {
         if (Application.isPlaying) Avvia();
@@ -144,7 +144,7 @@ public class RaccoltaLegnetti : MonoBehaviour
         scossa = 0f;
         timerSpawn = 0.8f;
         flash.color = new Color(0.79f, 0.2f, 0.15f, 0f);
-        messaggio.text = "Muovi la cesta con le frecce.";
+        messaggio.text = "Move the basket with the arrow keys.";
         btnRiprova.SetActive(false);
         btnEsci.SetActive(false);
         AggiornaHUD();
@@ -153,7 +153,7 @@ public class RaccoltaLegnetti : MonoBehaviour
     void MostraIntro()
     {
         fase = Fase.Intro;
-        introTesto.text = ricordoNonno + "\n\n" + presente + "\n\n" + istruzioni + "\n\n[SPAZIO] per iniziare";
+        introTesto.text = ricordoNonno + "\n\n" + presente + "\n\n" + istruzioni + "\n\n[SPACE] to start";
         introGroup.SetActive(true);
     }
 
@@ -239,18 +239,18 @@ public class RaccoltaLegnetti : MonoBehaviour
         if (o.pigna)
         {
             viteRimaste--;
-            messaggio.text = "Una pigna! Non serve per il rifugio.";
+            messaggio.text = "A pinecone! It is not useful for the shelter.";
             StartCoroutine(Scuoti());
             StartCoroutine(Lampo());
             AggiornaHUD();
 
-            if (viteRimaste <= 0) Fine("Troppe pigne nella cesta.");
+            if (viteRimaste <= 0) Fine("Too many pinecones in the basket.");
             return;
         }
 
         raccolti++;
         AggiungiAllaCatasta(o.sprite, o.fallback);
-        messaggio.text = "Un legnetto in più per il rifugio.";
+        messaggio.text = "One more stick for the shelter.";
         AggiornaHUD();
 
         if (raccolti >= Obiettivo) StartCoroutine(Vittoria());
@@ -260,7 +260,7 @@ public class RaccoltaLegnetti : MonoBehaviour
     {
         fase = Fase.Fine;
         PulisciOggetti();
-        messaggio.text = "Il rifugio è pronto! Ora gli animali avranno ombra e una tana.";
+        messaggio.text = "The shelter is ready! Now the animals will have shade and a den.";
         yield return new WaitForSeconds(3f);
         Chiudi();
         if (onVittoria != null) onVittoria.Invoke();
@@ -270,7 +270,7 @@ public class RaccoltaLegnetti : MonoBehaviour
     {
         fase = Fase.Fine;
         PulisciOggetti();
-        messaggio.text = motivo + " Vuoi riprovare?";
+        messaggio.text = motivo + " Do you want to try again?";
         btnRiprova.SetActive(true);
         btnEsci.SetActive(true);
     }
@@ -413,7 +413,7 @@ public class RaccoltaLegnetti : MonoBehaviour
 
     void AggiornaHUD()
     {
-        contatore.text = "Legnetti raccolti: " + raccolti + "/" + Obiettivo;
+        contatore.text = "Sticks collected: " + raccolti + "/" + Obiettivo;
         for (int i = 0; i < pipVite.Length; i++)
             pipVite[i].color = i < viteRimaste ? terracotta : pipVuoto;
     }
@@ -491,11 +491,11 @@ public class RaccoltaLegnetti : MonoBehaviour
         // Colonna di destra
         Text titolo = Testo(pan, new Vector2(colonnaX, 275), new Vector2(300, 40), 26, TextAnchor.MiddleCenter, scuro);
         titolo.fontStyle = FontStyle.Bold;
-        titolo.text = "Rifugio per animali";
+        titolo.text = "Animal shelter";
 
         contatore = Testo(pan, new Vector2(colonnaX, 235), new Vector2(300, 30), 20, TextAnchor.MiddleCenter, scuro);
 
-        Testo(pan, new Vector2(colonnaX - 60, 195), new Vector2(80, 28), 20, TextAnchor.MiddleCenter, scuro).text = "Vite";
+        Testo(pan, new Vector2(colonnaX - 60, 195), new Vector2(80, 28), 20, TextAnchor.MiddleCenter, scuro).text = "Lives";
         int nv = Mathf.Clamp(vite, 1, 6);
         pipVite = new Image[nv];
         for (int i = 0; i < nv; i++)
@@ -511,8 +511,8 @@ public class RaccoltaLegnetti : MonoBehaviour
         RectTransform terra = Crea("Terra", pan, new Vector2(260, 6), new Vector2(colonnaX, catastaY - catastaS / 2f - 2f));
         terra.gameObject.AddComponent<Image>().color = Hex("#6B775D");
 
-        btnRiprova = CreaBottone("Riprova", pan, "Riprova", new Vector2(colonnaX, -228), Riprova);
-        btnEsci = CreaBottone("Esci", pan, "Esci", new Vector2(colonnaX, -285), Esci);
+        btnRiprova = CreaBottone("TryAgain", pan, "Try again", new Vector2(colonnaX, -228), Riprova);
+        btnEsci = CreaBottone("Exit", pan, "Exit", new Vector2(colonnaX, -285), Esci);
 
         // Introduzione (copre tutto il pannello)
         introGroup = Crea("Intro", pan, Vector2.one, Vector2.zero).gameObject;

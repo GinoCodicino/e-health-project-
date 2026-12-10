@@ -5,11 +5,11 @@ using UnityEngine.SceneManagement;
 
 public class PassaggioLivello : MonoBehaviour
 {
-    [Header("Riferimenti")]
+    [Header("References")]
     [SerializeField] private Transform giocatore;
     [SerializeField] private GameObject testoProssimoLivello;
 
-    [Header("Scena da caricare")]
+    [Header("Scene to load")]
     [SerializeField] private string nomeScenaSuccessiva;
 
     private readonly HashSet<Collider> colliderDentro = new();
@@ -70,7 +70,7 @@ public class PassaggioLivello : MonoBehaviour
         if (string.IsNullOrWhiteSpace(nomeScenaSuccessiva))
         {
             Debug.LogError(
-                "Inserisci il nome della scena successiva nell'Inspector.",
+                "Enter the name of the next scene in the Inspector.",
                 this
             );
             return;
@@ -79,8 +79,8 @@ public class PassaggioLivello : MonoBehaviour
         if (!Application.CanStreamedLevelBeLoaded(nomeScenaSuccessiva))
         {
             Debug.LogError(
-                $"La scena '{nomeScenaSuccessiva}' non è caricabile. " +
-                "Controlla il nome e la Scene List del Build Profile.",
+                $"The scene '{nomeScenaSuccessiva}' cannot be loaded. " +
+                "Check the name and the Scene List in the Build Profile.",
                 this
             );
             return;

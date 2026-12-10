@@ -1,17 +1,29 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 /// <summary>
 /// Restyles only the runtime dialogue pages of level 02 using the
 /// visual language of level 03's DialogueRunner. No quest logic is changed.
+/// Lines that start with "You:" are spoken by the grandson: the name above the
+/// text becomes Player Name and the "You:" prefix is removed from the text.
+/// Keyboard only, like level 03 (there is no cursor during play):
+/// answers are numbered "1.", "2.", "3." and picked with the keys 1, 2, 3;
+/// single lines advance with Space and have no Close button (Esc still closes).
 /// </summary>
 [DisallowMultipleComponent]
 public sealed class Level02DialogueStyle : MonoBehaviour
 {
     private static readonly string[] CanvasNames =
         { "ForestQuest_UI", "BridgeQuest_UI", "DeerRescue_UI" };
+
+    private static readonly Key[] DigitKeys =
+        { Key.Digit1, Key.Digit2, Key.Digit3, Key.Digit4, Key.Digit5, Key.Digit6, Key.Digit7, Key.Digit8, Key.Digit9 };
+    private static readonly Key[] NumpadKeys =
+        { Key.Numpad1, Key.Numpad2, Key.Numpad3, Key.Numpad4, Key.Numpad5, Key.Numpad6, Key.Numpad7, Key.Numpad8, Key.Numpad9 };
+    private const string HintName = "KeyHint";
 
     [Header("Stile comune ai livelli")]
     [SerializeField] private Color panelColor = new Color(.025f, .065f, .04f, .85f);
@@ -20,17 +32,32 @@ public sealed class Level02DialogueStyle : MonoBehaviour
     [SerializeField] private Color playerColor = new Color(.62f, .9f, .62f);
     [SerializeField] private Color textColor = Color.white;
     [SerializeField] private bool showPlayerName = true;
+    [Tooltip("Nome mostrato sopra le battute del nipote (le righe che iniziano con \"You:\").")]
+    [SerializeField] private string playerName = "You";
+    [Tooltip("Toglie \"You:\" dal testo delle battute del nipote, visto che il nome è già sopra.")]
+    [SerializeField] private bool hidePlayerPrefix = true;
+
+    [Header("Tastiera (niente cursore, come nel livello 3)")]
+    [Tooltip("Risposte numerate 1. 2. 3. e scelte con i tasti 1, 2, 3 (anche dal tastierino numerico).")]
+    [SerializeField] private bool numberKeysForChoices = true;
+    [Tooltip("Barra spaziatrice = Next nelle battute singole. Il pulsante Close viene nascosto (Esc chiude ancora).")]
+    [SerializeField] private bool spaceForNext = true;
+    [Tooltip("Scritta accanto al pulsante Next.")]
+    [SerializeField] private string nextHint = "Space: next";
 
     private sealed class PageState
     {
         public RectTransform page;
         public TMP_Text speaker;
         public TMP_Text speech;
+        public TMP_Text hint;
+        public Button next;
         public string npcName;
         public readonly List<Button> buttons = new List<Button>();
         public bool choices;
         public float width = -1f;
         public string lastSpeech;
+        public bool wasComplete;
     }
 
     private readonly GameObject[] roots = new GameObject[CanvasNames.Length];
@@ -69,6 +96,8 @@ public sealed class Level02DialogueStyle : MonoBehaviour
             float width = Mathf.Min(1100f, available - 36f);
             if (!Mathf.Approximately(width, state.width)) Layout(state, width);
             UpdateSpeaker(state);
+            HandleKeys(state);
+            state.wasComplete = IsComplete(state.speech);
         }
     }
 
@@ -88,13 +117,13 @@ public sealed class Level02DialogueStyle : MonoBehaviour
         return null;
     }
 
-    private static PageState ReadPage(RectTransform page)
+    private PageState ReadPage(RectTransform page)
     {
         var state = new PageState { page = page };
         var labels = new List<TMP_Text>();
         foreach (Transform child in page)
         {
-            if (!child.gameObject.activeSelf) continue;
+            if (!child.gameObject.activeSelf || child.name == HintName) continue;
             Button button = child.GetComponent<Button>();
             if (button != null) { state.buttons.Add(button); continue; }
             TMP_Text label = child.GetComponent<TMP_Text>();
@@ -106,15 +135,42 @@ public sealed class Level02DialogueStyle : MonoBehaviour
         state.speaker = labels[0];
         state.speech = labels[1];
         state.npcName = state.speaker.text;
-        bool hasNext = false;
         foreach (Button button in state.buttons)
+            if (ButtonText(button).StartsWith("Next", System.StringComparison.OrdinalIgnoreCase))
+                state.next = button;
+        state.choices = state.next == null;
+
+        if (!state.choices)
         {
-            TMP_Text label = button.GetComponentInChildren<TMP_Text>(true);
-            if (label != null && label.text.Trim().StartsWith("Next", System.StringComparison.OrdinalIgnoreCase))
-                hasNext = true;
+            // Single line: only "Next", like level 03. Esc still closes the dialogue.
+            if (spaceForNext)
+            {
+                for (int i = state.buttons.Count - 1; i >= 0; i--)
+                {
+                    if (!ButtonText(state.buttons[i]).Equals("Close", System.StringComparison.OrdinalIgnoreCase)) continue;
+                    state.buttons[i].gameObject.SetActive(false);
+                    state.buttons.RemoveAt(i);
+                }
+            }
+            TMP_Text nextLabel = state.next.GetComponentInChildren<TMP_Text>(true);
+            if (nextLabel != null) nextLabel.text = "Next";
         }
-        state.choices = !hasNext;
+        else if (numberKeysForChoices)
+        {
+            // Answers: "1. ...", "2. ...", "3. ..." picked with the number keys.
+            for (int i = 0; i < state.buttons.Count && i < DigitKeys.Length; i++)
+            {
+                TMP_Text label = state.buttons[i].GetComponentInChildren<TMP_Text>(true);
+                if (label != null) label.text = (i + 1) + ". " + label.text;
+            }
+        }
         return state;
+    }
+
+    private static string ButtonText(Button button)
+    {
+        TMP_Text label = button.GetComponentInChildren<TMP_Text>(true);
+        return label != null && label.text != null ? label.text.Trim() : "";
     }
 
     private void Layout(PageState state, float width)
@@ -147,6 +203,7 @@ public sealed class Level02DialogueStyle : MonoBehaviour
         state.speech.color = textColor;
         state.speech.overflowMode = TextOverflowModes.Truncate;
 
+        float buttonWidth = Mathf.Min(220f, (width - 80f) * .5f);
         for (int i = 0; i < count; i++)
         {
             Button button = state.buttons[i];
@@ -162,7 +219,6 @@ public sealed class Level02DialogueStyle : MonoBehaviour
             }
             else
             {
-                float buttonWidth = Mathf.Min(220f, (width - 80f) * .5f);
                 bool left = label.text.Trim().Equals("Close", System.StringComparison.OrdinalIgnoreCase);
                 SetRect(rect, left ? 30f : width - 30f - buttonWidth, height - 54f, buttonWidth, 40f);
                 label.alignment = TextAlignmentOptions.Center;
@@ -178,6 +234,27 @@ public sealed class Level02DialogueStyle : MonoBehaviour
             label.margin = new Vector4(14f, 0f, 14f, 0f);
             label.textWrappingMode = TextWrappingModes.Normal;
         }
+
+        // "Space: next" on the left of the Next button, as in level 03.
+        if (!state.choices && spaceForNext && state.next != null)
+        {
+            if (state.hint == null) state.hint = CreateHint(state);
+            SetRect(state.hint.rectTransform, 30f, height - 54f, width - 76f - buttonWidth, 40f);
+        }
+    }
+
+    private TMP_Text CreateHint(PageState state)
+    {
+        var go = new GameObject(HintName, typeof(RectTransform));
+        go.transform.SetParent(state.page, false);
+        var hint = go.AddComponent<TextMeshProUGUI>();
+        hint.font = state.speech.font;
+        hint.text = nextHint;
+        hint.fontSize = 14f;
+        hint.color = new Color(textColor.r, textColor.g, textColor.b, .75f);
+        hint.alignment = TextAlignmentOptions.MidlineRight;
+        hint.raycastTarget = false;
+        return hint;
     }
 
     private static void SetRect(RectTransform rect, float left, float top, float width, float height)
@@ -192,11 +269,50 @@ public sealed class Level02DialogueStyle : MonoBehaviour
     {
         string speech = state.speech.text ?? "";
         if (state.lastSpeech == speech) return;
+        string trimmed = speech.TrimStart();
+        bool playerSpeaking = showPlayerName && trimmed.StartsWith("You:", System.StringComparison.OrdinalIgnoreCase);
+        if (playerSpeaking && hidePlayerPrefix)
+        {
+            // Removes only the "You:" prefix. The typewriters reveal text through
+            // maxVisibleCharacters, which is not touched here, so they keep working.
+            speech = trimmed.Substring(4).TrimStart();
+            state.speech.text = speech;
+        }
         state.lastSpeech = speech;
-        bool playerSpeaking = showPlayerName && speech.TrimStart().StartsWith("You:", System.StringComparison.OrdinalIgnoreCase);
-        state.speaker.text = playerSpeaking ? "You" : state.npcName;
+        state.speaker.text = playerSpeaking ? playerName : state.npcName;
         state.speaker.color = playerSpeaking ? playerColor : npcColor;
-        // Do not change speech.text or maxVisibleCharacters: the original
-        // typewriter coroutine and all button listeners remain untouched.
+    }
+
+    // Keys 1, 2, 3... pick an answer; Space presses Next.
+    private void HandleKeys(PageState state)
+    {
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard == null) return;
+        if (state.choices)
+        {
+            if (!numberKeysForChoices) return;
+            for (int i = 0; i < state.buttons.Count && i < DigitKeys.Length; i++)
+            {
+                if (!keyboard[DigitKeys[i]].wasPressedThisFrame && !keyboard[NumpadKeys[i]].wasPressedThisFrame) continue;
+                Press(state.buttons[i]);
+                return;
+            }
+            return;
+        }
+        if (!spaceForNext || state.next == null || !keyboard.spaceKey.wasPressedThisFrame) return;
+        // The quest scripts already use Space in their Update to finish the typing effect.
+        // So: advance only if the line was already complete in the previous frame,
+        // or if nobody finished it this frame. One press never does both things.
+        if (state.wasComplete || !IsComplete(state.speech)) Press(state.next);
+    }
+
+    private static void Press(Button button)
+    {
+        if (button != null && button.isActiveAndEnabled && button.interactable) button.onClick.Invoke();
+    }
+
+    private static bool IsComplete(TMP_Text text)
+    {
+        return text == null || text.maxVisibleCharacters >= text.textInfo.characterCount;
     }
 }

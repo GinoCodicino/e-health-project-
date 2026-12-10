@@ -1,9 +1,12 @@
-
+"""RAG: extract the numbered statements (A.1, A.1.1 ...) of the IPCC report,
+then find the ones closest to a sentence with BM25 (common words, no model)."""
 from dataclasses import dataclass
 import json
 import math
 import os
 import re
+
+from config import BM25_B, BM25_K1
 
 
 @dataclass
@@ -169,9 +172,8 @@ def tokenize(text):
 
 
 class Retriever:
-    # core parameters for the RAG !!!
-    K1 = 1.5
-    B = 0.75
+    K1 = BM25_K1
+    B = BM25_B
 
     def __init__(self, statements):
         """Index the statements (BM25: the words rare in the report weigh more)."""

@@ -7,11 +7,12 @@ import json
 
 import torch
 
+from config import DIALOGUE_TEMPERATURE, TOP_K, TOP_P
 from core.LLM import AnswerStore, LLMGeneration, LLMLoader, PersonaLoader
 from core.interaction import DIALOGUE_CONTEXT_FILE, add_reply, interact, load_dialogue_persona
 from scripts.options import DEFAULT_MODEL, argument_parser, output_folder
 
-TEMPERATURE = 1
+TEMPERATURE = DIALOGUE_TEMPERATURE
 TREE_FILE = "answers/conversation_tree.json"
 
 
@@ -32,14 +33,15 @@ def load_generation(model_name, persona_number, folder):
 
 
 def run_interaction(command, argument=None, model_name=DEFAULT_MODEL, persona_number=1, folder=None, seed=42):
-    folder = output_folder(persona_number, folder)
+    folder = output_folder(persona_number, folder, read_only=command == "show")
     tree_file = folder / TREE_FILE
     torch.manual_seed(seed)
 
     if command == "start":
         generation = load_generation(model_name, persona_number, folder)
         answer = interact(generation, argument, temperature=TEMPERATURE)
-        run = {"model": model_name, "persona": persona_number, "seed": seed}
+        run = {"model": model_name, "persona": persona_number, "seed": seed,
+               "temperature": TEMPERATURE, "top_p": TOP_P, "top_k": TOP_K}
         context_file = folder / DIALOGUE_CONTEXT_FILE
         if context_file.exists():
             run["dialogue_context"] = str(context_file)
@@ -67,4 +69,8 @@ if __name__ == "__main__":
     parser = argument_parser(__doc__)
     parser.add_argument("command", choices=["start", "add", "show"])
     parser.add_argument("argument", nargs="?", help="The first line (start) or the replies file (add)")
-    run_interaction(**vars(parser.parse_args()))
+    args = parser.parse_args()
+    try:
+        run_interaction(**vars(args))
+    except (FileNotFoundError, ValueError) as error:
+        parser.exit(1, f"{error}\n")

@@ -1,5 +1,7 @@
+"""Ask the analyst for ideas to bring an IPCC fact into the game."""
 import re
 
+from config import INTEGRATION_MAX_TOKENS, INTEGRATION_TEMPERATURE
 from pipeline import prompts
 from pipeline.Interview import GenerationRecord, Writer, clean_answer
 
@@ -17,7 +19,7 @@ def usable_requirements(requirements):
 
 
 class IntegrationWriter(Writer):
-    def __init__(self, generation, max_ideas=3, max_new_tokens=600, temperature=0.3):
+    def __init__(self, generation, max_ideas=3, max_new_tokens=INTEGRATION_MAX_TOKENS, temperature=INTEGRATION_TEMPERATURE):
         """generation is an LLMGeneration with the ANALYST persona."""
         super().__init__(generation, max_new_tokens, temperature)
         self.max_ideas = max_ideas

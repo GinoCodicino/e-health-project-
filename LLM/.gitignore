@@ -1,0 +1,5 @@
+# the IPCC report is needed by the RAG (the main .gitignore ignores every data/ folder)
+!data/
+demo/output/
+demo/mayor/answers/
+demo/mayor/log/

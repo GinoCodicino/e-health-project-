@@ -31,7 +31,7 @@ namespace Level02.BridgeMission
         {
             get
             {
-                
+
                 return !requireMushroomQuest ||
                     (mushroomQuest != null && mushroomQuest.CurrentStage == ForestQuest.Stage.RoofRepaired);
 
@@ -43,6 +43,10 @@ namespace Level02.BridgeMission
         public float interactionDistance = 3f;
         [Range(0f, .1f)] public float typingSpeed = .025f;
         [Range(.2f, .95f)] public float dialogueOpacity = .78f;
+        [Header("Dialogo di Noah generato dall'LLM")]
+        [Tooltip("JSON scritto da LLM/scripts/interact.py per Noah: trascinalo negli Assets e assegnalo qui. Se è vuoto resta il vecchio saluto con tre pulsanti.")]
+        public TextAsset noahConversation;
+        int conversationScore;
         // Campi della vecchia prova dei tronchi: non sono più usati dal minigioco delle travi,
         // restano solo per non perdere i valori già serializzati e per BridgeQuestSetup.
         [Header("Vecchia prova dei tronchi (non più usata)")]
@@ -323,6 +327,8 @@ namespace Level02.BridgeMission
             if (vistaNoah) vistaNoah.Apri(player);
             if (progress.Stage == BridgeStage.MeetFisher)
             {
+                // Dialogo generato dall'LLM; se il JSON manca o non si legge, resta il vecchio saluto qui sotto.
+                if (StartNoahConversation()) return;
                 Speak(fisherName, new[] { "Oh, this bridge... Good morning! What brings you to the river?" }, () => { });
                 next.gameObject.SetActive(false);
                 // Chiudi il saluto con Esc; i tre pulsanti sostituiscono i controlli di avanzamento.
@@ -350,6 +356,65 @@ namespace Level02.BridgeMission
             text.Add("You: Who could help us repair it?");
             text.Add("The woodcutter, " + woodcutterName + ", works in the forest. Will you ask him for three planks?");
             Speak(fisherName, text.ToArray(), FisherOffer);
+        }
+        // ---------- Dialogo di Noah dall'LLM (ConversationTree) ----------
+        // Radice dell'albero: battuta del nipote + risposta di Noah. Poi a ogni passo il giocatore sceglie
+        // una risposta (agree / respectful_disagreement / angry_disagreement), Noah reagisce e si scende
+        // nell'albero. Quando non ci sono più scelte Noah chiede di andare dal boscaiolo e parte la task.
+        bool StartNoahConversation()
+        {
+            if (noahConversation == null) return false;
+            DialogueLine[] tree;
+            try { tree = ConversationTree.Lines(noahConversation.text); }
+            catch (Exception e)
+            {
+                Debug.LogWarning("Bridge quest: Noah's conversation JSON could not be read, using the old greeting. " + e.Message, this);
+                return false;
+            }
+            if (tree == null || tree.Length < 2 || string.IsNullOrEmpty(tree[1].text)) return false;
+            conversationScore = 0;
+            DialogueLine answer = tree[1];
+            List<string> opening = new List<string>();
+            if (!string.IsNullOrEmpty(tree[0].text)) opening.Add("You: " + tree[0].text);
+            opening.Add(answer.text);
+            Speak(fisherName, opening.ToArray(), () => NoahChoices(answer.choices, answer.text));
+            return true;
+        }
+        // Pagina con le risposte possibili (massimo 3, nell'ordine agree / respectful / angry).
+        // Il testo sopra i pulsanti ripete l'ultima frase di Noah, così si sa a cosa si risponde.
+        void NoahChoices(DialogueChoice[] choices, string lastLine)
+        {
+            if (choices == null || choices.Length == 0) { NoahGivesTask(); return; }
+            OpenPage(false); mode = ScreenMode.Dialogue;
+            Label(fisherName, -550, 116, 1050, 32, 22);
+            Label(lastLine, -550, 30, 1100, 90);
+            for (int i = 0; i < choices.Length && i < 3; i++)
+            {
+                DialogueChoice choice = choices[i];
+                string text = choice.label ?? choice.playerLine ?? "...";
+                Button(text, (i - 1) * 390, -104, 380, 46, () => NoahReplies(choice));
+            }
+        }
+        void NoahReplies(DialogueChoice choice)
+        {
+            conversationScore += choice.convince;
+            List<string> text = new List<string>();
+            if (!string.IsNullOrEmpty(choice.playerLine)) text.Add("You: " + choice.playerLine);
+            if (!string.IsNullOrEmpty(choice.reaction)) text.Add(choice.reaction);
+            if (text.Count == 0) { NoahChoices(choice.next, ""); return; }
+            Speak(fisherName, text.ToArray(), () => NoahChoices(choice.next, choice.reaction));
+        }
+        // Qualunque strada abbia preso il giocatore, Noah affida la missione: cambia solo il tono.
+        void NoahGivesTask()
+        {
+            string mood = conversationScore > 0
+                ? "I'm glad you came. Your grandfather would be happy to see you here."
+                : "Hmm... we don't agree on everything. But this bridge still needs help.";
+            Speak(fisherName, new[] {
+                mood,
+                "You: How can we repair the bridge?",
+                "We need strong wood. " + woodcutterName + ", the woodcutter, works in the forest.",
+                "Will you ask him to help you cut three planks?" }, FisherOffer);
         }
         void FisherOffer()
         {

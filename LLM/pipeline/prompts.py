@@ -1,8 +1,8 @@
-"""Prompts for the interview and functional requirements."""
+"""Prompts of the interview, the requirements and the fact integration (dialogues: core/interaction.py)."""
 from core.LLM import Persona
 
 
-# Interview and analysis
+# saved with the results, to increase when a prompt changes
 PROMPT_VERSION = "6"
 
 NO_THINK = " /no_think"

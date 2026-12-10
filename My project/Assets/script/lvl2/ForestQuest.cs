@@ -24,8 +24,6 @@ public class ForestQuest : MonoBehaviour
     [HideInInspector] public Transform gardenPoint;
     [Header("Personalizzazione")]
     public string speakerName = "Peter";
-    [Tooltip("Nome mostrato sopra le battute del nipote (le righe che iniziano con \"You:\").")]
-    public string playerName = "You";
     public InquadraturaDialogo vistaPeter;
     public float interactionDistance = 3f;
     [Range(0f, 0.1f)] public float typingSpeed = 0.025f;
@@ -75,7 +73,7 @@ public class ForestQuest : MonoBehaviour
 
     GameObject uiRoot, page;
     RectTransform canvas;
-    TMP_Text speech, counter, hint, centerMsg, nameLabel;
+    TMP_Text speech, counter, hint, centerMsg;
     GameObject marker;
     LineRenderer markerRing, markerBeam;
     TextMeshPro markerLabel;
@@ -248,7 +246,7 @@ public class ForestQuest : MonoBehaviour
         }
     }
     // Un unico discorso: Peter riconosce il nipote, racconta dei funghi e della siccità, poi chiede aiuto.
-    // Le righe che iniziano con "You:" sono dette dal nipote (il nome sopra il testo cambia da solo).
+    // Le righe che iniziano con "You:" sono dette dal nipote: Level02DialogueStyle mostra il suo nome e toglie il prefisso.
     void Greeting()
     {
         Speak(new[] {
@@ -288,7 +286,7 @@ public class ForestQuest : MonoBehaviour
         ClearPage(false);
         if (vistaPeter) vistaPeter.Apri(player);
         lines = text; lineIndex = 0; afterLines = done;
-        nameLabel = Label(speakerName, -550, 116, 1000, 30, 22);
+        Label(speakerName, -550, 116, 1000, 30, 22);
         speech = Label("", -550, 30, 1100, 110, 25);
         nextButton = Choice("Next / Show all", 270, -103, 520, Next);
         // Questo pulsante deve funzionare anche durante l'effetto di scrittura.
@@ -298,15 +296,9 @@ public class ForestQuest : MonoBehaviour
     }
     void TypeLine()
     {
-        // "You: ..." = parla il nipote: cambia il nome (e il colore) sopra il testo e toglie il prefisso.
-        string line = lines[lineIndex];
-        bool playerLine = line.StartsWith("You:", StringComparison.Ordinal);
-        if (nameLabel != null)
-        {
-            nameLabel.text = playerLine ? playerName : speakerName;
-            nameLabel.color = playerLine ? new Color(1f, .85f, .45f) : Color.white;
-        }
-        speech.text = playerLine ? line.Substring(4).TrimStart() : line;
+        // Il testo resta con "You:": è Level02DialogueStyle che lo riconosce, cambia il nome e toglie il prefisso.
+        // Se lo togliessimo qui, lo stile non capirebbe più chi parla e rimetterebbe "Peter".
+        speech.text = lines[lineIndex];
         speech.maxVisibleCharacters = 0;
         speech.ForceMeshUpdate();
         typing = StartCoroutine(TypeText(speech.textInfo.characterCount));

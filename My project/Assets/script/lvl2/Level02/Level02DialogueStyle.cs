@@ -6,6 +6,8 @@ using UnityEngine.UI;
 /// <summary>
 /// Restyles only the runtime dialogue pages of level 02 using the
 /// visual language of level 03's DialogueRunner. No quest logic is changed.
+/// Lines that start with "You:" are spoken by the grandson: the name above the
+/// text becomes Player Name and the "You:" prefix is removed from the text.
 /// </summary>
 [DisallowMultipleComponent]
 public sealed class Level02DialogueStyle : MonoBehaviour
@@ -20,6 +22,10 @@ public sealed class Level02DialogueStyle : MonoBehaviour
     [SerializeField] private Color playerColor = new Color(.62f, .9f, .62f);
     [SerializeField] private Color textColor = Color.white;
     [SerializeField] private bool showPlayerName = true;
+    [Tooltip("Nome mostrato sopra le battute del nipote (le righe che iniziano con \"You:\").")]
+    [SerializeField] private string playerName = "You";
+    [Tooltip("Toglie \"You:\" dal testo delle battute del nipote, visto che il nome è già sopra.")]
+    [SerializeField] private bool hidePlayerPrefix = true;
 
     private sealed class PageState
     {
@@ -192,11 +198,17 @@ public sealed class Level02DialogueStyle : MonoBehaviour
     {
         string speech = state.speech.text ?? "";
         if (state.lastSpeech == speech) return;
+        string trimmed = speech.TrimStart();
+        bool playerSpeaking = showPlayerName && trimmed.StartsWith("You:", System.StringComparison.OrdinalIgnoreCase);
+        if (playerSpeaking && hidePlayerPrefix)
+        {
+            // Removes only the "You:" prefix. The typewriters reveal text through
+            // maxVisibleCharacters, which is not touched here, so they keep working.
+            speech = trimmed.Substring(4).TrimStart();
+            state.speech.text = speech;
+        }
         state.lastSpeech = speech;
-        bool playerSpeaking = showPlayerName && speech.TrimStart().StartsWith("You:", System.StringComparison.OrdinalIgnoreCase);
-        state.speaker.text = playerSpeaking ? "You" : state.npcName;
+        state.speaker.text = playerSpeaking ? playerName : state.npcName;
         state.speaker.color = playerSpeaking ? playerColor : npcColor;
-        // Do not change speech.text or maxVisibleCharacters: the original
-        // typewriter coroutine and all button listeners remain untouched.
     }
 }

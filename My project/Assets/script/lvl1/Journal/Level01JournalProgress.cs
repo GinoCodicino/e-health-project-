@@ -76,7 +76,8 @@ public sealed class Level01JournalProgress : MonoBehaviour
         {
             if (anziana.punto.abilitato || anziana.punto.completato)
                 CompleteOnce(VegetableGarden);
-            if (anziana.punto.completato)
+            // Il minigioco vinto non basta: l'acqua va riportata all'NPC.
+            if (anziana.punto.completato && anziana.AcquaConsegnata)
                 CompleteOnce(VegetableGardenDone);
         }
 
@@ -144,8 +145,8 @@ public sealed class Level01JournalProgress : MonoBehaviour
                 "I · The vegetable garden",
                 "Today, I was welcomed by a kind old lady who proudly showed me her beautiful vegetable garden. She told me all about the plants she grows.",
                 "The old lady needs water from the dwindling stream.",
-                "I collected clean water for her.",
-                "Meet the old lady", "Collect clean water");
+                "I collected clean water and brought it back to her.",
+                "Meet the old lady", "Collect water and bring it back");
             SetSection(sections.GetArrayElementAtIndex(1), GreenPastures, GreenPasturesDone,
                 "II · The green pastures",
                 "I remember the beautiful green pastures surrounding the village, where cows and little calves used to graze freely.",

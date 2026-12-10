@@ -21675,8 +21675,8 @@ MonoBehaviour:
       daFare: 
       immagine: {fileID: 0}
     - id: lvl1_vegetable_garden_done
-      fatto: I collected clean water for her.
-      daFare: Collect clean water
+      fatto: I collected clean water and brought it back to her
+      daFare: Collect water and bring it back
       immagine: {fileID: 0}
   - titolo: "II \xB7 The green pastures"
     ricordoNonno: I remember the beautiful green pastures surrounding the village, where cows and little calves used to graze freely.
@@ -201658,6 +201658,7 @@ MonoBehaviour:
   inventor: {fileID: 0}
   calfSearchPoint: {fileID: 0}
   waterPoint: {fileID: 0}
+  cabinLadyReturnPoint: {fileID: 0}
   herdsmanReturnPoint: {fileID: 0}
   inventorPoint: {fileID: 0}
   searchRadius: 3

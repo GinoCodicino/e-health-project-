@@ -11,7 +11,7 @@ using UnityEngine.UI;
 /// text becomes Player Name and the "You:" prefix is removed from the text.
 /// Keyboard only, like level 03 (there is no cursor during play):
 /// answers are numbered "1.", "2.", "3." and picked with the keys 1, 2, 3;
-/// single lines advance with Space and have no Close button (Esc still closes).
+/// single lines advance with Space; E skips narration (Esc still closes).
 /// </summary>
 [DisallowMultipleComponent]
 public sealed class Level02DialogueStyle : MonoBehaviour
@@ -63,6 +63,23 @@ public sealed class Level02DialogueStyle : MonoBehaviour
     private readonly GameObject[] roots = new GameObject[CanvasNames.Length];
     private readonly PageState[] states = new PageState[CanvasNames.Length];
     private float nextSearch;
+    private Level02DialogueSkip skip;
+
+    private void Awake()
+    {
+        skip = GetComponent<Level02DialogueSkip>();
+        if (skip == null)
+        {
+            foreach (var existing in FindObjectsByType<Level02DialogueSkip>(FindObjectsSortMode.None))
+            {
+                if (existing.gameObject.scene == gameObject.scene)
+                { skip = existing; break; }
+            }
+        }
+        // The existing style component is enough: no new Inspector setup.
+        if (skip == null) skip = gameObject.AddComponent<Level02DialogueSkip>();
+        skip.enabled = true;
+    }
 
     private void LateUpdate()
     {
@@ -77,13 +94,15 @@ public sealed class Level02DialogueStyle : MonoBehaviour
                 if (candidate != null && candidate.scene == gameObject.scene)
                     roots[i] = candidate;
             }
-            if (roots[i] == null || !roots[i].activeInHierarchy) continue;
+            if (roots[i] == null || !roots[i].activeInHierarchy)
+            { states[i] = null; continue; }
 
             RectTransform page = CurrentDialoguePage(roots[i].transform);
             if (page == null) { states[i] = null; continue; }
 
             PageState state = states[i];
-            if (state == null || state.page != page)
+            bool alreadyOpen = state != null && state.page == page;
+            if (!alreadyOpen)
             {
                 state = ReadPage(page);
                 states[i] = state;
@@ -96,6 +115,16 @@ public sealed class Level02DialogueStyle : MonoBehaviour
             float width = Mathf.Min(1100f, available - 36f);
             if (!Mathf.Approximately(width, state.width)) Layout(state, width);
             UpdateSpeaker(state);
+            UpdateHint(state, roots[i]);
+            // E that opened this page must not immediately skip it.
+            if (alreadyOpen && skip != null && skip.isActiveAndEnabled &&
+                skip.TrySkip(roots[i], page))
+            {
+                // The skip may intentionally stop at a final mission offer.
+                // Its new page will be laid out next frame.
+                states[i] = null;
+                return;
+            }
             HandleKeys(state);
             state.wasComplete = IsComplete(state.speech);
         }
@@ -161,7 +190,8 @@ public sealed class Level02DialogueStyle : MonoBehaviour
             for (int i = 0; i < state.buttons.Count && i < DigitKeys.Length; i++)
             {
                 TMP_Text label = state.buttons[i].GetComponentInChildren<TMP_Text>(true);
-                if (label != null) label.text = (i + 1) + ". " + label.text;
+                if (label != null)
+                    label.text = (i + 1) + ". " + Level02DialogueSkip.Unnumbered(label.text);
             }
         }
         return state;
@@ -178,7 +208,7 @@ public sealed class Level02DialogueStyle : MonoBehaviour
         state.width = width;
         RectTransform panel = state.page;
         int count = state.buttons.Count;
-        float height = state.choices ? 158f + count * 46f + 10f : 210f;
+        float height = state.choices ? 158f + count * 46f + 42f : 210f;
         // Same width, margin, colours and text sizes as DialogueRunner in level 03.
         panel.anchorMin = panel.anchorMax = new Vector2(.5f, 0f);
         panel.pivot = new Vector2(.5f, 0f);
@@ -235,26 +265,51 @@ public sealed class Level02DialogueStyle : MonoBehaviour
             label.textWrappingMode = TextWrappingModes.Normal;
         }
 
-        // "Space: next" on the left of the Next button, as in level 03.
-        if (!state.choices && spaceForNext && state.next != null)
-        {
-            if (state.hint == null) state.hint = CreateHint(state);
-            SetRect(state.hint.rectTransform, 30f, height - 54f, width - 76f - buttonWidth, 40f);
-        }
+        // A nested hint leaves exactly two direct TMP labels on Page.
+        // This is required both by the speech audio and the skip detector.
+        if (state.hint == null) state.hint = CreateHint(state);
+        var hintRect = (RectTransform)state.hint.transform.parent;
+        if (state.choices)
+            SetRect(hintRect, 30f, height - 38f, width - 60f, 30f);
+        else
+            SetRect(hintRect, 30f, height - 54f, width - 76f - buttonWidth, 40f);
     }
 
     private TMP_Text CreateHint(PageState state)
     {
-        var go = new GameObject(HintName, typeof(RectTransform));
-        go.transform.SetParent(state.page, false);
+        var container = new GameObject(HintName, typeof(RectTransform));
+        container.transform.SetParent(state.page, false);
+        var go = new GameObject("Shortcuts", typeof(RectTransform));
+        go.transform.SetParent(container.transform, false);
         var hint = go.AddComponent<TextMeshProUGUI>();
         hint.font = state.speech.font;
-        hint.text = nextHint;
-        hint.fontSize = 14f;
+        hint.fontSize = 15f;
+        hint.enableAutoSizing = true;
+        hint.fontSizeMin = 11f;
+        hint.fontSizeMax = 15f;
         hint.color = new Color(textColor.r, textColor.g, textColor.b, .75f);
-        hint.alignment = TextAlignmentOptions.MidlineRight;
+        hint.alignment = TextAlignmentOptions.MidlineLeft;
         hint.raycastTarget = false;
+        MushroomUI.Fill(hint.rectTransform);
         return hint;
+    }
+
+    private void UpdateHint(PageState state, GameObject root)
+    {
+        if (state.hint == null) return;
+        string controls = "";
+        if (state.choices && numberKeysForChoices)
+        {
+            int n = Mathf.Min(state.buttons.Count, DigitKeys.Length);
+            controls = (n == 1 ? "[1]" : "[1-" + n + "]") + " Choose answer";
+            if (!IsComplete(state.speech)) controls = "[SPACE] Show text    |    " + controls;
+        }
+        else if (!state.choices && spaceForNext)
+            controls = nextHint == "Space: next" || string.IsNullOrEmpty(nextHint)
+                ? "[SPACE] Continue" : nextHint;
+        if (skip != null && skip.isActiveAndEnabled && skip.CanSkip(root, state.page))
+            controls += (controls.Length == 0 ? "" : "    |    ") + skip.ShortcutHint;
+        state.hint.text = controls;
     }
 
     private static void SetRect(RectTransform rect, float left, float top, float width, float height)

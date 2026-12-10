@@ -47,6 +47,7 @@ namespace Level02.BridgeMission
         [Tooltip("JSON scritto da LLM/scripts/interact.py per Noah: trascinalo negli Assets e assegnalo qui. Se è vuoto resta il vecchio saluto con tre pulsanti.")]
         public TextAsset noahConversation;
         int conversationScore;
+        bool noahNarration;
         // Campi della vecchia prova dei tronchi: non sono più usati dal minigioco delle travi,
         // restano solo per non perdere i valori già serializzati e per BridgeQuestSetup.
         [Header("Vecchia prova dei tronchi (non più usata)")]
@@ -373,6 +374,7 @@ namespace Level02.BridgeMission
             }
             if (tree == null || tree.Length < 2 || string.IsNullOrEmpty(tree[1].text)) return false;
             conversationScore = 0;
+            noahNarration = true;
             DialogueLine answer = tree[1];
             List<string> opening = new List<string>();
             if (!string.IsNullOrEmpty(tree[0].text)) opening.Add("You: " + tree[0].text);
@@ -416,8 +418,25 @@ namespace Level02.BridgeMission
                 "We need strong wood. " + woodcutterName + ", the woodcutter, works in the forest.",
                 "Will you ask him to help you cut three planks?" }, FisherOffer);
         }
+        // Used only by the optional E shortcut. Keep the existing quest
+        // acceptance callback and never manufacture a debate answer/score.
+        public bool IsNoahNarration(RectTransform dialoguePage)
+        {
+            return noahNarration && IsOpen && mode == ScreenMode.Dialogue &&
+                progress.Stage == BridgeStage.MeetFisher && page != null &&
+                dialoguePage != null && dialoguePage.gameObject == page;
+        }
+
+        public bool TrySkipNoahNarration(RectTransform dialoguePage)
+        {
+            if (!IsNoahNarration(dialoguePage)) return false;
+            FisherOffer();
+            return true;
+        }
+
         void FisherOffer()
         {
+            noahNarration = false;
             OpenPage(false); mode = ScreenMode.Dialogue;
             Label(fisherName, -550, 116, 1000, 32, 22);
             Label("Will you help us repair the bridge?", -550, 30, 1100, 90);
@@ -554,6 +573,7 @@ namespace Level02.BridgeMission
         }
         public void Close()
         {
+            noahNarration = false;
             if (vistaNoah) vistaNoah.Chiudi();
             if (vistaRowan) vistaRowan.Chiudi();
             if (typing != null) StopCoroutine(typing);

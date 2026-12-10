@@ -3,14 +3,14 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using Level02.BridgeMission;
 
 /// <summary>
 /// E skips the full current Level 02 narration while invoking the original
 /// Next callbacks, including mission transitions. Does not skip minigames.
-/// Add once to DialogueStyle_Level02 in scene2.
+/// Invoked by Level02DialogueStyle, which also displays the keyboard hint.
 /// </summary>
 [DisallowMultipleComponent]
-[DefaultExecutionOrder(100)]
 public sealed class Level02DialogueSkip : MonoBehaviour
 {
     static readonly string[] RootNames =
@@ -24,50 +24,36 @@ public sealed class Level02DialogueSkip : MonoBehaviour
     [SerializeField] Color hintColor = new Color(1f, .85f, .4f);
     [SerializeField, Range(12f, 24f)] float hintFontSize = 17f;
 
-    readonly GameObject[] roots = new GameObject[RootNames.Length];
-    RectTransform lastPage;
-    RectTransform hintRoot;
-    TMP_Text hint;
-    float nextSearch;
+    public string ShortcutHint =>
+        string.IsNullOrEmpty(hintText) || hintText == "Press E to skip dialogue"
+            ? "[" + skipKey.ToString().ToUpperInvariant() + "] Skip dialogue" : hintText;
 
-    void LateUpdate()
+    static int RootIndex(GameObject root)
     {
-        bool pressed = Keyboard.current != null &&
-            Keyboard.current[skipKey].wasPressedThisFrame;
-        ResolveRoots(pressed);
-
-        int rootIndex = -1;
-        RectTransform page = null;
-        TMP_Text speech = null;
-        // Only one dialogue canvas should be open at a time.
-        for (int i = 0; i < roots.Length; i++)
-        {
-            page = FindPage(roots[i], out speech);
-            if (page != null) { rootIndex = i; break; }
-        }
-
-        // Do not handle the same E press that opened a fresh dialogue.
-        if (pressed && page != null && page == lastPage && CanSkip(page, rootIndex))
-        {
-            SkipConversation(roots[rootIndex], rootIndex);
-            page = FindPage(roots[rootIndex], out speech);
-        }
-
-        SetHint(page != null && CanSkip(page, rootIndex) ? page : null);
-        lastPage = page;
+        return root == null ? -1 : Array.IndexOf(RootNames, root.name);
     }
 
-    void ResolveRoots(bool force)
+    public bool CanSkip(GameObject root, RectTransform page)
     {
-        if (!force && Time.unscaledTime < nextSearch) return;
-        nextSearch = Time.unscaledTime + .15f;
-        for (int i = 0; i < roots.Length; i++)
-        {
-            if (roots[i] != null) continue;
-            GameObject candidate = GameObject.Find(RootNames[i]);
-            if (candidate != null && candidate.scene == gameObject.scene)
-                roots[i] = candidate;
-        }
+        return FindPage(root, out _) == page && CanSkip(page, RootIndex(root));
+    }
+
+    public bool TrySkip(GameObject root, RectTransform page)
+    {
+        if (Keyboard.current == null || !Keyboard.current[skipKey].wasPressedThisFrame ||
+            !CanSkip(root, page)) return false;
+        SkipConversation(root, RootIndex(root));
+        return true;
+    }
+
+    public static string Unnumbered(string caption)
+    {
+        caption = (caption ?? "").Trim();
+        int i = 0;
+        while (i < caption.Length && char.IsDigit(caption[i])) i++;
+        if (i > 0 && i < caption.Length && caption[i] == '.')
+            return caption.Substring(i + 1).TrimStart();
+        return caption;
     }
 
     static RectTransform FindPage(GameObject root, out TMP_Text speech)
@@ -90,7 +76,7 @@ public sealed class Level02DialogueSkip : MonoBehaviour
             TMP_Text candidate = null;
             foreach (Transform item in child)
             {
-                if (!item.gameObject.activeInHierarchy) continue;
+                if (!item.gameObject.activeInHierarchy || item.name == "KeyHint") continue;
                 TMP_Text label = item.GetComponent<TMP_Text>();
                 if (label == null) continue;
                 if (++labels == 2) candidate = label;
@@ -105,7 +91,7 @@ public sealed class Level02DialogueSkip : MonoBehaviour
     static string Caption(Button button)
     {
         TMP_Text label = button.GetComponentInChildren<TMP_Text>(true);
-        return label != null ? label.text.Trim() : "";
+        return label != null ? Unnumbered(label.text) : "";
     }
 
     static bool IsNext(Button button)
@@ -173,8 +159,16 @@ public sealed class Level02DialogueSkip : MonoBehaviour
     {
         if (page == null || rootIndex < 0) return false;
         return FindNext(page, true) != null ||
+            (rootIndex == 1 && NoahController(page) != null) ||
             OpeningChoice(page, rootIndex) != null ||
             (acceptMissionOnSkip && MissionChoice(page, rootIndex) != null);
+    }
+
+    static BridgeQuestController NoahController(RectTransform page)
+    {
+        foreach (var controller in FindObjectsByType<BridgeQuestController>(FindObjectsSortMode.None))
+            if (controller.IsNoahNarration(page)) return controller;
+        return null;
     }
 
     void SkipConversation(GameObject root, int rootIndex)
@@ -186,6 +180,15 @@ public sealed class Level02DialogueSkip : MonoBehaviour
         {
             RectTransform page = FindPage(root, out TMP_Text speech);
             if (page == null) return;
+
+            // The new LLM tree contains meaningful agreement/disagreement
+            // answers. Skip to the existing mission offer without selecting
+            // an answer or altering conversationScore.
+            if (rootIndex == 1)
+            {
+                var noah = NoahController(page);
+                if (noah != null && noah.TrySkipNoahNarration(page)) continue;
+            }
 
             Button next = FindNext(page, true);
             if (next != null)
@@ -228,46 +231,4 @@ public sealed class Level02DialogueSkip : MonoBehaviour
         Debug.LogWarning("[Level 02 Dialogue Skip] Safety limit reached; continue with Next.", this);
     }
 
-    void SetHint(RectTransform page)
-    {
-        if (hintRoot != null && hintRoot.parent == page)
-        {
-            hintRoot.gameObject.SetActive(true);
-            return;
-        }
-        if (hintRoot != null)
-        {
-            hintRoot.gameObject.SetActive(false);
-            Destroy(hintRoot.gameObject);
-        }
-        hintRoot = null;
-        hint = null;
-        if (page == null) return;
-
-        // A nested label, not a direct Page child. Existing dialogue styling
-        // and NPC voice detection still see exactly two direct text labels.
-        hintRoot = MushroomUI.Rect("DialogueSkipHint", page);
-        hintRoot.anchorMin = hintRoot.anchorMax = new Vector2(1f, 1f);
-        hintRoot.pivot = new Vector2(1f, 1f);
-        hintRoot.anchoredPosition = new Vector2(-30f, -8f);
-        hintRoot.sizeDelta = new Vector2(270f, 30f);
-        hint = MushroomUI.Text("Shortcut", hintRoot, hintText, hintFontSize, hintColor);
-        MushroomUI.Fill(hint.rectTransform);
-        hint.alignment = TextAlignmentOptions.MidlineRight;
-        hint.enableAutoSizing = true;
-        hint.fontSizeMin = 12f;
-        hint.fontSizeMax = hintFontSize;
-        hint.raycastTarget = false;
-    }
-
-    void OnDisable()
-    {
-        lastPage = null;
-        if (hintRoot != null) hintRoot.gameObject.SetActive(false);
-    }
-
-    void OnDestroy()
-    {
-        if (hintRoot != null) Destroy(hintRoot.gameObject);
-    }
 }

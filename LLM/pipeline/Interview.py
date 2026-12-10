@@ -1,3 +1,4 @@
+"""Interview a persona, then turn its answers into requirements of the game."""
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from datetime import datetime
@@ -6,6 +7,14 @@ import logging
 import os
 import re
 
+from config import (
+    INTERVIEW_MAX_TOKENS,
+    INTERVIEW_TEMPERATURE,
+    REQUIREMENTS_MAX_TOKENS,
+    REQUIREMENTS_TEMPERATURE,
+    TOP_K,
+    TOP_P,
+)
 from pipeline import prompts
 from pipeline.prompts import NO_THINK, PROMPT_VERSION
 
@@ -59,6 +68,8 @@ def run_info(generation, temperature, seed):
     return {
         "model": generation.llm.name,
         "temperature": temperature,
+        "top_p": TOP_P,
+        "top_k": TOP_K,
         "seed": seed,
         "prompt_version": PROMPT_VERSION,
         "generated_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
@@ -103,7 +114,7 @@ class Writer(ABC):
 
 
 class PersonaInterview(Writer):
-    def __init__(self, generation, answers_per_question=1, max_new_tokens=600, temperature=0.8):
+    def __init__(self, generation, answers_per_question=1, max_new_tokens=INTERVIEW_MAX_TOKENS, temperature=INTERVIEW_TEMPERATURE):
         """generation is an LLMGeneration with the persona to interview."""
         super().__init__(generation, max_new_tokens, temperature)
         self.answers_per_question = answers_per_question
@@ -128,7 +139,7 @@ class PersonaInterview(Writer):
 
 
 class RequirementWriter(Writer):
-    def __init__(self, generation, player="a target player", max_new_tokens=400, temperature=0.3):
+    def __init__(self, generation, player="a target player", max_new_tokens=REQUIREMENTS_MAX_TOKENS, temperature=REQUIREMENTS_TEMPERATURE):
         """generation is an LLMGeneration with the ANALYST persona."""
         super().__init__(generation, max_new_tokens, temperature)
         self.player = player

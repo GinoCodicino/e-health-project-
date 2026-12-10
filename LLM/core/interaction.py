@@ -1,9 +1,13 @@
+"""Dialogue with a persona, saved as a tree: each node is a line of the player (written by us)
+and the persona's answer (written by the model), each child another way to reply."""
 import json
 import re
 from pathlib import Path
 
+from config import DIALOGUE_MAX_TOKENS, DIALOGUE_TEMPERATURE
 from core.LLM import AnswerStore, LLMGeneration, LLMLoader, Persona, PersonaLoader
 
+# default scene, replaced by dialogue_context.json when there is one (mayor, fisher)
 SITUATION = "You are at the base camp of a mountain whose glacier has disappeared. You came here by helicopter."
 DIALOGUE_CONTEXT_FILE = "dialogue_context.json"
 
@@ -62,7 +66,7 @@ def keep_first_turn(answer, max_sentences=MAX_SENTENCES):
     return " ".join(SENTENCE_REGEX.split(answer)[:max_sentences])
 
 
-def interact(generation, player_text, max_new_tokens=128, temperature=0.7, history=None):
+def interact(generation, player_text, max_new_tokens=DIALOGUE_MAX_TOKENS, temperature=DIALOGUE_TEMPERATURE, history=None):
     """Send the player's sentence to the persona.
     history: previous messages of the conversation, given to the model before this sentence."""
     answer = generation.generate(
@@ -93,7 +97,7 @@ def branch_history(tree, node_id):
     return history
 
 
-def add_reply(generation, tree, parent_id, stance, player_text, temperature=0.7):
+def add_reply(generation, tree, parent_id, stance, player_text, temperature=DIALOGUE_TEMPERATURE):
     """The persona answers player_text after the branch of parent_id; the new node is added under it."""
     if len(parent_id.split(".")) >= MAX_TURNS:
         raise ValueError(f"The branch {parent_id} already has {MAX_TURNS} exchanges.")

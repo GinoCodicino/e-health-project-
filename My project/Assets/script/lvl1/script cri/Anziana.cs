@@ -13,12 +13,13 @@ public class Anziana : MonoBehaviour
 
     [TextArea(2, 4)]
     public string[] dialogoIniziale = new string[]
-    {
+{
         "Good morning, boy. You are not from around here, are you?",
         "See that stream down there? When I was young, it was a real river, wide and noisy. It came down from the glacier and never ran dry.",
         "Now the glacier has retreated uphill, and almost no water reaches us. I do not even have enough to cook.",
+        "I used to have a lush vegetable garden, full of tomatoes, beans and cabbages. Now, with this heat and so little water, I fear I will lose what is left of it.",
         "If you can fill this bucket for me, I will be grateful. But be careful on the rocks: they are slippery, and the water is scarce and muddy."
-    };
+};
 
     [TextArea(2, 4)]
     public string[] dialogoPromemoria = new string[]

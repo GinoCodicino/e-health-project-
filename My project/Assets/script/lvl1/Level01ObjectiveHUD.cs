@@ -16,25 +16,5 @@ public static class Level01ObjectiveHUD
 
     public static void Draw(MonoBehaviour owner, string objective)
     {
-        if (!owner || string.IsNullOrEmpty(objective)) return;
-
-        // A non-interactive box only needs to be drawn on Repaint.
-        Event current = Event.current;
-        if (current == null || current.type != EventType.Repaint) return;
-
-        // Start a fresh stack for each frame. If the editor repaints a second
-        // time in the same frame, a repeated owner begins the next pass.
-        if (frame != Time.frameCount || drawnOwners.Contains(owner))
-        {
-            frame = Time.frameCount;
-            nextRow = 0;
-            drawnOwners.Clear();
-        }
-
-        drawnOwners.Add(owner);
-        float width = Mathf.Max(1f, Mathf.Min(BoxWidth, Screen.width - 2f * Margin));
-        float y = Margin + nextRow * (BoxHeight + Gap);
-        GUI.Box(new Rect(Margin, y, width, BoxHeight), objective);
-        nextRow++;
     }
 }

@@ -518989,6 +518989,7 @@ MonoBehaviour:
   interactionDistance: 7
   typingSpeed: 0.025
   dialogueOpacity: 0.78
+  noahConversation: {fileID: 4900000, guid: de81c0b9793fdbc42b8969a2e71cbc87, type: 3}
   minimumLogs: 3
   maximumLogs: 4
   hitsPerLog: 5
@@ -863456,6 +863457,11 @@ MonoBehaviour:
   playerColor: {r: 0.62, g: 0.9, b: 0.62, a: 1}
   textColor: {r: 1, g: 1, b: 1, a: 1}
   showPlayerName: 1
+  playerName: You
+  hidePlayerPrefix: 1
+  numberKeysForChoices: 1
+  spaceForNext: 1
+  nextHint: 'Space: next'
 --- !u!114 &1922007480
 MonoBehaviour:
   m_ObjectHideFlags: 0

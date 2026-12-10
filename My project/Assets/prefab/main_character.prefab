@@ -316,6 +316,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8dae8aba6698a71458739b6a2d08b140, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4998427987946853051}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8dae8aba6698a71458739b6a2d08b140, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 823525882818654016}
   m_SourcePrefab: {fileID: 100100000, guid: 8dae8aba6698a71458739b6a2d08b140, type: 3}
 --- !u!1 &71717131789341169 stripped
 GameObject:
@@ -465,6 +468,46 @@ MonoBehaviour:
   volumeVariation: {x: 0.85, y: 1}
   stepLength: 1.8
   teleportDistance: 1
+--- !u!114 &823525882818654016
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 71717131789341169}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 429f8ce1cf3b54d9584e514a219a0895, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NpcDialogueAudio
+  volume: 0.25
+  intervallo: 0.12
+  velocitaParlato: 2
+  espressivita: 0.16
+  instantTextCharactersPerSecond: 45
+  voices:
+  - speaker: Peter
+    pitch: 1.08
+    sample: {fileID: 0}
+  - speaker: Noah
+    pitch: 0.9
+    sample: {fileID: 0}
+  - speaker: Rowan
+    pitch: 0.78
+    sample: {fileID: 0}
+  - speaker: Mia
+    pitch: 1.3
+    sample: {fileID: 0}
+  - speaker: The cabin lady
+    pitch: 1.17
+    sample: {fileID: 0}
+  - speaker: The herdsman
+    pitch: 0.82
+    sample: {fileID: 0}
+  - speaker: The inventor
+    pitch: 1.03
+    sample: {fileID: 0}
+  voiceUnknownSpeakers: 1
 --- !u!4 &843610146619607883 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8dae8aba6698a71458739b6a2d08b140, type: 3}

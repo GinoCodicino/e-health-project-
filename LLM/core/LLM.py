@@ -1,4 +1,4 @@
-
+"""Load a Hugging Face model and a persona, generate a text and log it."""
 from dataclasses import dataclass
 from datetime import datetime
 import json
@@ -6,6 +6,8 @@ import os
 import re
 
 from transformers import AutoModelForCausalLM, AutoTokenizer
+
+from config import OUTPUT_FOLDER, TOP_K, TOP_P
 
 
 @dataclass
@@ -51,11 +53,10 @@ class AnswerStore:
 
     @classmethod
     def for_run(cls, model_name, persona_number):
-        """Store in output_{persona_number}/output_{model_name}.txt."""
-        folder = f"output_{persona_number}"
+        """Store in output/persona_{persona_number}/output_{model_name}.txt."""
+        folder = os.path.join(OUTPUT_FOLDER, f"persona_{persona_number}")
         os.makedirs(folder, exist_ok=True)
-        file_name = "output_scena2"
-        #file_name = f"output_{model_name.replace('/', '_')}.txt"
+        file_name = f"output_{model_name.replace('/', '_')}.txt"
         return cls(os.path.join(folder, file_name))
 
     def save(self, input_text, answer):
@@ -103,8 +104,11 @@ class LLMGeneration:
             **inputs,
             max_new_tokens=max_new_tokens,
             temperature=temperature,
+            top_p=TOP_P,
+            top_k=TOP_K,
             do_sample=True,
         )
+        # the output starts with the prompt, only keep what comes after
         answer = tokenizer.decode(
             output[0][inputs["input_ids"].shape[-1]:],
             skip_special_tokens=True,

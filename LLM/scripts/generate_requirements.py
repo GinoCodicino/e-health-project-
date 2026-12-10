@@ -8,7 +8,7 @@ from scripts.options import DEFAULT_MODEL, add_questions_option, argument_parser
 
 
 def generate_requirements(model_name=DEFAULT_MODEL, persona_number=1, folder=None, seed=42, questions_file=None):
-    # Get the interview we already generated 
+    # Get the interview we already generated
     folder = output_folder(persona_number, folder)
     questions, answers = load_interview(folder, persona_number, questions_file) # also checks that the saved interview belongs to this persona.
     persona = PersonaLoader().load(persona_number)
@@ -19,7 +19,7 @@ def generate_requirements(model_name=DEFAULT_MODEL, persona_number=1, folder=Non
 
     # Load the model and give it the ANALYST role (defined in pipeline/prompts.py).
     # Here the LLM analyses the persona's answers; it is not acting as the persona.
-    # AnswerStore keeps the prompts and raw responses in a text log so we can debug easily 
+    # AnswerStore keeps the prompts and raw responses in a text log so we can debug easily
     model = LLMLoader().load(model_name)
     analyst = LLMGeneration(model, ANALYST, AnswerStore(folder / "log/requirements.txt"))
 

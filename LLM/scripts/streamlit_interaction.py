@@ -9,6 +9,7 @@ import streamlit as st
 # streamlit only puts scripts/ in the path, the imports start from the LLM folder
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+from config import check_not_protected
 from core.LLM import AnswerStore, LLMGeneration, LLMLoader, PersonaLoader
 from core.interaction import (
     DIALOGUE_CONTEXT_FILE,
@@ -115,6 +116,12 @@ with st.sidebar:
     persona_number = st.selectbox("Persona", personas)
     folder = Path(st.text_input("Folder", str(output_folder(persona_number))))
     model_name = st.text_input("Model (new tree)", DEFAULT_MODEL)
+
+try:
+    check_not_protected(folder)
+except ValueError as error:
+    st.error(str(error))
+    st.stop()
 
 tree_file = folder / TREE_FILE
 run, tree = load_tree(tree_file)

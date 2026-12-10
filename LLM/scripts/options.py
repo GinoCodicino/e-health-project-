@@ -3,19 +3,16 @@ import argparse
 from pathlib import Path
 import shlex
 
+from config import DEFAULT_MODEL, FACT_FILE, OUTPUT_FOLDER, QUESTIONS_FILE, SEED, check_not_protected
 from pipeline.Interview import QuestionLoader, RecordStore
-
-DEFAULT_MODEL = "Qwen/Qwen3-1.7B"
-QUESTIONS_FILE = "Ethan/questions/interview.json"
-FACT_FILE = "facts/ipcc_ar6_syr_spm.json"
 
 
 def argument_parser(description):
     parser = argparse.ArgumentParser(description=description)
-    parser.add_argument("--model", dest="model_name", default=DEFAULT_MODEL)
-    parser.add_argument("--persona", dest="persona_number", type=int, default=1)
-    parser.add_argument("--folder", help="Folder for answers and logs")
-    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--model", dest="model_name", default=DEFAULT_MODEL, help=f"Hugging Face model (default: {DEFAULT_MODEL})")
+    parser.add_argument("--persona", dest="persona_number", type=int, default=1, help="1 Ethan, 2 Chloe, 3 Rachel (default: 1)")
+    parser.add_argument("--folder", help=f"Folder for answers and logs (default: {OUTPUT_FOLDER}/persona_N)")
+    parser.add_argument("--seed", type=int, default=SEED, help=f"Random seed (default: {SEED})")
     return parser
 
 
@@ -25,8 +22,11 @@ def add_questions_option(parser):
     return parser
 
 
-def output_folder(persona_number, folder=None):
-    return Path(folder or ("Ethan" if persona_number == 1 else f"output_{persona_number}"))
+def output_folder(persona_number, folder=None, read_only=False):
+    folder = Path(folder or f"{OUTPUT_FOLDER}/persona_{persona_number}")
+    if not read_only:
+        check_not_protected(folder)
+    return folder
 
 
 def load_interview(folder, persona_number, questions_file=None):

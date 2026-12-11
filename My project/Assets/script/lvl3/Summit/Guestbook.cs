@@ -32,11 +32,17 @@ public class Guestbook : MonoBehaviour, IInteractable
 
     public bool IsOpen { get; private set; }
 
-    public string Prompt => Locked ? lockedPrompt : openPrompt;
+    public string Prompt => Locked
+        ? (LevelTransitionSettings.HasConfiguration &&
+           (!Level3Progress.SideQuestsDone || !Level3Progress.SummitReached)
+            ? "Complete all quests before opening the guestbook" : lockedPrompt)
+        : openPrompt;
     public Transform Point => transform;
     public bool CanInteract => isActiveAndEnabled && !IsOpen && !opening;
 
-    private bool Locked => requireCleanSummit && !SummitTrashCounter.AllCollected;
+    private bool Locked => LevelTransitionSettings.HasConfiguration
+        ? LevelTransitionSettings.RequiresQuests(3) && !LevelTransitionSettings.Level3Complete
+        : requireCleanSummit && !SummitTrashCounter.AllCollected;
 
     private bool opening;
     private Quaternion closedRotation;

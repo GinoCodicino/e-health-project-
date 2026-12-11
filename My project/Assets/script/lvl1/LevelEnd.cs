@@ -14,17 +14,50 @@ public class PassaggioLivello : MonoBehaviour
 
     private readonly HashSet<Collider> colliderDentro = new();
     private bool caricamentoInCorso;
+    private LevelExitQuestGate questGate;
+    private string blockedExitReason = "";
+    private GUIStyle blockedExitStyle;
 
     private void Awake()
     {
+        questGate = new LevelExitQuestGate(gameObject.scene, nomeScenaSuccessiva);
         if (testoProssimoLivello != null)
             testoProssimoLivello.SetActive(false);
+    }
+
+    private bool CheckExit()
+    {
+        if (questGate == null)
+            questGate = new LevelExitQuestGate(gameObject.scene, nomeScenaSuccessiva);
+        bool allowed = questGate.CanLeave(out blockedExitReason);
+        // Preserve the original prompt unchanged; the locked message replaces it.
+        if (testoProssimoLivello != null && testoProssimoLivello.activeSelf != allowed)
+            testoProssimoLivello.SetActive(allowed);
+        return allowed;
+    }
+
+    private void OnGUI()
+    {
+        // List missing tasks only while inside the end zone, not throughout the map.
+        if (caricamentoInCorso || colliderDentro.Count == 0 || string.IsNullOrEmpty(blockedExitReason)) return;
+        if (blockedExitStyle == null)
+            blockedExitStyle = new GUIStyle(GUI.skin.box)
+            {
+                alignment = TextAnchor.MiddleCenter, wordWrap = true, fontSize = 14
+            };
+        float width = Mathf.Min(460f, Screen.width - 24f);
+        float height = blockedExitStyle.CalcHeight(new GUIContent(blockedExitReason), width) + 10f;
+        GUI.Box(new Rect((Screen.width - width) * .5f,
+            Mathf.Max(12f, Screen.height * .68f - height * .5f), width, height),
+            blockedExitReason, blockedExitStyle);
     }
 
     private void Update()
     {
         if (caricamentoInCorso || colliderDentro.Count == 0)
             return;
+
+        if (!CheckExit()) return;
 
         if (Keyboard.current != null &&
             Keyboard.current.eKey.wasPressedThisFrame)
@@ -48,9 +81,7 @@ public class PassaggioLivello : MonoBehaviour
             return;
 
         colliderDentro.Add(other);
-
-        if (testoProssimoLivello != null)
-            testoProssimoLivello.SetActive(true);
+        CheckExit();
     }
 
     private void OnTriggerExit(Collider other)
@@ -67,6 +98,8 @@ public class PassaggioLivello : MonoBehaviour
 
     private void CaricaScenaSuccessiva()
     {
+        // Guard the real loading method as well as the prompt.
+        if (!CheckExit()) return;
         if (string.IsNullOrWhiteSpace(nomeScenaSuccessiva))
         {
             Debug.LogError(

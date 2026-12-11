@@ -150,6 +150,15 @@ namespace Level02.DeerRescue
         void Update()
         {
             if (!active) return;
+            if (!callbackSent && MinigameDebugSettings.TryConsume(2, this))
+            {
+                StopAllCoroutines();
+                finished = true;
+                distance = totalMoveDistance;
+                if (mia != null) miaInPlace = true; // EndSession restores her original position.
+                FinishSuccess();
+                return;
+            }
             Keyboard kb = Keyboard.current;
             if (kb == null) return;
 

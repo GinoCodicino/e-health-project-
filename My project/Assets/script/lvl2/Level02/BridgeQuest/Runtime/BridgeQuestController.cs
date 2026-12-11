@@ -203,6 +203,15 @@ namespace Level02.BridgeMission
             if (IsOpen)
             {
                 marker.Hide();
+                if (mode == ScreenMode.Puzzle && progress.Stage == BridgeStage.RepairBridge &&
+                    bridge != null && bridge.IsConfigured && MinigameDebugSettings.TryConsume(2, this))
+                {
+                    for (int i = 0; i < 3; i++)
+                        if (!progress.IsPlaced(i)) progress.PlacePlank(i, i);
+                    RefreshPuzzle();
+                    if (progress.Stage == BridgeStage.ReportRepair) CompleteBridgePuzzle();
+                    return;
+                }
                 if (playerinputcontroller.ConsumeEscape()) { Close(); return; }
                 if (isTyping && Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame) ShowAll();
                 return;
@@ -557,15 +566,17 @@ namespace Level02.BridgeMission
             if (!progress.PlacePlank(id, slot))
             { puzzleFeedback.text = "That plank does not fit. Match the length."; return false; }
             RefreshPuzzle();
-            if (progress.Stage == BridgeStage.ReportRepair)
-            {
-                bridge.SetRepaired(true);
-                DiarioProgressi.Completa(DiarioProgressi.Ponte);   // ← AGGIUNGI QUESTA
-                Speak("BRIDGE REPAIRED", new[] { "All three planks fit. The bridge is safe to cross!", "Return to " + fisherName + " and tell him the good news." }, Close);
-            }
+            if (progress.Stage == BridgeStage.ReportRepair) CompleteBridgePuzzle();
             else puzzleFeedback.text = "Good fit! Drag the next plank into place.";
             return true;
         }
+        void CompleteBridgePuzzle()
+        {
+            bridge.SetRepaired(true);
+            DiarioProgressi.Completa(DiarioProgressi.Ponte);   // ← AGGIUNGI QUESTA
+            Speak("BRIDGE REPAIRED", new[] { "All three planks fit. The bridge is safe to cross!", "Return to " + fisherName + " and tell him the good news." }, Close);
+        }
+
         void RefreshPuzzle()
         {
             for (int i = 0; i < 3; i++)

@@ -124,6 +124,30 @@ public class ForestQuest : MonoBehaviour
         if (IsOpen)
         {
             if (keyboard.escapeKey.wasPressedThisFrame) { CloseDialogue(); return; }
+            if (bushOpen && CurrentStage == Stage.FindRoofPieces && activeBush >= 0 &&
+                activeBush < bushes.Count && MinigameDebugSettings.TryConsume(2, this))
+            {
+                // Complete the active bush challenge, then the remaining beams by
+                // the same collection path. Still requires returning to the house.
+                FinishBush();
+                for (int i = 0; i < bushes.Count && CurrentStage == Stage.FindRoofPieces; i++)
+                {
+                    if (bushes[i].done || !bushes[i].hasPiece || bushes[i].t == null) continue;
+                    activeBush = i;
+                    FinishBush();
+                }
+                return;
+            }
+            if (!bushOpen && view != null && view.gameObject.activeInHierarchy &&
+                target > 0 && found < target && MinigameDebugSettings.TryConsume(2, this))
+            {
+                for (int i = 0; i < target; i++) collected.Add(i);
+                found = target;
+                RefreshCounter();
+                FinishSearch();
+                CloseDialogue();
+                return;
+            }
             if (bushOpen) { UpdateBushGame(keyboard); return; }
             // Spazio completa la riga; non attiva anche un pulsante selezionato.
             if (isTyping && keyboard.spaceKey.wasPressedThisFrame) ShowAll();

@@ -5,6 +5,8 @@ using UnityEngine;
 /// Tells the player what to do next in level 3, like a mission objective (GTA style):
 /// when the objective changes it shows big at the bottom of the screen for a few seconds,
 /// then stays small in the top left corner. Hidden during dialogues and cutscenes.
+/// An objective announced by the journal's notification isn't shown big: it waits until the player has
+/// read and closed the journal, then goes straight to the top left corner.
 /// The objective follows the level's progress (Level3Progress, LeoSheetQuest).
 /// </summary>
 public class QuestObjectiveHud : MonoBehaviour
@@ -30,6 +32,8 @@ public class QuestObjectiveHud : MonoBehaviour
     private TMP_Text big, small;
     private string current, pending;
     private float showAt, bigUntil;
+    private int notifications;
+    private string inJournal; // the objective the journal's notification is about
 
     private Guestbook guestbook;
 
@@ -50,6 +54,8 @@ public class QuestObjectiveHud : MonoBehaviour
         return climb;
     }
 
+    private void Start() => notifications = Level3JournalNotifications.Count;
+
     private void Update()
     {
         if (root == null) Build();
@@ -57,6 +63,14 @@ public class QuestObjectiveHud : MonoBehaviour
         bool busy = DialogueRunner.IsOpen || PlayerInteractor.Blocked || SheetQuestHud.ShowingFact;
 
         string objective = Objective();
+        if (notifications != Level3JournalNotifications.Count)
+        {
+            notifications = Level3JournalNotifications.Count;
+            inJournal = objective;
+        }
+        // the objective after this one is shown anyway, if the player ignores the journal
+        busy |= Level3JournalNotifications.Waiting && objective == inJournal;
+
         if (objective == null)
         {
             current = pending = null;
@@ -77,7 +91,7 @@ public class QuestObjectiveHud : MonoBehaviour
             pending = null;
             big.text = current;
             small.text = current;
-            bigUntil = Time.time + bigDuration;
+            bigUntil = current == inJournal ? Time.time : Time.time + bigDuration;
         }
 
         // while a new objective waits, the old one isn't shown any more

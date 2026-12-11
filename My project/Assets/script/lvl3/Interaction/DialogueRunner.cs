@@ -40,6 +40,12 @@ public class DialogueRunner : MonoBehaviour
     /// <summary>Open, or closed this frame (the closing key must not reopen a dialogue).</summary>
     public static bool IsBusy => IsOpen || (instance != null && instance.closedFrame == Time.frameCount);
 
+    /// <summary>The text being said (typed letter by letter), null if no line is on screen.</summary>
+    public static TMP_Text Speech => IsOpen && instance.shown ? instance.speechText : null;
+
+    /// <summary>Name of the NPC of the current dialogue.</summary>
+    public static string NpcName => IsOpen && instance.defaultSpeaker != null ? instance.defaultSpeaker : "";
+
     /// <summary>A line appears on screen. bool = true when the NPC who started the dialogue is speaking.</summary>
     public static event Action<DialogueLine, bool> LineShown;
 

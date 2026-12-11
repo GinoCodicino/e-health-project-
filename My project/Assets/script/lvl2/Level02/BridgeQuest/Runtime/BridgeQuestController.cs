@@ -439,7 +439,7 @@ namespace Level02.BridgeMission
             noahNarration = false;
             OpenPage(false); mode = ScreenMode.Dialogue;
             Label(fisherName, -550, 116, 1000, 32, 22);
-            Label("Will you help us repair the bridge?", -550, 30, 1100, 90);
+            Label("Could you help me lay some temporary beams across the river, so I can get to the other side?", -550, 30, 1100, 90);
             Button("I will find the woodcutter.", -280, -104, 520, 46, () => { progress.AcceptFisherTask(); Close(); });
             Button("Later", 280, -104, 520, 46, Close);
         }

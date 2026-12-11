@@ -1,7 +1,7 @@
 using UnityEngine;
 
-// Visual-only guidance for Scene_lvl1. Reuses the existing QuestMarker.
-// No changes to NPC dialogue, quest logic, minigames or player controls.
+// Visual-only guidance for Scene_lvl1. One independent marker per mission.
+// NPC dialogue, quest logic, minigames and the original objective HUD are untouched.
 [DisallowMultipleComponent]
 [RequireComponent(typeof(QuestMarker))]
 public sealed class Level01QuestGuidance : MonoBehaviour
@@ -15,6 +15,7 @@ public sealed class Level01QuestGuidance : MonoBehaviour
     [Header("Optional visual positions (does not move the real interactables)")]
     [SerializeField] private Transform calfSearchPoint;
     [SerializeField] private Transform waterPoint;
+    [SerializeField] private Transform cabinLadyReturnPoint;
     [SerializeField] private Transform herdsmanReturnPoint;
     [SerializeField] private Transform inventorPoint;
 
@@ -22,27 +23,52 @@ public sealed class Level01QuestGuidance : MonoBehaviour
     [Min(.5f)] [SerializeField] private float searchRadius = 3f;
     [Min(.5f)] [SerializeField] private float npcRadius = 2f;
     [Min(.5f)] [SerializeField] private float labelHeight = 3.5f;
-    [SerializeField] private bool showObjectivePanel = true;
+    [Tooltip("Optional list of active markers. The existing NPC objective HUD is untouched.")]
+    [SerializeField] private bool showObjectivePanel = false;
 
-    private QuestMarker marker;
-    private Transform destination;
-    private string objective;
-    private string shortLabel;
-    private float radius;
+    private sealed class Guide
+    {
+        public QuestMarker marker;
+        public Transform destination;
+        public string label;
+        public float radius;
+    }
 
+    private readonly Guide[] guides = new Guide[3];
+    private readonly Rect[] drawnRects = new Rect[3];
     private bool inventorStarted;
     private bool inventorCompleted;
-    private bool lastCalfActive, lastWaterActive, lastInventorActive;
-    private int sequence, calfOrder, waterOrder, inventorOrder;
     private Inventore subscribedInventor;
     private GUIStyle box;
 
     private void Awake()
     {
-        marker = GetComponent<QuestMarker>();
-        marker.Hide(); // The pre-existing ring must not be visible before a quest starts.
-        marker.showLabel = false; // Use the screen-space box instead of a duplicate 3D label.
+        QuestMarker original = GetComponent<QuestMarker>();
+        original.Hide();
+        original.showLabel = false;
+
+        guides[0] = new Guide { marker = original };
+        guides[1] = CreateGuide(original, "WaterMarker_Runtime");
+        guides[2] = CreateGuide(original, "InventorMarker_Runtime");
         ResolveReferences();
+        SubscribeInventor();
+    }
+
+    private Guide CreateGuide(QuestMarker template, string objectName)
+    {
+        GameObject go = new GameObject(objectName);
+        go.transform.SetParent(transform, false);
+        QuestMarker marker = go.AddComponent<QuestMarker>();
+        marker.height = template.height;
+        marker.color = template.color;
+        marker.lineWidth = template.lineWidth;
+        marker.ringSegments = template.ringSegments;
+        marker.ringHeight = template.ringHeight;
+        marker.fontSize = template.fontSize;
+        marker.insideText = template.insideText;
+        marker.showLabel = false;
+        marker.Hide();
+        return new Guide { marker = marker };
     }
 
     private void Start()
@@ -51,13 +77,29 @@ public sealed class Level01QuestGuidance : MonoBehaviour
         SubscribeInventor();
     }
 
+    private T FindInThisScene<T>() where T : Component
+    {
+        T result = null;
+        foreach (GameObject root in gameObject.scene.GetRootGameObjects())
+        {
+            foreach (T candidate in root.GetComponentsInChildren<T>(true))
+            {
+                if (result != null) return null;
+                result = candidate;
+            }
+        }
+        return result;
+    }
+
     private void ResolveReferences()
     {
-        if (!player) player = FindAnyObjectByType<playercontroller>();
-        if (!herdsman) herdsman = FindAnyObjectByType<Malgaro>();
-        if (!cabinLady) cabinLady = FindAnyObjectByType<Anziana>();
-        if (!inventor) inventor = FindAnyObjectByType<Inventore>();
-        if (marker && player) marker.player = player.transform;
+        if (!player) player = FindInThisScene<playercontroller>();
+        if (!herdsman) herdsman = FindInThisScene<Malgaro>();
+        if (!cabinLady) cabinLady = FindInThisScene<Anziana>();
+        if (!inventor) inventor = FindInThisScene<Inventore>();
+        if (player)
+            foreach (Guide g in guides)
+                if (g != null && g.marker) g.marker.player = player.transform;
     }
 
     private void SubscribeInventor()
@@ -84,8 +126,7 @@ public sealed class Level01QuestGuidance : MonoBehaviour
 
     private void LateUpdate()
     {
-        // NPCs resolve their own quest references in Start(). Read them afterwards.
-        if (!player) { Hide(); return; }
+        if (!player) { HideAll(); return; }
         PuntoMinigioco calf = herdsman ? herdsman.punto : null;
         PuntoTorrente water = cabinLady ? cabinLady.punto : null;
         VitellinoRaccoglibile calfAnimal = herdsman ? herdsman.vitellino : null;
@@ -93,114 +134,162 @@ public sealed class Level01QuestGuidance : MonoBehaviour
 
         bool calfActive = calf && calf.abilitato &&
                           (!calf.completato || (calfAnimal && !calfAnimal.consegnato));
-        bool waterActive = water && water.abilitato && !water.completato;
+        bool waterActive = water && (water.abilitato || water.completato) &&
+                           !cabinLady.AcquaConsegnata;
         bool inventorActive = inventor && inventorStarted && !inventorCompleted;
-
-        if (calfActive && !lastCalfActive) calfOrder = ++sequence;
-        if (waterActive && !lastWaterActive) waterOrder = ++sequence;
-        if (inventorActive && !lastInventorActive) inventorOrder = ++sequence;
-        lastCalfActive = calfActive;
-        lastWaterActive = waterActive;
-        lastInventorActive = inventorActive;
 
         bool minigameOpen =
             (calf && calf.minigioco && calf.minigioco.InCorso) ||
             (water && water.minigioco && water.minigioco.InCorso) ||
             (inventor && inventor.minigioco && inventor.minigioco.InCorso);
 
-        // Do not change the player's input or the quest's state.
-        if (!player.canMove || minigameOpen) { Hide(); return; }
+        // Temporarily hide visuals while gameplay controls are disabled.
+        // Active quests are NOT cleared and return when free movement resumes.
+        if (!player.canMove || minigameOpen) { HideAll(); return; }
 
-        // If more than one quest is active, show only the most recently accepted.
-        // When it ends, the next unfinished quest is automatically shown.
-        int c = calfActive ? calfOrder : -1;
-        int w = waterActive ? waterOrder : -1;
-        int i = inventorActive ? inventorOrder : -1;
-
-        if (c < 0 && w < 0 && i < 0) { Hide(); return; }
-
-        if (c >= w && c >= i)
+        if (calfActive)
         {
             if (!calf.completato)
-                Show(calfSearchPoint ? calfSearchPoint : calf.transform,
-                     "Find the calf among the rocks", "CALF SEARCH", searchRadius);
+                Show(guides[0], calfSearchPoint ? calfSearchPoint : calf.transform,
+                     "CALF SEARCH", searchRadius);
             else
-                Show(herdsmanReturnPoint ? herdsmanReturnPoint : herdsman.transform,
-                     "Bring the calf back to the herdsman", "HERDSMAN", npcRadius);
+                Show(guides[0], herdsmanReturnPoint ? herdsmanReturnPoint : herdsman.transform,
+                     "HERDSMAN", npcRadius);
         }
-        else if (w >= i)
+        else Hide(guides[0]);
+
+        if (waterActive)
         {
-            Show(waterPoint ? waterPoint : water.transform,
-                 "Collect water from the stream", "WATER COLLECTION", searchRadius);
+            if (!water.completato)
+                Show(guides[1], waterPoint ? waterPoint : water.transform,
+                     "WATER COLLECTION", searchRadius);
+            else
+                Show(guides[1], cabinLadyReturnPoint ? cabinLadyReturnPoint : cabinLady.transform,
+                     "OLD LADY", npcRadius);
         }
-        else
-        {
-            // The inventor starts his minigame immediately after dialogue.
-            // This marker is useful if the player leaves the minigame before winning.
-            Show(inventorPoint ? inventorPoint : inventor.transform,
-                 "Help the inventor collect the sticks", "INVENTOR", npcRadius);
-        }
+        else Hide(guides[1]);
+
+        if (inventorActive)
+            Show(guides[2], inventorPoint ? inventorPoint : inventor.transform,
+                 "INVENTOR", npcRadius);
+        else Hide(guides[2]);
     }
 
-    private void Show(Transform target, string text, string label, float ringRadius)
+    private static void Show(Guide guide, Transform target, string label, float ringRadius)
     {
-        destination = target;
-        objective = text;
-        shortLabel = label;
-        radius = ringRadius;
-        marker.SetTarget(target, ringRadius, label);
+        guide.destination = target;
+        guide.label = label;
+        guide.radius = ringRadius;
+        guide.marker.SetTarget(target, ringRadius, label);
     }
 
-    private void Hide()
+    private static void Hide(Guide guide)
     {
-        destination = null;
-        if (marker) marker.Hide();
+        if (guide == null) return;
+        guide.destination = null;
+        if (guide.marker) guide.marker.Hide();
+    }
+
+    private void HideAll()
+    {
+        foreach (Guide g in guides) Hide(g);
+    }
+
+    private int Metres(Guide g)
+    {
+        return Mathf.CeilToInt(Vector3.Distance(player.transform.position, g.destination.position));
     }
 
     private void OnGUI()
     {
-        if (!destination || !player || !player.canMove) return;
+        if (!player || !player.canMove) return;
         Camera cam = Camera.main;
         if (!cam) return;
+
+        int active = 0;
+        foreach (Guide g in guides)
+            if (g != null && g.destination) active++;
+        if (active == 0) return;
 
         if (box == null)
             box = new GUIStyle(GUI.skin.box) {
                 alignment = TextAnchor.MiddleCenter, wordWrap = true, fontSize = 14
             };
 
-        int metres = Mathf.CeilToInt(Vector3.Distance(player.transform.position, destination.position));
-        string suffix = " - " + metres + " m";
-        float screenW = Screen.width, screenH = Screen.height;
+        float sw = Screen.width, sh = Screen.height;
+        float minY = 90f;
 
-        // The original NPCs already draw objective boxes in the upper left.
-        // Keep this navigation HUD in the upper centre to avoid covering those boxes.
+        // Optional compact list (not a second objective panel).
         if (showObjectivePanel)
         {
-            float panelWidth = Mathf.Min(420f, screenW - 20f);
-            GUI.Box(new Rect((screenW - panelWidth) * .5f, 20f, panelWidth, 58f),
-                    "OBJECTIVE: " + objective + "\nFollow the marker" + suffix, box);
+            float panelWidth = Mathf.Min(270f, sw - 20f);
+            float panelHeight = 26f + 22f * active;
+            Rect panel = new Rect((sw - panelWidth) * .5f, 20f, panelWidth, panelHeight);
+            string list = "ACTIVE MARKERS";
+            foreach (Guide g in guides)
+                if (g != null && g.destination)
+                    list += "\n" + g.label + " - " + Metres(g) + " m";
+            GUI.Box(panel, list, box);
+            minY = Mathf.Max(minY, panel.yMax + 8f);
         }
 
-        // Near the target, the ground ring and the original interaction prompt suffice.
-        if (metres <= radius) return;
-
-        Vector3 screen = cam.WorldToScreenPoint(destination.position + Vector3.up * labelHeight);
-        if (screen.z <= 0f)
+        int drawn = 0;
+        foreach (Guide g in guides)
         {
-            float width = Mathf.Min(320f, screenW - 20f);
-            GUI.Box(new Rect((screenW - width) * .5f, 90f, width, 40f),
-                    "Turn around - " + shortLabel + suffix, box);
-            return;
-        }
+            if (g == null || !g.destination) continue;
+            int metres = Metres(g);
+            // The ring and existing interaction prompt are enough when close.
+            if (metres <= g.radius) continue;
 
-        float w = Mathf.Min(236f, screenW - 20f);
-        float h = 40f;
-        float x = Mathf.Clamp(screen.x - w * .5f, 10f, screenW - w - 10f);
-        float y = Mathf.Clamp(screenH - screen.y - h * .5f, 90f, Mathf.Max(90f, screenH - 120f - h));
-        string arrow = screen.x < 0f ? "< " : screen.x > screenW ? "> " : "";
-        GUI.Box(new Rect(x, y, w, h), arrow + shortLabel + suffix, box);
+            Vector3 screen = cam.WorldToScreenPoint(g.destination.position + Vector3.up * labelHeight);
+            bool behind = screen.z <= 0f;
+            float w = Mathf.Min(behind ? 292f : 236f, sw - 20f);
+            float h = 40f;
+            float x = Mathf.Clamp(behind ? (sw - w) * .5f : screen.x - w * .5f,
+                                  10f, sw - w - 10f);
+            float maxY = Mathf.Max(minY, sh - 120f - h);
+            float y = Mathf.Clamp(behind ? minY : sh - screen.y - h * .5f, minY, maxY);
+
+            string prefix = behind ? "Turn around - " :
+                            screen.x < 0f ? "< " : screen.x > sw ? "> " : "";
+            Rect rect = AvoidOverlap(new Rect(x, y, w, h), minY, maxY, drawn);
+            drawnRects[drawn++] = rect;
+            GUI.Box(rect, prefix + g.label + " - " + metres + " m", box);
+        }
     }
 
-    private void OnDisable() { Hide(); }
-    private void OnDestroy() { UnsubscribeInventor(); }
+    private Rect AvoidOverlap(Rect rect, float minY, float maxY, int drawn)
+    {
+        if (IsFree(rect, drawn)) return rect;
+        float originalY = rect.y;
+        for (int step = 1; step <= drawn + 1; step++)
+        {
+            float delta = (rect.height + 6f) * step;
+            rect.y = Mathf.Clamp(originalY + delta, minY, maxY);
+            if (IsFree(rect, drawn)) return rect;
+            rect.y = Mathf.Clamp(originalY - delta, minY, maxY);
+            if (IsFree(rect, drawn)) return rect;
+        }
+        // Tiny game views may not have enough vertical space for all labels.
+        rect.y = originalY;
+        return rect;
+    }
+
+    private bool IsFree(Rect rect, int drawn)
+    {
+        for (int i = 0; i < drawn; i++)
+            if (rect.Overlaps(drawnRects[i])) return false;
+        return true;
+    }
+
+    private void OnDisable() { HideAll(); }
+
+    private void OnDestroy()
+    {
+        UnsubscribeInventor();
+        HideAll();
+        for (int i = 1; i < guides.Length; i++)
+            if (guides[i] != null && guides[i].marker)
+                Destroy(guides[i].marker.gameObject);
+    }
 }

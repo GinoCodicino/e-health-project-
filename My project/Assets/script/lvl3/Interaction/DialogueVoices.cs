@@ -37,6 +37,13 @@ public class DialogueVoices : MonoBehaviour
             syllables[i] = GenerateSyllable(i / Attacks, i % Attacks);
     }
 
+    private void Start()
+    {
+        // the player prefab, shared with the other levels, has its own voices: don't hear both
+        var shared = FindAnyObjectByType<NpcDialogueAudio>();
+        if (shared != null) shared.enabled = false;
+    }
+
     private void OnEnable() => DialogueRunner.LineShown += OnLineShown;
     private void OnDisable() => DialogueRunner.LineShown -= OnLineShown;
 

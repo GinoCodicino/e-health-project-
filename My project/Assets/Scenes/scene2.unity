@@ -518863,10 +518863,6 @@ MonoBehaviour:
   typingSpeed: 0.025
   dialogueOpacity: 0.78
   noahConversation: {fileID: 4900000, guid: de81c0b9793fdbc42b8969a2e71cbc87, type: 3}
-  minimumLogs: 3
-  maximumLogs: 4
-  hitsPerLog: 5
-  timeLimitSeconds: 30
   showLegacyInventory: 1
 --- !u!4 &1157329194
 Transform:
@@ -900076,7 +900072,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: db0e4abaa4fad1649a955e4e4c606112, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -3.39
+      value: -3.288
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: db0e4abaa4fad1649a955e4e4c606112, type: 3}
       propertyPath: m_LocalPosition.y
@@ -900084,7 +900080,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: db0e4abaa4fad1649a955e4e4c606112, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 8.07
+      value: 7.928
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: db0e4abaa4fad1649a955e4e4c606112, type: 3}
       propertyPath: m_LocalRotation.w

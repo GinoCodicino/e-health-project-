@@ -1,3 +1,4 @@
+
 {
   "run": {
     "model": "Qwen/Qwen3-1.7B",
@@ -231,7 +232,7 @@
         "stance": "angry_disagreement",
         "label": "Why hasn't the village fixed it?",
         "player": "You're asking a passer-by to rebuild a bridge? Why hasn't the village handled this?",
-        "persona": "The village hasn't taken action because they're stuck between two forces: the greed of the timber industry and the inertia of government policy. They want a bridge, but it's not happening. I've seen the plans, and they're too slow.",
+        "persona": "The village hasn't taken action because they're stuck between two forces: the cost of the work and the inertia of government policy. They want a bridge, but it's not happening. I've seen the plans, and they're too slow.",
         "children": [
           {
             "id": "0.3.1",
@@ -253,7 +254,7 @@
                 "stance": "respectful_disagreement",
                 "label": "Could other pressures matter too?",
                 "player": "Could the changes you've noticed be due to warming and other pressures at the same time?",
-                "persona": "Yes, but it's not just warming. The river's behavior is a mirror of the whole region - rising seas, shifting weather patterns, and the quiet erosion of nature. We're not just rebuilding a bridge; we're restoring a part of what's been lost.",
+                "persona": "Yes, but it's not just warming. The river's behavior is a mirror of the whole region - heavier rains, shifting weather patterns, and the quiet erosion of nature. We're not just rebuilding a bridge; we're restoring a part of what's been lost.",
                 "children": []
               },
               {

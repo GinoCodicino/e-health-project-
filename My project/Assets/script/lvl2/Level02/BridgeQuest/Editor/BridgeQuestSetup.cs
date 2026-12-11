@@ -225,8 +225,6 @@ public static class BridgeQuestSetup
         Undo.RecordObject(quest, "Update existing bridge quest");
         quest.requireMushroomQuest = true;
         quest.FindMushroomQuest();
-        quest.minimumLogs = Mathf.Clamp(quest.minimumLogs, 3, 4);
-        quest.maximumLogs = Mathf.Clamp(quest.maximumLogs, quest.minimumLogs, 4);
         if (quest.beamGame == null) quest.beamGame = Object.FindFirstObjectByType<BeamCuttingGame>();
         EditorUtility.SetDirty(quest);
         PrefabUtility.RecordPrefabInstancePropertyModifications(quest);

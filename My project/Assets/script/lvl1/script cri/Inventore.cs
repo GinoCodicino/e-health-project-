@@ -53,6 +53,8 @@ public class Inventore : MonoBehaviour
 
     enum Stato { NonIniziata, InCorso, Completata }
     Stato stato = Stato.NonIniziata;
+    // Read-only: becomes true after the final dialogue, not just the minigame.
+    public bool MissionCompleted => stato == Stato.Completata;
 
     string[] righeAttuali;
     int indice;

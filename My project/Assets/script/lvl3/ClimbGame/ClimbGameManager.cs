@@ -77,6 +77,12 @@ public class ClimbGameManager : MonoBehaviour
 
         if (busy) return;
         if (climber.Height >= summitHeight) { Win(); return; }
+        if (MinigameDebugSettings.TryConsume(3, this))
+        {
+            PlaceAt(summitHeight);
+            Win();
+            return;
+        }
 
         var kb = Keyboard.current;
         if (kb != null && kb.escapeKey.wasPressedThisFrame)

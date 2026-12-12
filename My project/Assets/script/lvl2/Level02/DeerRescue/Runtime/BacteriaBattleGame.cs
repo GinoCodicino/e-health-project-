@@ -106,6 +106,12 @@ namespace Level02.DeerRescue
         void Update()
         {
             if(!IsOpen)return;
+            if (MinigameDebugSettings.TryConsume(2, this))
+            {
+                running = false;
+                Close(true);
+                return;
+            }
             if(playerinputcontroller.ConsumeEscape()){running=false;Close();return;}
             if(!running)return;
             var k=UnityEngine.InputSystem.Keyboard.current;

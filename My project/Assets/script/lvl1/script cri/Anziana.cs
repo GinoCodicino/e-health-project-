@@ -13,13 +13,12 @@ public class Anziana : MonoBehaviour
 
     [TextArea(2, 4)]
     public string[] dialogoIniziale = new string[]
-{
+    {
         "Good morning, boy. You are not from around here, are you?",
         "See that stream down there? When I was young, it was a real river, wide and noisy. It came down from the glacier and never ran dry.",
         "Now the glacier has retreated uphill, and almost no water reaches us. I do not even have enough to cook.",
-        "I used to have a lush vegetable garden, full of tomatoes, beans and cabbages. Now, with this heat and so little water, I fear I will lose what is left of it.",
         "If you can fill this bucket for me, I will be grateful. But be careful on the rocks: they are slippery, and the water is scarce and muddy."
-};
+    };
 
     [TextArea(2, 4)]
     public string[] dialogoPromemoria = new string[]
@@ -40,6 +39,9 @@ public class Anziana : MonoBehaviour
     int frameAperturaDialogo = -1;
     bool saltoRichiesto;
     bool haParlato;
+
+    // La vittoria al torrente indica solo la raccolta, non la consegna.
+    public bool AcquaConsegnata { get; private set; }
     System.Action allaFine;
     playerinputcontroller inputController;
 
@@ -130,11 +132,24 @@ public class Anziana : MonoBehaviour
     void Inizia()
     {
         if (punto != null && punto.completato)
-            Dialogo(dialogoFinale, null);
+        {
+            // Riutilizza il dialogo finale già scritto. SPACE e lo skip con E
+            // passano entrambi da Avanti(), che esegue il callback alla chiusura.
+            if (dialogoFinale == null || dialogoFinale.Length == 0)
+                ConsegnaAcqua();
+            else
+                Dialogo(dialogoFinale, ConsegnaAcqua);
+        }
         else if (!haParlato)
             Dialogo(dialogoIniziale, () => { haParlato = true; if (punto != null) punto.abilitato = true; });
         else
             Dialogo(dialogoPromemoria, null);
+    }
+
+    void ConsegnaAcqua()
+    {
+        if (AcquaConsegnata || punto == null || !punto.completato) return;
+        AcquaConsegnata = true;
     }
 
     void Dialogo(string[] righe, System.Action fine)
@@ -204,15 +219,20 @@ public class Anziana : MonoBehaviour
         {
             GUIStyle s = new GUIStyle(GUI.skin.label) { fontSize = 22, alignment = TextAnchor.MiddleCenter };
             s.normal.textColor = Color.white;
+            bool daConsegnare = punto != null && punto.completato && !AcquaConsegnata;
+            string azione = daConsegnare ? "Give water to " : "Talk to ";
             GUI.Label(new Rect(0, Screen.height * 0.75f, Screen.width, 40),
-                      "[" + interactKey + "] Talk to " + nome, s);
+                      "[" + interactKey + "] " + azione + nome, s);
         }
 
         if (parlando) return;
 
-        if (haParlato && punto != null && !punto.completato)
+        if (punto != null && !AcquaConsegnata &&
+            (haParlato || punto.abilitato || punto.completato))
         {
-            Level01ObjectiveHUD.Draw(this, "OBJECTIVE: Collect water from the stream");
+            Level01ObjectiveHUD.Draw(this, punto.completato
+                ? "OBJECTIVE: Return the water to the old lady"
+                : "OBJECTIVE: Collect water from the stream");
         }
     }
 }

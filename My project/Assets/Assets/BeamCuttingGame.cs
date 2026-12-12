@@ -265,6 +265,16 @@ namespace Level02.BridgeMission
 
         void PlayUpdate()
         {
+            if (IsPlaying && !IsCompleted && MinigameDebugSettings.TryConsume(2, this))
+            {
+                StopAllCoroutines();
+                for (int i = 0; i < kerfNow.Length; i++) kerfNow[i] = kerf;
+                cutIndex = targets.Length;
+                RefreshSegments();
+                RefreshMarks();
+                Finish();
+                return;
+            }
             if (!busy && CancelRequested()) { EndPlay(); return; }
 
             string status = Time.time < feedbackUntil

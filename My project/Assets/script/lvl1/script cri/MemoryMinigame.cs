@@ -187,6 +187,12 @@ public class MemoryMinigame : MonoBehaviour
     // ------------------------------------------------------------
     void Update()
     {
+        if (InCorso && MinigameDebugSettings.TryConsume(1, this))
+        {
+            StopAllCoroutines();
+            CompleteMemory();
+            return;
+        }
         if (!attivo) return;
 
         GestisciClickCarte();
@@ -276,6 +282,12 @@ public class MemoryMinigame : MonoBehaviour
 
         yield return new WaitForSeconds(3f);
 
+        CompleteMemory();
+    }
+
+    void CompleteMemory()
+    {
+        if (!InCorso) return;
         Chiudi();
 
         if (vitellino != null)

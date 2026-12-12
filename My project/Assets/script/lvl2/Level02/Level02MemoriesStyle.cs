@@ -1,9 +1,10 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 /// <summary>
-/// Presentation-only overlay for Grandpaphotos_lvl2.
+/// Presentation-only overlay for LVL2INTO3 (formerly Grandpaphotos_lvl2).
 /// Attach to the same object as GrandpaMemories. No changes to its sequence,
 /// pictures, audio, timing, captions or scene transition are required.
 /// </summary>
@@ -31,10 +32,37 @@ public sealed class Level02MemoriesStyle : MonoBehaviour
     private int currentMemory;
     private bool ready;
 
+    // The transition scene was renamed during integration. Only style chapter II.
+    private static bool IsLevel02Transition(string sceneName)
+        => sceneName == "LVL2INTO3" || sceneName == "Grandpaphotos_lvl2";
+
+    // Also recover the style if the scene merge removed its component.
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    private static void RegisterSceneHook()
+    {
+        SceneManager.sceneLoaded -= EnsureStyle;
+        SceneManager.sceneLoaded += EnsureStyle;
+    }
+
+    private static void EnsureStyle(Scene scene, LoadSceneMode mode)
+    {
+        if (!IsLevel02Transition(scene.name)) return;
+
+        foreach (GameObject root in scene.GetRootGameObjects())
+        {
+            foreach (GrandpaMemories memories in root.GetComponentsInChildren<GrandpaMemories>(true))
+            {
+                if (!memories.TryGetComponent<Level02MemoriesStyle>(out var style))
+                    style = memories.gameObject.AddComponent<Level02MemoriesStyle>();
+                style.enabled = true;
+            }
+        }
+    }
+
     private void Start()
     {
         // GrandpaMemories constructs its Canvas in Awake, before Start.
-        if (gameObject.scene.name != "Grandpaphotos_lvl2") return;
+        if (!IsLevel02Transition(gameObject.scene.name)) return;
         Transform canvas = transform.Find("Memories Canvas");
         if (canvas == null)
         {

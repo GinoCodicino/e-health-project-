@@ -169,6 +169,12 @@ public class RaccoltaLegnetti : MonoBehaviour
     // ------------------------------------------------------------
     void Update()
     {
+        if (InCorso && fase != Fase.Fermo && MinigameDebugSettings.TryConsume(1, this))
+        {
+            Chiudi();
+            onVittoria?.Invoke();
+            return;
+        }
         if (fase == Fase.Intro)
         {
             if (Input.GetKeyDown(KeyCode.Space))

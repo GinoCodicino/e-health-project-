@@ -23095,6 +23095,76 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2687292408294590057, guid: 939a4fc1efac26f4f8e18ebebacf94e1, type: 3}
   m_PrefabInstance: {fileID: 48680786}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &48729459
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 48729461}
+  - component: {fileID: 48729460}
+  m_Layer: 0
+  m_Name: Birds_Level02 (3)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &48729460
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 48729459}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c051378b27a324e6799229cba546b570, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SkyBirdFlock
+  birdPrefab: {fileID: 6477737816420383978, guid: 32cb7d04aa4a9d9449e65f9f5b2e51eb, type: 3}
+  sizeMultiplier: 4
+  modelYaw: 0
+  disableRootMotion: 1
+  radiusX: 30
+  radiusZ: 30
+  height: 10
+  heightVariation: 2
+  flightSpeed: 4
+  startAngle: 0
+  clockwise: 1
+  bankDegrees: 8
+  enableBirdSounds: 1
+  birdSounds:
+  - {fileID: 8300000, guid: 92d0cbac272b6f14db44b6bf7086c334, type: 3}
+  - {fileID: 8300000, guid: 81d88cb4e9a74e04bb06eeaedaf4a966, type: 3}
+  - {fileID: 8300000, guid: 49ec6c1784b532540b3086b3821e174e, type: 3}
+  - {fileID: 8300000, guid: 25737291fe52cdf44aee3364760e860f, type: 3}
+  - {fileID: 8300000, guid: ffad0de1803cf8c49b5c0c0f6b05de01, type: 3}
+  soundVolume: 0.3
+  soundMinDistance: 10
+  soundMaxDistance: 60
+  minChirpPause: 1
+  maxChirpPause: 2
+  maxSimultaneousChirps: 3
+  overlapChance: 0.806
+--- !u!4 &48729461
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 48729459}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -4.4, y: -0.82677, z: 6.6}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &48764661
 GameObject:
   m_ObjectHideFlags: 0
@@ -55006,6 +55076,76 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 123315756}
   m_Mesh: {fileID: 620238918}
+--- !u!1 &123546147
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 123546149}
+  - component: {fileID: 123546148}
+  m_Layer: 0
+  m_Name: Birds_Level02 (4)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &123546148
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 123546147}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c051378b27a324e6799229cba546b570, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SkyBirdFlock
+  birdPrefab: {fileID: 7342274343093376088, guid: da2e831cd086a3f48a59131034b8b1cf, type: 3}
+  sizeMultiplier: 4
+  modelYaw: 0
+  disableRootMotion: 1
+  radiusX: 30
+  radiusZ: 30
+  height: 10
+  heightVariation: 2
+  flightSpeed: 4
+  startAngle: 0
+  clockwise: 1
+  bankDegrees: 8
+  enableBirdSounds: 1
+  birdSounds:
+  - {fileID: 8300000, guid: 79577b6605adc314180d1ec0d200a731, type: 3}
+  - {fileID: 8300000, guid: fbb5fa5cded91964f93da495ef8fcee7, type: 3}
+  - {fileID: 8300000, guid: 480ed4e50975e734da21718682d08865, type: 3}
+  - {fileID: 8300000, guid: e3c32102e3de9174d8c879eadd1aecda, type: 3}
+  - {fileID: 8300000, guid: 56cd65eeb4a7e0c4784a1b85e085e049, type: 3}
+  soundVolume: 0.3
+  soundMinDistance: 10
+  soundMaxDistance: 60
+  minChirpPause: 1
+  maxChirpPause: 2
+  maxSimultaneousChirps: 3
+  overlapChance: 0.794
+--- !u!4 &123546149
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 123546147}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -4.4, y: -0.82677, z: -137}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &123872748
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -255450,6 +255590,78 @@ LODGroup:
     - renderer: {fileID: 1392030643}
   m_Enabled: 1
   m_GlobalIlluminationLOD: 0
+--- !u!1 &579654927
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 579654929}
+  - component: {fileID: 579654928}
+  m_Layer: 0
+  m_Name: Birds_Level02 (5)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &579654928
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 579654927}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c051378b27a324e6799229cba546b570, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SkyBirdFlock
+  birdPrefab: {fileID: 7342274343093376088, guid: da2e831cd086a3f48a59131034b8b1cf, type: 3}
+  sizeMultiplier: 4
+  modelYaw: 0
+  disableRootMotion: 1
+  radiusX: 30
+  radiusZ: 30
+  height: 7
+  heightVariation: 2
+  flightSpeed: 4
+  startAngle: 0
+  clockwise: 0
+  bankDegrees: 8
+  enableBirdSounds: 1
+  birdSounds:
+  - {fileID: 8300000, guid: 26ab97bf5ce32944a8993cb6d90b9b9c, type: 3}
+  - {fileID: 8300000, guid: 334c7e4534cbf3a4aae4f44997b34e51, type: 3}
+  - {fileID: 8300000, guid: 1b34a3fddab80714893afcf0620ff106, type: 3}
+  - {fileID: 8300000, guid: 0c9140cac26cd984fb3d7c08d782c28a, type: 3}
+  - {fileID: 8300000, guid: bd7020f5ad393164e9f1bda519466d50, type: 3}
+  - {fileID: 8300000, guid: fbb5fa5cded91964f93da495ef8fcee7, type: 3}
+  - {fileID: 8300000, guid: afb009e87875a0545b3069568c5f1bf8, type: 3}
+  soundVolume: 0.3
+  soundMinDistance: 10
+  soundMaxDistance: 6
+  minChirpPause: 1
+  maxChirpPause: 2
+  maxSimultaneousChirps: 4
+  overlapChance: 0.978
+--- !u!4 &579654929
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 579654927}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 12, y: -0.82677, z: -75}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &580023077
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -501669,10 +501881,19 @@ MonoBehaviour:
   asseOndeggiamento: {x: 0, y: 0, z: 1}
   angoloBraccia: 2
   asseBraccia: {x: 1, y: 0, z: 0}
+  gesticolaInDialogo: 1
+  provaGesti: 0
+  intensitaGesti: 1
+  durataPosa: 2
+  velocitaGesti: 2
+  larghezzaCorpo: 0.5
+  profonditaCorpo: 0.45
   testa: {fileID: 1355713457}
   busto: {fileID: 0}
   braccioSx: {fileID: 1571735830}
   braccioDx: {fileID: 650770029}
+  manoSx: {fileID: 0}
+  manoDx: {fileID: 0}
 --- !u!1001 &1119559245
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -519072,7 +519293,7 @@ MonoBehaviour:
   standDistanceInFrontOfBeam: 4
   snapPlayerToBeamOnStart: 0
   mushroomQuest: {fileID: 0}
-  requireMushroomQuest: 0
+  requireMushroomQuest: 1
   fisherName: Noah
   woodcutterName: Rowan
   interactionDistance: 7
@@ -736455,6 +736676,76 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1644970427}
   m_Mesh: {fileID: 54208385}
+--- !u!1 &1645030569
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1645030571}
+  - component: {fileID: 1645030570}
+  m_Layer: 0
+  m_Name: Birds_Level02 (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1645030570
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1645030569}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c051378b27a324e6799229cba546b570, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SkyBirdFlock
+  birdPrefab: {fileID: 8810605454442767333, guid: e8434d75d5b7ba14683177bdf1b6cbf9, type: 3}
+  sizeMultiplier: 4
+  modelYaw: 0
+  disableRootMotion: 1
+  radiusX: 30
+  radiusZ: 30
+  height: 10
+  heightVariation: 2
+  flightSpeed: 4
+  startAngle: 0
+  clockwise: 1
+  bankDegrees: 8
+  enableBirdSounds: 1
+  birdSounds:
+  - {fileID: 8300000, guid: 32b5a9019324a7f42a9c0f7a11d8f6c2, type: 3}
+  - {fileID: 8300000, guid: 9c35973167aec09468dff85721fd4bba, type: 3}
+  - {fileID: 8300000, guid: d7cb3d6e7479f6847a15353ac8eff013, type: 3}
+  - {fileID: 8300000, guid: fbb5fa5cded91964f93da495ef8fcee7, type: 3}
+  - {fileID: 8300000, guid: 2a31e00afd27d0f46956d850144264a8, type: 3}
+  soundVolume: 0.3
+  soundMinDistance: 10
+  soundMaxDistance: 60
+  minChirpPause: 1
+  maxChirpPause: 3
+  maxSimultaneousChirps: 4
+  overlapChance: 0.726
+--- !u!4 &1645030571
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1645030569}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 75.8, y: -0.82677, z: 107.4}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1645339394
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -762695,6 +762986,76 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1702221037}
   m_Mesh: {fileID: 54208385}
+--- !u!1 &1702241079
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1702241081}
+  - component: {fileID: 1702241080}
+  m_Layer: 0
+  m_Name: Birds_Level02 (2)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1702241080
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1702241079}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c051378b27a324e6799229cba546b570, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SkyBirdFlock
+  birdPrefab: {fileID: 9143115200420249582, guid: 5232bada72e1b514683da03d14bd102e, type: 3}
+  sizeMultiplier: 4
+  modelYaw: 0
+  disableRootMotion: 1
+  radiusX: 30
+  radiusZ: 30
+  height: 10
+  heightVariation: 2
+  flightSpeed: 4
+  startAngle: 0
+  clockwise: 1
+  bankDegrees: 8
+  enableBirdSounds: 1
+  birdSounds:
+  - {fileID: 8300000, guid: 10acbaedc05cca54690796080053db27, type: 3}
+  - {fileID: 8300000, guid: 79577b6605adc314180d1ec0d200a731, type: 3}
+  - {fileID: 8300000, guid: 070fff4ef5372804b98ce4524cbe6991, type: 3}
+  - {fileID: 8300000, guid: 92d0cbac272b6f14db44b6bf7086c334, type: 3}
+  - {fileID: 8300000, guid: ffad0de1803cf8c49b5c0c0f6b05de01, type: 3}
+  soundVolume: 0.3
+  soundMinDistance: 10
+  soundMaxDistance: 60
+  minChirpPause: 1
+  maxChirpPause: 2
+  maxSimultaneousChirps: 3
+  overlapChance: 0.702
+--- !u!4 &1702241081
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1702241079}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 75.8, y: -0.82677, z: 47.3}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1702300152
 GameObject:
   m_ObjectHideFlags: 0
@@ -900469,10 +900830,19 @@ MonoBehaviour:
   asseOndeggiamento: {x: 0, y: 0, z: 1}
   angoloBraccia: 2
   asseBraccia: {x: 1, y: 0, z: 0}
+  gesticolaInDialogo: 1
+  provaGesti: 0
+  intensitaGesti: 1
+  durataPosa: 2
+  velocitaGesti: 2
+  larghezzaCorpo: 0.5
+  profonditaCorpo: 0.45
   testa: {fileID: 1355713457}
   busto: {fileID: 497363095}
   braccioSx: {fileID: 650770029}
   braccioDx: {fileID: 1571735830}
+  manoSx: {fileID: 0}
+  manoDx: {fileID: 0}
 --- !u!1001 &2003562676
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -965563,3 +965933,8 @@ SceneRoots:
   - {fileID: 1323564796}
   - {fileID: 971777641}
   - {fileID: 956575533}
+  - {fileID: 1645030571}
+  - {fileID: 1702241081}
+  - {fileID: 48729461}
+  - {fileID: 123546149}
+  - {fileID: 579654929}

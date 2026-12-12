@@ -36,6 +36,11 @@ public class JournalBookController_lvl2 : MonoBehaviour
     [Header("Touche")]
     [SerializeField] private Key toggleKey = Key.B;
 
+    [Header("Dialoghi")]
+    [Tooltip("Facoltativo: la barra del dialogo in basso. Se è visibile il diario non si apre " +
+             "(serve per i dialoghi che non usano InquadraturaDialogo).")]
+    [SerializeField] private GameObject pannelloDialogo;
+
     [Header("Position dans la main (repère de la caméra)")]
     [SerializeField] private Vector3 handOffset = new Vector3(0f, -0.12f, 0.42f);
     [SerializeField] private Vector3 handEuler = new Vector3(-60f, 180f, 0f);
@@ -111,7 +116,17 @@ public class JournalBookController_lvl2 : MonoBehaviour
     public void ToggleJournal()
     {
         if (busy) return; // sta già aprendo o chiudendo: ignora il click
+        if (!IsOpen && DialogoInCorso()) return; // durante un dialogo non si apre (ma si può sempre chiudere)
         StartCoroutine(IsOpen ? PutAway() : TakeOut());
+    }
+
+    // true se c'è un dialogo aperto: una InquadraturaDialogo attiva o la barra del dialogo visibile
+    private bool DialogoInCorso()
+    {
+        if (pannelloDialogo != null && pannelloDialogo.activeInHierarchy) return true;
+        foreach (var vista in FindObjectsByType<InquadraturaDialogo>(FindObjectsSortMode.None))
+            if (vista.Attiva) return true;
+        return false;
     }
 
     // Il nipote ha completato una tappa: se il libro è chiuso, avvisa il giocatore.

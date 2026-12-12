@@ -133,6 +133,10 @@ namespace Level02.DeerRescue
         readonly Joint torso, head, leftArm, rightArm, leftThigh, rightThigh, leftShin, rightShin, leftFoot, rightFoot;
         readonly Joint[] joints;
         float phase, gait, run, speechWeight;
+        float dialogueGestureTime;
+        // MIA_AMBIENT_V1
+        Vector3 hopOriginal, hopApplied;
+        bool hopAppliedThisFrame;
 
         static void Remember(Dictionary<string, Transform> bones, Transform t)
         {
@@ -213,7 +217,18 @@ namespace Level02.DeerRescue
             }
         }
 
-        public void ClearFrame() { foreach (var joint in joints) joint.Clear(); }
+        public void ClearFrame()
+        {
+            // Riporta la radice a terra prima di togliere le pose delle ossa.
+            // Nessun accumulo di altezza, anche con centinaia di fotogrammi.
+            if (hopAppliedThisFrame && actor)
+            {
+                if ((actor.localPosition - hopApplied).sqrMagnitude < 1e-8f)
+                    actor.localPosition = hopOriginal;
+                hopAppliedThisFrame = false;
+            }
+            foreach (var joint in joints) joint.Clear();
+        }
 
         public void Rest()
         {
@@ -232,6 +247,172 @@ namespace Level02.DeerRescue
             Vector3 offset = thigh.bone ? Vector3.zero :
                 (forward * (.105f * step) + Vector3.up * (.075f * Mathf.Max(0f, lift) * gait)) * height;
             foot.Pose(Turn(right, forward, -step * 10f), offset);
+        }
+
+        void Lift(float metres)
+        {
+            if (metres <= 0f || !actor) return;
+            hopOriginal = actor.localPosition;
+            Vector3 offset = Vector3.up * metres;
+            hopApplied = hopOriginal + (actor.parent ? actor.parent.InverseTransformVector(offset) : offset);
+            actor.localPosition = hopApplied;
+            hopAppliedThisFrame = true;
+        }
+
+        // MIA_AMBIENT_V2
+        // Nel modello NPC_06 Arm_L e Arm_R sono ossa terminali nel centro
+        // delle mani fluttuanti. Per gesticolare occorre anche traslarle.
+        static float Ease(float a, float b, float t)
+        {
+            return Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(a, b, t));
+        }
+
+        public static float HelpCall(float time)
+        {
+            float t = Mathf.Repeat(time, 6.8f);
+            return Ease(3.05f, 3.85f, t) * (1f - Ease(5.25f, 6.1f, t));
+        }
+
+        void ExpressHand(Joint hand, Vector3 right, Vector3 forward,
+            float inward, float up, float ahead, float pitch, float roll)
+        {
+            if (!hand.bone) return;
+            Vector3 center = torso.bone ? torso.bone.position : actor.position;
+            // Non dipende dalla convenzione L/R del modello importato.
+            float side = Vector3.Dot(hand.bone.position - center, right) < 0f ? -1f : 1f;
+            Vector3 offset = (-right * side * inward + Vector3.up * up + forward * ahead) * height;
+            hand.Pose(Turn(right, forward, pitch, roll * side), offset);
+        }
+
+        public void Worried(Vector3 forward, float time)
+        {
+            gait = run = speechWeight = 0f;
+            if (forward.sqrMagnitude < .001f) forward = Vector3.forward;
+            Vector3 right = Vector3.Cross(Vector3.up, forward).normalized;
+            float t = Mathf.Repeat(time, 6.8f);
+            float reach = Ease(.1f, .95f, t) * (1f - Ease(2.45f, 3.05f, t));
+            float call = HelpCall(time);
+            float pull = (.5f + .5f * Mathf.Cos((t - 1f) * 6.5f)) * reach;
+            float wave = Mathf.Sin((t - 3.85f) * 8f) * call;
+            float breath = Mathf.Sin(time * 2.4f);
+            torso.Pose(Turn(right, forward, 3f + 20f * reach + 4f * pull, 3f * call),
+                Vector3.down * height * (.025f + .065f * reach));
+            head.Pose(Turn(right, forward, 14f * reach - 8f * call + 2f * breath,
+                3f * breath, 12f * call), Vector3.zero);
+            // Due mani si avvicinano tra loro e al tronco, tirano e rilasciano;
+            // poi una mano sale alla testa e oscilla lateralmente.
+            ExpressHand(leftArm, right, forward, .08f + .12f * reach,
+                -.08f - .16f * reach, .04f + .26f * reach - .10f * pull, -18f * reach, 8f);
+            ExpressHand(rightArm, right, forward, .08f + .12f * reach + .04f * call + .075f * wave,
+                -.08f - .15f * reach + .48f * call + .03f * wave,
+                .04f + .26f * reach - .10f * pull + .10f * call, -15f * reach, 8f + 22f * call);
+        }
+
+        public void Happy(Vector3 forward, float elapsed, int hops, float hopHeight, bool repeat)
+        {
+            gait = run = speechWeight = 0f;
+            if (forward.sqrMagnitude < .001f) forward = Vector3.forward;
+            Vector3 right = Vector3.Cross(Vector3.up, forward).normalized;
+            const float beat = .78f;
+            float duration = .85f + Mathf.Max(0, hops) * beat;
+            float t = repeat ? Mathf.Repeat(elapsed, duration + 5.2f) : elapsed;
+            bool dancing = hops > 0 && t < duration;
+            float arch = 0f, crouch = 0f, arms = 0f;
+            if (dancing)
+            {
+                if (t < .45f)
+                {
+                    crouch = Ease(0f, .32f, t);
+                    arms = Ease(0f, .45f, t) * .25f;
+                }
+                else
+                {
+                    float since = t - .45f;
+                    if (since < hops * beat)
+                    {
+                        int n = Mathf.FloorToInt(since / beat);
+                        float cycle = Mathf.Repeat(since, beat) / beat;
+                        // Stacco, volo e atterraggio: pausa a terra fra i salti.
+                        float flight = Mathf.Clamp01((cycle - .13f) / .70f);
+                        arch = 4f * flight * (1f - flight) * (n % 2 == 0 ? 1f : .76f);
+                        crouch = (1f - Ease(0f, .15f, cycle)) + Ease(.82f, 1f, cycle) * .7f;
+                        arms = .25f + .75f * Mathf.Sin(Mathf.PI * flight);
+                    }
+                    else arms = .25f * (1f - Ease(hops * beat, hops * beat + .4f, since));
+                }
+            }
+            float sway = Mathf.Sin(elapsed * 2.5f);
+            torso.Pose(Turn(right, forward, 3f + 12f * crouch - 5f * arch, 3f * sway * (dancing ? 1f : .45f)),
+                Vector3.down * height * (.035f * crouch));
+            head.Pose(Turn(right, forward, -7f * arms + 1.8f * sway, 3f * sway), Vector3.zero);
+            // Le mani salgono insieme, con la posizione e non solo la rotazione.
+            // A riposo tornano vicino ai fianchi, senza oscillazioni eccessive.
+            ExpressHand(leftArm, right, forward, .10f + .03f * arms,
+                -.10f + .46f * arms, .025f + .12f * arms, 0f, 12f * arms);
+            ExpressHand(rightArm, right, forward, .10f + .03f * arms,
+                -.10f + .46f * arms, .025f + .12f * arms, 0f, 12f * arms);
+            Lift(arch * hopHeight);
+        }
+
+        // MIA_DIALOGUE_GESTURES_V1
+        // MIA_DIALOGUE_GESTURES_V2
+        // Gesti raccolti davanti al busto: nel rig NPC_06 le mani sono ossa
+        // terminali. Calcoliamo la distanza reale dal centro, non un offset fisso.
+        void DialogueHand(Joint hand, Vector3 right, Vector3 forward, float blend,
+            float emphasis, float beat, float question, float weight)
+        {
+            if (!hand.bone) return;
+            Vector3 center = torso.bone ? torso.bone.position : actor.position;
+            float lateral = Vector3.Dot(hand.bone.position - center, right);
+            float side = lateral < 0f ? -1f : 1f;
+            float span = Mathf.Abs(lateral);
+            // Il minimo evita che le due mani si sovrappongano sul petto.
+            float desired = Mathf.Max(.14f * height,
+                span * (.48f - .11f * emphasis + .05f * question));
+            float inward = Mathf.Max(0f, span - desired) * blend;
+            float lift = (.025f + .115f * emphasis + .055f * beat) * blend * height;
+            float ahead = (.13f + .07f * emphasis + .09f * beat) * blend * height;
+            Vector3 offset = -right * side * inward + Vector3.up * lift + forward * ahead;
+            // Piccoli colpi del polso e rotazioni verso il centro (no braccia a T).
+            float pitch = (-12f - 18f * emphasis - 23f * beat) * weight;
+            float roll = side * (13f + 15f * emphasis + 11f * question) * weight;
+            float yaw = -side * (9f + 19f * emphasis + 10f * beat) * weight;
+            hand.Pose(Turn(right, forward, pitch, roll, yaw), offset);
+        }
+
+        public void DialogueGesture(bool deliveringLine, Vector3 forward, float dt, float intensity)
+        {
+            gait = run = 0f;
+            // Durante la pausa fra battute continua a gesticolare, piu piano.
+            speechWeight = Mathf.MoveTowards(speechWeight, deliveringLine ? 1f : .58f, dt * 3.8f);
+            float weight = speechWeight * Mathf.Clamp(intensity, 0f, 1.5f);
+            if (weight <= .001f) return;
+            if (forward.sqrMagnitude < .001f) forward = Vector3.forward;
+            forward.Normalize();
+            Vector3 right = Vector3.Cross(Vector3.up, forward).normalized;
+            // Il ritmo non riparte quando si preme Space o Next.
+            dialogueGestureTime = Mathf.Repeat(dialogueGestureTime + dt *
+                Mathf.Lerp(.65f, 1f, speechWeight), 12f);
+            float t = dialogueGestureTime;
+            const float tau = Mathf.PI * 2f;
+            float alternate = Mathf.Sin(t * tau / 4f);
+            float question = Ease(.25f, .9f, Mathf.Sin((t - .7f) * tau / 6f));
+            float pulse = Mathf.Pow(.5f + .5f * Mathf.Cos(t * tau / .8f), 3f);
+            float pulseOther = Mathf.Pow(.5f + .5f * Mathf.Cos((t + .24f) * tau / .8f), 3f);
+            float left = Mathf.Clamp01(.16f + .67f * Ease(-.65f, .75f, alternate) + .36f * question);
+            float rightEmphasis = Mathf.Clamp01(.16f + .67f * Ease(-.65f, .75f, -alternate) + .36f * question);
+            // Quando aspetta il giocatore, mantiene le mani raccolte; diminuisce
+            // invece l'ampiezza dei colpi e dei cenni del capo.
+            float energy = Mathf.Lerp(.55f, 1f, speechWeight);
+            float blend = Mathf.Clamp01(weight * 1.45f);
+            torso.Pose(Turn(right, forward, (2f + 2.5f * question) * weight,
+                2.3f * alternate * weight), Vector3.zero);
+            head.Pose(Turn(right, forward, (1f + 5f * pulse) * weight,
+                -3f * alternate * weight, 3f * alternate * weight), Vector3.zero);
+            DialogueHand(leftArm, right, forward, blend, left * energy, pulse * left * energy,
+                question, weight);
+            DialogueHand(rightArm, right, forward, blend, rightEmphasis * energy,
+                pulseOther * rightEmphasis * energy, question, weight);
         }
 
         public void Animate(float speed, bool talking, bool deliveringLine, Vector3 forward, float dt)

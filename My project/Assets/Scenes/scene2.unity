@@ -422419,6 +422419,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 400000, guid: 53f2026b57a3a4c19a8fc4cab7e55f8a, type: 3}
   m_PrefabInstance: {fileID: 955712419}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &956575532
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 956575533}
+  m_Layer: 0
+  m_Name: Mia_RestPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &956575533
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 956575532}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 10.96, y: -0.545, z: -187.489}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &956704290
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -519039,9 +519070,9 @@ MonoBehaviour:
   bridge: {fileID: 1157329192}
   beamGame: {fileID: 605936569}
   standDistanceInFrontOfBeam: 4
-  snapPlayerToBeamOnStart: 1
+  snapPlayerToBeamOnStart: 0
   mushroomQuest: {fileID: 0}
-  requireMushroomQuest: 1
+  requireMushroomQuest: 0
   fisherName: Noah
   woodcutterName: Rowan
   interactionDistance: 7
@@ -687599,6 +687630,17 @@ MonoBehaviour:
   standDistance: 2.2
   sideOffset: 0.9
   gatherPlayerSpeed: 3.5
+  miaExpressiveAnimations: 1
+  miaDialogueGestures: 1
+  miaDialogueGestureIntensity: 1.209
+  miaWaitByDeer: 1
+  miaDeerRestPoint: {fileID: 956575533}
+  miaDeerDistance: 3.4
+  miaDeerSideAngle: -25
+  miaRepeatCelebration: 1
+  miaReturnSpeed: 2.2
+  miaHappyHops: 3
+  miaHopHeight: 0.3
   releaseGame: {fileID: 1541265104}
   careGame: {fileID: 1541265103}
   rangerName: Mia
@@ -941949,6 +941991,14 @@ MonoBehaviour:
   appoggioLocale: {x: -0.43252808, y: -0.029999971, z: 0.2832481}
   avantiLocale: {x: 0.000000029802322, y: 0, z: 1}
   altezzaLocale: 1.6079926
+  dialogueGestures: 1
+  gestureIntensity: 1.248
+  idleBridgeAnimation: 1
+  idleCycleSeconds: 7
+  idleIntensity: 1.256
+  happyBridgeAnimation: 1
+  repeatHappyIdle: 1
+  happyIntensity: 1.256
 --- !u!1001 &2093392358
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -965512,3 +965562,4 @@ SceneRoots:
   - {fileID: 1922007478}
   - {fileID: 1323564796}
   - {fileID: 971777641}
+  - {fileID: 956575533}

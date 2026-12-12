@@ -55,6 +55,26 @@ namespace Level02.DeerRescue
         [Tooltip("Velocità con cui il giocatore viene portato davanti al cervo.")]
         public float gatherPlayerSpeed = 3.5f;
 
+        // MIA_AMBIENT_V1
+        [Header("Mia - animazioni espressive")]
+        [SerializeField] bool miaExpressiveAnimations = true;
+        // MIA_DIALOGUE_GESTURES_V1
+        [Tooltip("Gesti di mani e testa durante le battute di Mia, indipendenti dalle animazioni ambientali.")]
+        [SerializeField] bool miaDialogueGestures = true;
+        [Range(0f, 1.5f)] [SerializeField] float miaDialogueGestureIntensity = 1f;
+        [Tooltip("Prima di completare il ponte, Mia attende accanto al cervo. Dopo il ponte riprende l'incontro originale.")]
+        [SerializeField] bool miaWaitByDeer = true;
+        [Tooltip("Opzionale: un punto libero vicino al cervo. Se vuoto viene calcolato automaticamente.")]
+        [SerializeField] Transform miaDeerRestPoint;
+        // MIA_AMBIENT_V2
+        [Min(1.2f)] [SerializeField] float miaDeerDistance = 3.4f;
+        [Range(-80f, 80f)] [SerializeField] float miaDeerSideAngle = -25f;
+        [Tooltip("Ripete la breve esultanza dopo alcuni secondi di calma.")]
+        [SerializeField] bool miaRepeatCelebration = true;
+        [Min(.5f)] [SerializeField] float miaReturnSpeed = 2.2f;
+        [Range(0, 6)] [SerializeField] int miaHappyHops = 3;
+        [Range(.03f, .45f)] [SerializeField] float miaHopHeight = .30f;
+
         public ScrewRescueGame releaseGame;
         public BacteriaBattleGame careGame;
         public string rangerName = "Mia";
@@ -71,6 +91,12 @@ namespace Level02.DeerRescue
         bool encounterStarted, encounterArrived;
         bool gathering, framingMia, escortPending, escortFinished;
         MiaMotion miaMotion;
+        Vector3 miaEncounterHome, miaHappyGoal, miaJoyFacing;
+        Quaternion miaEncounterRotation;
+        bool miaAtDeerBeforeQuest, miaHappyGoalReady, miaHappyArrived;
+        float miaHappyTime;
+        int miaAmbientFrame = -1;
+        bool miaAmbientHappy;
         MiaEscortShot escortShot;
         Vector3 lastPlayerPosition, shotHeading;
         bool trackingPlayer;
@@ -94,6 +120,7 @@ namespace Level02.DeerRescue
         Action afterLines;
         Coroutine typing;
         bool isTyping;
+        bool miaSpeakingPage;
 
         void Awake()
         {
@@ -115,6 +142,11 @@ namespace Level02.DeerRescue
             {
                 Camera playerView = player.GetComponentInChildren<Camera>();
                 if (playerView) view = playerView;
+            }
+            if (ranger)
+            {
+                miaEncounterHome = ranger.position;
+                miaEncounterRotation = ranger.rotation;
             }
             if (testStartFromMiaEncounter) encounterStarted = true;
         }
@@ -147,7 +179,12 @@ namespace Level02.DeerRescue
             if (progress.Stage == RescueStage.WaitingForCrossing)
             {
                 marker.Hide();
-                if (!PreviousComplete) return;
+                if (!PreviousComplete)
+                {
+                    UpdateMiaWaiting();
+                    return;
+                }
+                ResumeMiaEncounter();
                 if (!encounterStarted && Distance(encounterPoint) <= encounterRadius) encounterStarted = true;
                 if (encounterStarted && !encounterArrived)
                 {
@@ -158,6 +195,8 @@ namespace Level02.DeerRescue
                 if (encounterArrived && Near(ranger) && PressE()) Intro();
                 return;
             }
+            if (progress.Stage == RescueStage.Complete)
+                UpdateMiaCelebration();
             UpdateMarker();
             if (!PressE()) return;
             switch (progress.Stage)
@@ -203,6 +242,7 @@ namespace Level02.DeerRescue
         }
         void Page(bool full)
         {
+            miaSpeakingPage = false;
             if (uiRoot == null) { canvas = MushroomUI.Canvas("DeerRescue_UI"); uiRoot = canvas.gameObject; uiRoot.SetActive(false); }
             if (!uiRoot.activeSelf) { player.SetUiMode(this, true); uiRoot.SetActive(true); }
             if (typing != null) StopCoroutine(typing); typing = null; isTyping = false;
@@ -238,6 +278,8 @@ namespace Level02.DeerRescue
         void Speak(string name, string[] text, Action finish)
         {
             Page(false); lines = text; lineIndex = 0; afterLines = finish;
+            miaSpeakingPage = string.Equals(name, rangerName, StringComparison.Ordinal);
+            if (miaSpeakingPage && miaDialogueGestures) EnsureMiaMotion();
             Label(name, -550, 116, 1000, 32, 22); speech = Label("", -550, 25, 1100, 116, 25);
             Button("Close", -390, -104, 300, 46, Close);
             Button next = Button("Next / Show all", 270, -104, 520, 46, Next);
@@ -299,6 +341,101 @@ namespace Level02.DeerRescue
                     Close
                 );
             });
+        }
+
+        // Il punto del cervo e' gia' nella scena. La direzione della postazione
+        // originale ci tiene sul lato da cui arrivano Mia e il giocatore.
+        Vector3 MiaRestGoal(Vector3 reference)
+        {
+            if (miaDeerRestPoint) return miaDeerRestPoint.position;
+            Vector3 away = Flat(reference - deerPoint.position);
+            if (away.sqrMagnitude < .01f && encounterPoint)
+                away = Flat(encounterPoint.position - deerPoint.position);
+            if (away.sqrMagnitude < .01f) away = Vector3.back;
+            return deerPoint.position + Quaternion.AngleAxis(miaDeerSideAngle, Vector3.up) * away.normalized * miaDeerDistance;
+        }
+
+        void UpdateMiaWaiting()
+        {
+            if (!ranger || !deerPoint || testStartFromMiaEncounter || encounterStarted) return;
+            if (!miaExpressiveAnimations || !miaWaitByDeer)
+            {
+                if (miaAtDeerBeforeQuest) RestoreMiaEncounterHome();
+                return;
+            }
+            EnsureMiaMotion();
+            if (!miaAtDeerBeforeQuest)
+            {
+                // Il primo posizionamento avviene a inizio livello, non durante un dialogo.
+                Vector3 reference = rangerStandPoint ? rangerStandPoint.position : miaEncounterHome;
+                Vector3 goal = MiaRestGoal(reference);
+                ranger.position = goal;
+                miaAtDeerBeforeQuest = true;
+            }
+            // Adatta i piedi al terreno, anche se il livello ha un leggero pendio.
+            ranger.position = OnGround(ranger.position, ranger.position.y);
+            // Si china verso l'animale e, periodicamente, guarda verso il sentiero.
+            Vector3 toward = Flat(deerPoint.position - ranger.position);
+            float call = MiaMotion.HelpCall(Time.time);
+            Vector3 trail = encounterPoint ? encounterPoint.position - ranger.position : -toward;
+            // Solo una piccola rotazione verso il sentiero: niente giravolte.
+            float yaw = Mathf.Clamp(Vector3.SignedAngle(toward, Flat(trail), Vector3.up), -65f, 65f);
+            Turn(ranger, Quaternion.AngleAxis(yaw * call, Vector3.up) * toward, 130f * Time.deltaTime);
+            miaAmbientFrame = Time.frameCount;
+            miaAmbientHappy = false;
+        }
+
+        void RestoreMiaEncounterHome()
+        {
+            miaMotion?.Rest();
+            ranger.SetPositionAndRotation(miaEncounterHome, miaEncounterRotation);
+            miaAtDeerBeforeQuest = false;
+        }
+
+        void ResumeMiaEncounter()
+        {
+            if (!miaAtDeerBeforeQuest || !ranger) return;
+            // Normalmente il giocatore e' ancora presso Noah: Mia riprende
+            // il punto precedente prima che il giocatore arrivi all'incontro.
+            // Se il giocatore e' gia' accanto al cervo, niente teletrasporto a vista:
+            // Mia lo incontra li', usando comunque l'Intro e l'escort originali.
+            if (Flat(player.transform.position - ranger.position).sqrMagnitude <= 18f * 18f)
+            {
+                miaAtDeerBeforeQuest = false;
+                encounterStarted = true;
+                miaMotion?.Rest();
+                return;
+            }
+            RestoreMiaEncounterHome();
+        }
+
+        void UpdateMiaCelebration()
+        {
+            if (!miaExpressiveAnimations || !ranger || !deerPoint) return;
+            EnsureMiaMotion();
+            if (!miaHappyGoalReady)
+            {
+                miaHappyGoal = MiaRestGoal(rangerStandPoint ? rangerStandPoint.position : ranger.position);
+                miaHappyGoalReady = true;
+            }
+            if (!miaHappyArrived)
+            {
+                // Non blocca il giocatore o la camera: Mia cammina da sola.
+                miaHappyArrived = WalkTo(ranger, miaHappyGoal, miaReturnSpeed * Time.deltaTime);
+                if (!miaHappyArrived) return;
+                miaMotion.Rest();
+                miaJoyFacing = Flat(player.transform.position - ranger.position);
+                if (miaJoyFacing.sqrMagnitude < .01f) miaJoyFacing = MiaForward;
+            }
+            // Prima ringrazia il giocatore, poi torna a guardare il cervo.
+            float duration = .85f + miaHappyHops * .78f;
+            float cycle = miaRepeatCelebration ? Mathf.Repeat(miaHappyTime, duration + 5.2f) : miaHappyTime;
+            bool celebrating = miaHappyHops > 0 && cycle < duration;
+            Vector3 focus = celebrating ? miaJoyFacing : deerPoint.position - ranger.position;
+            Turn(ranger, focus, 220f * Time.deltaTime);
+            miaAmbientFrame = Time.frameCount;
+            miaAmbientHappy = true;
+            miaHappyTime += Time.deltaTime;
         }
 
         void EnsureMiaMotion()
@@ -411,10 +548,26 @@ namespace Level02.DeerRescue
                 else Turn(player.transform, toMia, 460f * dt);
             }
 
-            if (framingMia || gathering || (encounterStarted && !encounterArrived))
+            // Una sola posa per fotogramma. Dialoghi e camminata hanno priorita'.
+            // MIA_DIALOGUE_GESTURES_V2
+            // Mantiene la gestualita anche nella domanda con le due risposte.
+            if (miaDialogueGestures && (miaSpeakingPage || framingMia) && IsOpen && !gathering && miaSpeed <= .1f)
+            {
+                miaMotion.DialogueGesture(isTyping, MiaForward, Time.unscaledDeltaTime,
+                    miaDialogueGestureIntensity);
+            }
+            else if (framingMia || gathering || (encounterStarted && !encounterArrived) ||
+                (miaSpeed > .01f && miaAmbientFrame != Time.frameCount))
             {
                 miaMotion.Animate(miaSpeed, framingMia, isTyping, MiaForward,
                     framingMia ? Time.unscaledDeltaTime : Time.deltaTime);
+            }
+            else if (!IsOpen && !gathering && miaAmbientFrame == Time.frameCount)
+            {
+                if (miaAmbientHappy)
+                    miaMotion.Happy(MiaForward, miaHappyTime, miaHappyHops, miaHopHeight, miaRepeatCelebration);
+                else
+                    miaMotion.Worried(MiaForward, Time.time);
             }
             if (gathering && escortShot != null) escortShot.Frame(shotBlend, shotHeading);
         }
@@ -626,6 +779,7 @@ namespace Level02.DeerRescue
         public void Close()
         {
             framingMia = false;
+            miaSpeakingPage = false;
             miaMotion?.Rest();
             if (typing != null) StopCoroutine(typing); typing = null; isTyping = false;
             if (IsOpen)

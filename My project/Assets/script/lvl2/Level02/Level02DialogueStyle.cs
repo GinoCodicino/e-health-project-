@@ -86,48 +86,75 @@ public sealed class Level02DialogueStyle : MonoBehaviour
         bool search = Time.unscaledTime >= nextSearch;
         if (search) nextSearch = Time.unscaledTime + .4f;
 
+        // E may create a dialogue canvas for the first time in Update.
+        // Discover it now, without waiting for the periodic search.
+        bool openingInput = Keyboard.current != null &&
+            Keyboard.current.eKey.wasPressedThisFrame;
+
         for (int i = 0; i < CanvasNames.Length; i++)
         {
-            if (roots[i] == null && search)
+            if (roots[i] == null && (search || openingInput))
             {
                 GameObject candidate = GameObject.Find(CanvasNames[i]);
                 if (candidate != null && candidate.scene == gameObject.scene)
                     roots[i] = candidate;
             }
-            if (roots[i] == null || !roots[i].activeInHierarchy)
-            { states[i] = null; continue; }
 
-            RectTransform page = CurrentDialoguePage(roots[i].transform);
-            if (page == null) { states[i] = null; continue; }
-
-            PageState state = states[i];
-            bool alreadyOpen = state != null && state.page == page;
-            if (!alreadyOpen)
-            {
-                state = ReadPage(page);
-                states[i] = state;
-            }
+            PageState previous = states[i];
+            PageState state = RefreshPage(i);
             if (state == null) continue;
+            bool alreadyOpen = previous == state;
 
-            RectTransform canvasRect = page.parent as RectTransform;
-            float available = canvasRect != null ? canvasRect.rect.width : 1280f;
-            if (available < 10f) continue;
-            float width = Mathf.Min(1100f, available - 36f);
-            if (!Mathf.Approximately(width, state.width)) Layout(state, width);
-            UpdateSpeaker(state);
-            UpdateHint(state, roots[i]);
             // E that opened this page must not immediately skip it.
             if (alreadyOpen && skip != null && skip.isActiveAndEnabled &&
-                skip.TrySkip(roots[i], page))
+                skip.TrySkip(roots[i], state.page))
             {
-                // The skip may intentionally stop at a final mission offer.
-                // Its new page will be laid out next frame.
-                states[i] = null;
+                // Skipping can replace the page synchronously. Apply the
+                // common style before rendering, without processing E again.
+                state = RefreshPage(i);
+                if (state != null) state.wasComplete = IsComplete(state.speech);
                 return;
             }
-            HandleKeys(state);
-            state.wasComplete = IsComplete(state.speech);
+
+            if (HandleKeys(state))
+            {
+                // Next and numbered choices can destroy the current page
+                // and create a new unstyled one in this very LateUpdate.
+                // Refresh the new page immediately (also refreshes speaker
+                // when Next changes only the text). Never replay the input.
+                state = RefreshPage(i);
+            }
+            if (state != null) state.wasComplete = IsComplete(state.speech);
         }
+    }
+
+    private PageState RefreshPage(int i)
+    {
+        GameObject root = roots[i];
+        if (root == null || !root.activeInHierarchy)
+        { states[i] = null; return null; }
+
+        RectTransform page = CurrentDialoguePage(root.transform);
+        if (page == null) { states[i] = null; return null; }
+
+        PageState state = states[i];
+        if (state == null || state.page != page)
+        {
+            state = ReadPage(page);
+            states[i] = state;
+        }
+        if (state == null) return null;
+
+        RectTransform canvasRect = page.parent as RectTransform;
+        float available = canvasRect != null ? canvasRect.rect.width : 1280f;
+        // A newly created canvas may not yet have its final rect this frame.
+        // Still style the page now; normal layout corrects the width next frame.
+        if (available < 10f) available = 1280f;
+        float width = Mathf.Min(1100f, available - 36f);
+        if (!Mathf.Approximately(width, state.width)) Layout(state, width);
+        UpdateSpeaker(state);
+        UpdateHint(state, root);
+        return state;
     }
 
     private static RectTransform CurrentDialoguePage(Transform root)
@@ -220,7 +247,7 @@ public sealed class Level02DialogueStyle : MonoBehaviour
         SetRect(state.speaker.rectTransform, 30f, 10f, width - 60f, 28f);
         state.speaker.fontSize = 22f;
         state.speaker.fontStyle = FontStyles.Bold;
-        state.speaker.color = npcColor;
+        if (state.lastSpeech == null) state.speaker.color = npcColor;
         state.speaker.alignment = TextAlignmentOptions.MidlineLeft;
 
         SetRect(state.speech.rectTransform, 30f, 40f, width - 60f, 106f);
@@ -339,26 +366,30 @@ public sealed class Level02DialogueStyle : MonoBehaviour
     }
 
     // Keys 1, 2, 3... pick an answer; Space presses Next.
-    private void HandleKeys(PageState state)
+    private bool HandleKeys(PageState state)
     {
         Keyboard keyboard = Keyboard.current;
-        if (keyboard == null) return;
+        if (keyboard == null) return false;
         if (state.choices)
         {
-            if (!numberKeysForChoices) return;
+            if (!numberKeysForChoices) return false;
             for (int i = 0; i < state.buttons.Count && i < DigitKeys.Length; i++)
             {
                 if (!keyboard[DigitKeys[i]].wasPressedThisFrame && !keyboard[NumpadKeys[i]].wasPressedThisFrame) continue;
                 Press(state.buttons[i]);
-                return;
+                return true;
             }
-            return;
+            return false;
         }
-        if (!spaceForNext || state.next == null || !keyboard.spaceKey.wasPressedThisFrame) return;
-        // The quest scripts already use Space in their Update to finish the typing effect.
-        // So: advance only if the line was already complete in the previous frame,
-        // or if nobody finished it this frame. One press never does both things.
-        if (state.wasComplete || !IsComplete(state.speech)) Press(state.next);
+        if (!spaceForNext || state.next == null || !keyboard.spaceKey.wasPressedThisFrame) return false;
+        // Preserve the original two-step Space behavior: reveal first,
+        // advance only if allowed by the existing completion check.
+        if (state.wasComplete || !IsComplete(state.speech))
+        {
+            Press(state.next);
+            return true;
+        }
+        return false;
     }
 
     private static void Press(Button button)

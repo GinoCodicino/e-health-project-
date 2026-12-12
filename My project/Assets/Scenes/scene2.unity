@@ -7457,7 +7457,7 @@ Light:
   m_Enabled: 1
   serializedVersion: 13
   m_Type: 1
-  m_Color: {r: 0.9411765, g: 0.7956967, b: 0.43921572, a: 1}
+  m_Color: {r: 0.93207544, g: 0.76381, b: 0.34996784, a: 1}
   m_Intensity: 1
   m_Range: 10
   m_SpotAngle: 30
@@ -363752,8 +363752,8 @@ Transform:
   m_GameObject: {fileID: 824907950}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.65, z: 0}
-  m_LocalScale: {x: 2, y: 0.65, z: 0.12}
+  m_LocalPosition: {x: 0, y: 1.635, z: 0}
+  m_LocalScale: {x: 2.2886102, y: 0.73008, z: 0.12}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1190541156}
@@ -519498,7 +519498,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1158174331}
   m_LocalRotation: {x: -0, y: 0.0090388395, z: -0, w: -0.9999592}
-  m_LocalPosition: {x: 0, y: 0, z: -0.080500446}
+  m_LocalPosition: {x: 0, y: 0, z: -0.083}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -519506,7 +519506,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: -361.036, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.00594593, y: 1.6500005}
+  m_AnchoredPosition: {x: -0.128, y: 1.6500005}
   m_SizeDelta: {x: 1.9, y: 0.6}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1158174333
@@ -519595,7 +519595,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: 0, z: -0.3015868, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   _SortingLayer: 0

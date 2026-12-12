@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: be47e08aad62f4164bb18e165a89c6da, type: 3}
   m_Name: LevelTransitionSettings
   m_EditorClassIdentifier: Assembly-CSharp::LevelTransitionSettings
-  requireAllQuests: 1
+  requireAllQuests: 0
   level1: 1
   level2: 1
   level3Ending: 1

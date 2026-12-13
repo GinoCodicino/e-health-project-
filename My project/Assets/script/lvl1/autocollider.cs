@@ -1,5 +1,4 @@
 using UnityEngine;
-
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
@@ -7,92 +6,56 @@ using UnityEditor;
 [DisallowMultipleComponent]
 public class AutoBoxCollider : MonoBehaviour
 {
+    void Reset() { FitBoxCollider(); }
+
     [ContextMenu("Fit Box Collider to meshes")]
     public void FitBoxCollider()
     {
-        MeshFilter[] meshFilters =
-            GetComponentsInChildren<MeshFilter>(true);
+        bool has = false;
+        Bounds total = new Bounds();
 
-        Bounds totalBounds = new Bounds();
-        bool hasBounds = false;
+        foreach (var mf in GetComponentsInChildren<MeshFilter>(true))
+            if (mf.sharedMesh != null)
+                Accumulate(mf.sharedMesh.bounds, mf.transform, ref total, ref has);
 
-        foreach (MeshFilter meshFilter in meshFilters)
+        foreach (var sm in GetComponentsInChildren<SkinnedMeshRenderer>(true))
+            if (sm.sharedMesh != null)
+                Accumulate(sm.sharedMesh.bounds, sm.transform, ref total, ref has);
+
+        if (!has)
         {
-            if (meshFilter.sharedMesh == null)
-                continue;
-
-            Bounds meshBounds = meshFilter.sharedMesh.bounds;
-
-            Matrix4x4 toLocal =
-                transform.worldToLocalMatrix *
-                meshFilter.transform.localToWorldMatrix;
-
-            // Trasforma gli otto angoli dell'ingombro della mesh.
-            for (int x = -1; x <= 1; x += 2)
-            {
-                for (int y = -1; y <= 1; y += 2)
-                {
-                    for (int z = -1; z <= 1; z += 2)
-                    {
-                        Vector3 corner = meshBounds.center +
-                            Vector3.Scale(
-                                meshBounds.extents,
-                                new Vector3(x, y, z)
-                            );
-
-                        Vector3 localCorner =
-                            toLocal.MultiplyPoint3x4(corner);
-
-                        if (!hasBounds)
-                        {
-                            totalBounds =
-                                new Bounds(localCorner, Vector3.zero);
-
-                            hasBounds = true;
-                        }
-                        else
-                        {
-                            totalBounds.Encapsulate(localCorner);
-                        }
-                    }
-                }
-            }
-        }
-
-        if (!hasBounds)
-        {
-            Debug.LogWarning(
-                "No mesh found in the prefab.", this
-            );
+            Debug.LogWarning("Nessuna mesh trovata.", this);
             return;
         }
 
-        BoxCollider box = GetComponent<BoxCollider>();
+        var box = GetComponent<BoxCollider>();
+        if (box == null) box = gameObject.AddComponent<BoxCollider>();
+
+        box.center = total.center;
+        box.size = total.size;
 
 #if UNITY_EDITOR
         if (!Application.isPlaying)
-        {
-            if (box == null)
-                box = Undo.AddComponent<BoxCollider>(gameObject);
-
-            Undo.RecordObject(box, "Adatta Box Collider");
-        }
-        else
-#endif
-        {
-            if (box == null)
-                box = gameObject.AddComponent<BoxCollider>();
-        }
-
-        box.center = totalBounds.center;
-        box.size = totalBounds.size;
-
-#if UNITY_EDITOR
-        if (!Application.isPlaying)
-        {
-            PrefabUtility.RecordPrefabInstancePropertyModifications(box);
             EditorUtility.SetDirty(box);
-        }
 #endif
+    }
+
+    void Accumulate(Bounds b, Transform t, ref Bounds total, ref bool has)
+    {
+        // Matrice da t allo spazio locale di questo oggetto (senza passare dal mondo)
+        Matrix4x4 m = transform.worldToLocalMatrix * t.localToWorldMatrix;
+
+        for (int i = 0; i < 8; i++)
+        {
+            Vector3 sign = new Vector3(
+                (i & 1) == 0 ? -1 : 1,
+                (i & 2) == 0 ? -1 : 1,
+                (i & 4) == 0 ? -1 : 1);
+
+            Vector3 p = m.MultiplyPoint3x4(b.center + Vector3.Scale(b.extents, sign));
+
+            if (!has) { total = new Bounds(p, Vector3.zero); has = true; }
+            else total.Encapsulate(p);
+        }
     }
 }

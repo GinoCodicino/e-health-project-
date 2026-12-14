@@ -15,4 +15,4 @@ MonoBehaviour:
   requireAllQuests: 1
   level1: 1
   level2: 1
-  level3Ending: 0
+  level3Ending: 1

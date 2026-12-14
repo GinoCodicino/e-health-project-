@@ -101,7 +101,9 @@ public class playercontroller : MonoBehaviour
         }
 
         // Only scene2: all other levels keep their existing controls.
-        if (!soloBlocco && gameObject.scene.name == "scene2")
+        if (!soloBlocco && 
+            (gameObject.scene.name == "scene2" ||
+            gameObject.scene.name == "Scene_lvl1"))
         {
             level02Swimming = GetComponent<Level02PlayerSwimming>();
             if (!level02Swimming) level02Swimming = gameObject.AddComponent<Level02PlayerSwimming>();

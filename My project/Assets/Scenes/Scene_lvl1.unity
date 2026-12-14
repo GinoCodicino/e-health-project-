@@ -135440,6 +135440,35 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInteractor
   range: 2.5
   fontSize: 28
+--- !u!114 &946835982
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 946835960}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4046792b75174d4f85a369fa8015d33, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Level02.DeerRescue.Level02PlayerSwimming
+  enableSwimming: 1
+  riverTerrain: {fileID: 398504241}
+  riverWaterRoot: {fileID: 1581109283}
+  minimumDepth: 0.55
+  swimSpeed: 2.2
+  headAboveWater: 0.24
+  verticalSpeed: 4
+  bobAmplitude: 0.035
+  maximumBankRise: 0.8
+  modelYaw: 0
+  useSwimCamera: 1
+  cameraDistance: 3.2
+  cameraHeight: 1.25
+  cameraSideOffset: 0.45
+  cameraTransitionSpeed: 7
+  cameraCollisionRadius: 0.18
+  playerCamera: {fileID: 0}
 --- !u!1001 &947788422
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -223936,6 +223965,11 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2.4409242, y: 0.5308908, z: 1.0238752}
   m_Center: {x: -0.00002169609, y: 0.25961214, z: -0.000017344952}
+--- !u!4 &1581109283 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7507540376479884646, guid: ef6100581f1565a4abd039e5408f2acf, type: 3}
+  m_PrefabInstance: {fileID: 585367988}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1581206925
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -329239,6 +329273,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 71717131789341169, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 946835981}
+    - targetCorrespondingSourceObject: {fileID: 71717131789341169, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 946835982}
     - targetCorrespondingSourceObject: {fileID: 168884111652265101, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1727607284}

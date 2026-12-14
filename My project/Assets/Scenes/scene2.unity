@@ -268378,6 +268378,7 @@ MonoBehaviour:
   lookAboveBeam: 0.4
   oppositeSide: 0
   customView: {fileID: 0}
+  hidePlayer: 1
 --- !u!1001 &606038193
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -537560,6 +537561,59 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 400000, guid: 9349785ca3dfe47e08150982c8c015df, type: 3}
   m_PrefabInstance: {fileID: 1195404714}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1195498954
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1195498955}
+  - component: {fileID: 1195498956}
+  m_Layer: 0
+  m_Name: Peter_House_SolidCollider
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1195498955
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1195498954}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2049987187}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &1195498956
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1195498954}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 4.1007004, y: 5.4100003, z: 4.944002}
+  m_Center: {x: 0.000007867813, y: 2.6550002, z: 0.0000038146973}
 --- !u!1 &1195584709
 GameObject:
   m_ObjectHideFlags: 0
@@ -922872,7 +922926,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 7206587920184808482, guid: b740405aebf521f38d92aef159655a1f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1195498955}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b740405aebf521f38d92aef159655a1f, type: 3}
 --- !u!4 &2049987187 stripped

@@ -365609,6 +365609,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 826892273}
+  - component: {fileID: 826892274}
   m_Layer: 0
   m_Name: FishingBench_MOVE_WITH_POINT
   m_TagString: Untagged
@@ -365635,6 +365636,49 @@ Transform:
   - {fileID: 859143796}
   m_Father: {fileID: 577586234}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &826892274
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 826892272}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f390339cb62684b638f8ac996baaa1da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerBenchSeat
+  seatPoint: {fileID: 0}
+  player: {fileID: 0}
+  interactionDistance: 1.8
+  mustLookAtBench: 1
+  frontOnly: 1
+  transitionSeconds: 0.55
+  spineAboveSeat: 0.23
+  bodyForwardOffset: 0.1
+  feetForwardOffset: 0.6
+  feetHalfSpread: 0.19
+  handsForwardOffset: 0.38
+  handsAboveSeat: 0.3
+  handsHalfSpread: 0.2
+  bodyLean: 8
+  idleHeadMotion: 2
+  showSeatedPlayer: 1
+  cameraDistance: 2.8
+  cameraSide: 1.45
+  cameraHeight: 1.3
+  showPrompt: 1
+  allowCameraOrbit: 1
+  orbitRequiresRightMouse: 0
+  orbitSensitivity: 0.18
+  minimumOrbitElevation: 5
+  maximumOrbitElevation: 70
+  spine: {fileID: 0}
+  head: {fileID: 0}
+  handLeft: {fileID: 0}
+  handRight: {fileID: 0}
+  footLeft: {fileID: 0}
+  footRight: {fileID: 0}
 --- !u!1 &827292049
 GameObject:
   m_ObjectHideFlags: 0

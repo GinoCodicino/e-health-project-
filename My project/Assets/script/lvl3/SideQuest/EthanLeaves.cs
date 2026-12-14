@@ -40,6 +40,15 @@ public class EthanLeaves : MonoBehaviour
     /// <summary>Only called by Level3Progress when the level starts over.</summary>
     public static void ResetGone() => Gone = false;
 
+    /// <summary>Debug skip: Ethan and his helicopter are gone at once, without the take-off.</summary>
+    public void LeaveNow()
+    {
+        StopAllCoroutines();
+        Gone = true;
+        if (helicopter != null) helicopter.gameObject.SetActive(false);
+        gameObject.SetActive(false);
+    }
+
     private void Awake()
     {
         npc = GetComponent<Npc>();

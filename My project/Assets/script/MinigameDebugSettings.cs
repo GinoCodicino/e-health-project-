@@ -13,6 +13,11 @@ public sealed class MinigameDebugSettings : ScriptableObject
     public bool level1 = true;
     public bool level2 = true;
     public bool level3Climb = false;
+    [Tooltip("L also completes the current level 3 side quest step (Leo's pages, Ethan, summit litter).")]
+    public bool level3SideQuests = true;
+
+    /// <summary>Level number to pass to TryConsume for the level 3 side quests.</summary>
+    public const int Level3SideQuests = 4;
 
     private static MinigameDebugSettings settings;
     private static bool loaded;
@@ -37,7 +42,8 @@ public sealed class MinigameDebugSettings : ScriptableObject
         if (settings == null || !settings.enableSkip) return false;
         return level == 1 ? settings.level1 :
                level == 2 ? settings.level2 :
-               level == 3 && settings.level3Climb;
+               level == 3 ? settings.level3Climb :
+               level == Level3SideQuests && settings.level3SideQuests;
 #else
         return false;
 #endif

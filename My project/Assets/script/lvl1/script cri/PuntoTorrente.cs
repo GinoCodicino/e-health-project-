@@ -47,9 +47,9 @@ public class PuntoTorrente : MonoBehaviour
 
         GUIStyle style = new GUIStyle(GUI.skin.label);
         style.alignment = TextAnchor.MiddleCenter;
-        style.fontSize = 22;
+        style.fontSize = 28;
         style.normal.textColor = Color.white;
-        GUI.Label(new Rect(0, Screen.height * 0.75f, Screen.width, 40),
+        GUI.Label(new Rect(0, Screen.height * 0.75f, Screen.width, 52),
                   "[" + interactKey + "] " + testo, style);
     }
 }

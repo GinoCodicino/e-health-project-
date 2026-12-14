@@ -230,9 +230,9 @@ public class VitellinoRaccoglibile : MonoBehaviour
             float dist = DistanzaOrizzontale(transform.position, player.position);
             if (dist <= distanzaInterazione)
             {
-                GUIStyle s = new GUIStyle(GUI.skin.label) { fontSize = 22, alignment = TextAnchor.MiddleCenter };
+                GUIStyle s = new GUIStyle(GUI.skin.label) { fontSize = 28, alignment = TextAnchor.MiddleCenter };
                 s.normal.textColor = Color.white;
-                GUI.Label(new Rect(0, Screen.height * 0.75f, Screen.width, 40),
+                GUI.Label(new Rect(0, Screen.height * 0.75f, Screen.width, 52),
                           "[" + tastoChiama + "] Call the calf", s);
             }
         }
@@ -240,15 +240,15 @@ public class VitellinoRaccoglibile : MonoBehaviour
         {
             if (vicinoAlMalgaro)
             {
-                GUIStyle s = new GUIStyle(GUI.skin.label) { fontSize = 22, alignment = TextAnchor.MiddleCenter };
+                GUIStyle s = new GUIStyle(GUI.skin.label) { fontSize = 28, alignment = TextAnchor.MiddleCenter };
                 s.normal.textColor = new Color(1f, 0.9f, 0.4f);
-                GUI.Label(new Rect(0, Screen.height * 0.70f, Screen.width, 40),
+                GUI.Label(new Rect(0, Screen.height * 0.70f, Screen.width, 52),
                           "[" + tastoConsegna + "] Return the calf to the herdsman", s);
             }
 
-            GUIStyle o = new GUIStyle(GUI.skin.label) { fontSize = 18 };
+            GUIStyle o = new GUIStyle(GUI.skin.label) { fontSize = 24, alignment = TextAnchor.MiddleCenter, wordWrap = true };
             o.normal.textColor = new Color(0.5f, 1f, 0.5f);
-            GUI.Label(new Rect(20, 50, 700, 30), "The calf is following you! Bring it back to the herdsman.", o);
+            GUI.Label(new Rect(12f, Screen.height * 0.83f, Mathf.Max(1f, Screen.width - 24f), 64f), "The calf is following you! Bring it back to the herdsman.", o);
         }
     }
 }

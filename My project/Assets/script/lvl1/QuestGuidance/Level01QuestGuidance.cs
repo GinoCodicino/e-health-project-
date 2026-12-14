@@ -213,7 +213,7 @@ public sealed class Level01QuestGuidance : MonoBehaviour
 
         if (box == null)
             box = new GUIStyle(GUI.skin.box) {
-                alignment = TextAnchor.MiddleCenter, wordWrap = true, fontSize = 14
+                alignment = TextAnchor.MiddleCenter, wordWrap = true, fontSize = 18
             };
 
         float sw = Screen.width, sh = Screen.height;
@@ -222,8 +222,8 @@ public sealed class Level01QuestGuidance : MonoBehaviour
         // Optional compact list (not a second objective panel).
         if (showObjectivePanel)
         {
-            float panelWidth = Mathf.Min(270f, sw - 20f);
-            float panelHeight = 26f + 22f * active;
+            float panelWidth = Mathf.Min(340f, Mathf.Max(1f, sw - 20f));
+            float panelHeight = 32f + 28f * active;
             Rect panel = new Rect((sw - panelWidth) * .5f, 20f, panelWidth, panelHeight);
             string list = "ACTIVE MARKERS";
             foreach (Guide g in guides)
@@ -243,8 +243,8 @@ public sealed class Level01QuestGuidance : MonoBehaviour
 
             Vector3 screen = cam.WorldToScreenPoint(g.destination.position + Vector3.up * labelHeight);
             bool behind = screen.z <= 0f;
-            float w = Mathf.Min(behind ? 292f : 236f, sw - 20f);
-            float h = 40f;
+            float w = Mathf.Min(behind ? 380f : 310f, Mathf.Max(1f, sw - 20f));
+            float h = 52f;
             float x = Mathf.Clamp(behind ? (sw - w) * .5f : screen.x - w * .5f,
                                   10f, sw - w - 10f);
             float maxY = Mathf.Max(minY, sh - 120f - h);

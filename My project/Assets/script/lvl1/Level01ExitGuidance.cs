@@ -108,13 +108,13 @@ public sealed class Level01ExitGuidance : MonoBehaviour
         Vector3 screen = cam.WorldToScreenPoint(destination.position + Vector3.up * labelHeight);
         bool behind = screen.z <= 0f;
         float sw = Screen.width, sh = Screen.height;
-        float w = Mathf.Min(behind ? 292f : 236f, Mathf.Max(1f, sw - 20f));
-        const float h = 40f;
+        float w = Mathf.Min(behind ? 380f : 310f, Mathf.Max(1f, sw - 20f));
+        const float h = 52f;
         float x = Mathf.Clamp(behind ? (sw - w) * .5f : screen.x - w * .5f, 10f, Mathf.Max(10f, sw - w - 10f));
         float y = Mathf.Clamp(behind ? 90f : sh - screen.y - h * .5f, 90f, Mathf.Max(90f, sh - 120f - h));
         string prefix = behind ? "Turn around - " : screen.x < 0f ? "< " : screen.x > sw ? "> " : "";
         if (labelStyle == null)
-            labelStyle = new GUIStyle(GUI.skin.box) { alignment = TextAnchor.MiddleCenter, wordWrap = true, fontSize = 14 };
+            labelStyle = new GUIStyle(GUI.skin.box) { alignment = TextAnchor.MiddleCenter, wordWrap = true, fontSize = 18 };
         GUI.Box(new Rect(x, y, w, h), prefix + markerText + " - " + metres + " m", labelStyle);
     }
 

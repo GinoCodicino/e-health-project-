@@ -40,12 +40,14 @@ public class PassaggioLivello : MonoBehaviour
     {
         // List missing tasks only while inside the end zone, not throughout the map.
         if (caricamentoInCorso || colliderDentro.Count == 0 || string.IsNullOrEmpty(blockedExitReason)) return;
+        bool level01 = string.Equals(gameObject.scene.name, "Scene_lvl1", System.StringComparison.OrdinalIgnoreCase) ||
+                       string.Equals(gameObject.scene.name, "scene1", System.StringComparison.OrdinalIgnoreCase);
         if (blockedExitStyle == null)
             blockedExitStyle = new GUIStyle(GUI.skin.box)
             {
-                alignment = TextAnchor.MiddleCenter, wordWrap = true, fontSize = 14
+                alignment = TextAnchor.MiddleCenter, wordWrap = true, fontSize = level01 ? 18 : 14
             };
-        float width = Mathf.Min(460f, Screen.width - 24f);
+        float width = Mathf.Min(level01 ? 560f : 460f, Screen.width - 24f);
         float height = blockedExitStyle.CalcHeight(new GUIContent(blockedExitReason), width) + 10f;
         GUI.Box(new Rect((Screen.width - width) * .5f,
             Mathf.Max(12f, Screen.height * .68f - height * .5f), width, height),

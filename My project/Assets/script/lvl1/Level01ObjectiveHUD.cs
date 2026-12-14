@@ -10,8 +10,8 @@ using UnityEngine.UI;
 public sealed class Level01ObjectiveHUD : MonoBehaviour
 {
     private const float Margin = 20f;
-    private const float BoxWidth = 420f;
-    private const float BoxHeight = 58f;
+    private const float BoxWidth = 510f;
+    private const float BoxHeight = 72f;
     private const float Gap = 8f;
 
     private sealed class Entry
@@ -27,7 +27,7 @@ public sealed class Level01ObjectiveHUD : MonoBehaviour
     private Font font;
     private Sprite boxSprite;
     private Color textColor = new Color(0.86f, 0.86f, 0.86f, 1f);
-    private int fontSize = 12;
+    private int fontSize = 18;
     private FontStyle fontStyle = FontStyle.Normal;
     private TextAnchor textAlignment = TextAnchor.UpperCenter;
     private RectOffset textPadding = new RectOffset(4, 4, 4, 4);
@@ -76,11 +76,11 @@ public sealed class Level01ObjectiveHUD : MonoBehaviour
 
         font = style.font != null ? style.font :
             (GUI.skin.font != null ? GUI.skin.font : font);
-        fontSize = style.fontSize > 0 ? style.fontSize : 12;
+        fontSize = 18; // Level 1: larger, readable objective text.
         fontStyle = style.fontStyle;
         textColor = style.normal.textColor;
-        textAlignment = style.alignment;
-        textPadding = style.padding;
+        textAlignment = TextAnchor.MiddleCenter;
+        textPadding = new RectOffset(Mathf.Max(8, style.padding.left), Mathf.Max(8, style.padding.right), Mathf.Max(6, style.padding.top), Mathf.Max(6, style.padding.bottom));
 
         Texture2D texture = style.normal.background;
         if (!texture) return;
@@ -127,7 +127,7 @@ public sealed class Level01ObjectiveHUD : MonoBehaviour
         panel.SetParent(transform, false);
         panel.anchorMin = panel.anchorMax = new Vector2(0f, 1f);
         panel.pivot = new Vector2(0f, 1f);
-        panel.sizeDelta = new Vector2(BoxWidth, BoxHeight);
+        panel.sizeDelta = new Vector2(Mathf.Min(BoxWidth, Mathf.Max(1f, Screen.width - Margin * 2f)), BoxHeight);
 
         Image background = panelObject.GetComponent<Image>();
         background.raycastTarget = false;

@@ -217,11 +217,11 @@ public class Anziana : MonoBehaviour
 
         if (!parlando && player.canMove && InRange())
         {
-            GUIStyle s = new GUIStyle(GUI.skin.label) { fontSize = 22, alignment = TextAnchor.MiddleCenter };
+            GUIStyle s = new GUIStyle(GUI.skin.label) { fontSize = 28, alignment = TextAnchor.MiddleCenter };
             s.normal.textColor = Color.white;
             bool daConsegnare = punto != null && punto.completato && !AcquaConsegnata;
             string azione = daConsegnare ? "Give water to " : "Talk to ";
-            GUI.Label(new Rect(0, Screen.height * 0.75f, Screen.width, 40),
+            GUI.Label(new Rect(0, Screen.height * 0.75f, Screen.width, 52),
                       "[" + interactKey + "] " + azione + nome, s);
         }
 

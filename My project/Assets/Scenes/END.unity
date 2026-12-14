@@ -278,15 +278,32 @@ MonoBehaviour:
   fillScreen: 1
   slowZoom: 1
   maxZoom: 1.15
-  letterbox: 1
+  letterbox: 0
   letterboxHeight: 0.11
   photoTint: {r: 1, g: 0.93, b: 0.8, a: 1}
   vignette: 0.55
   filmFlicker: 1
-  music: {fileID: 0}
+  music: {fileID: 8300000, guid: 255d0b3de3584485f9dd59171118d7bd, type: 3}
   musicVolume: 0.7
   nextSceneName: 
   allowSkip: 1
+  showCredits: 1
+  creditsHeading: Created by
+  creditsText: 'Artuffo Martina
+
+
+    Bettinelli Beatrice
+
+
+    Bertoli Luca
+
+
+    Di Bella Crisitiana
+
+
+    Tebboune Amel'
+  creditsDuration: 22
+  creditsFontSize: 52
 --- !u!4 &1702885877
 Transform:
   m_ObjectHideFlags: 0

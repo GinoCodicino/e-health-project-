@@ -82,6 +82,16 @@ public class GrandpaMemories : MonoBehaviour
     [Tooltip("Space, Esc or the gamepad Start button skip the sequence.")]
     [SerializeField] private bool allowSkip = true;
 
+    [Header("Final Credits (END only)")]
+    [Tooltip("Show scrolling credits before the final title in the END scene.")]
+    [SerializeField] private bool showCredits = true;
+    [SerializeField] private string creditsHeading = "Created by";
+    [Tooltip("Enter one name per line, or add roles and other acknowledgements. An empty field disables the credits.")]
+    [SerializeField, TextArea(5, 14)] private string creditsText = "";
+    [Tooltip("Minimum seconds for the credits to scroll across the screen. Long lists may take longer for readability.")]
+    [SerializeField, Min(1f)] private float creditsDuration = 22f;
+    [SerializeField, Min(16f)] private float creditsFontSize = 52f;
+
     // Due "strati" di foto che si alternano, per fare la dissolvenza incrociata.
     private class Layer
     {
@@ -229,7 +239,10 @@ public class GrandpaMemories : MonoBehaviour
     {
         isEnding = true;
 
-        bool hasEndText = !fast && !string.IsNullOrWhiteSpace(endText);
+        // END is the terminal slideshow. Do not change any intermediate memory scene.
+        bool finalScene = gameObject.scene.name == "END" && string.IsNullOrWhiteSpace(nextSceneName);
+        bool hasEndText = finalScene || (!fast && !string.IsNullOrWhiteSpace(endText));
+        bool hasCredits = finalScene && showCredits && !string.IsNullOrWhiteSpace(creditsText);
         float startAlpha = blackScreen.color.a;
         float startVolume = audioSource != null ? audioSource.volume : 0f;
         float duration = fast ? 0.6f : fadeDuration * 1.5f;
@@ -243,11 +256,46 @@ public class GrandpaMemories : MonoBehaviour
                 SetVolume(startVolume * (1f - v));
         });
 
+        // Credits come first. The final title is shown only once, afterwards.
+        if (hasCredits)
+        {
+            if (audioSource != null)
+            {
+                if (!audioSource.isPlaying)
+                    audioSource.Play();
+                yield return Animate(fadeDuration, v => SetVolume(Mathf.Lerp(startVolume, musicVolume, v)));
+            }
+            yield return RollFinalCredits();
+        }
+
         if (hasEndText)
         {
-            endLabel.text = endText;
+            if (finalScene)
+            {
+                endLabel.text = string.IsNullOrWhiteSpace(endText) ? "The End" : endText;
+                endLabel.fontStyle = FontStyles.Normal;
+                endLabel.fontSizeMax = 100f;
+                endLabel.fontSize = 100f;
+                endLabel.characterSpacing = 3f;
+            }
+            else
+            {
+                endLabel.text = endText;
+            }
+
             yield return Animate(fadeDuration, v => SetAlpha(endLabel, v));
             yield return new WaitForSecondsRealtime(endTextDuration);
+
+            // END is terminal: leave the single final title visible.
+            if (finalScene)
+            {
+                float finalVolume = audioSource != null ? audioSource.volume : 0f;
+                yield return Animate(fadeDuration, v => SetVolume(finalVolume * (1f - v)));
+                if (audioSource != null)
+                    audioSource.Stop();
+                yield break;
+            }
+
             yield return Animate(fadeDuration, v =>
             {
                 SetAlpha(endLabel, 1f - v);
@@ -256,6 +304,48 @@ public class GrandpaMemories : MonoBehaviour
         }
 
         LoadNextScene();
+    }
+
+    private IEnumerator RollFinalCredits()
+    {
+        // Use the existing scaled Canvas, above the opaque black fade screen.
+        RectTransform canvasRoot = (RectTransform)endLabel.rectTransform.parent;
+        string body = creditsText.Trim();
+        string content = string.IsNullOrWhiteSpace(creditsHeading)
+            ? body
+            : "<size=70%><color=#C7AE83>" + creditsHeading.Trim() + "</color></size>\n\n" + body;
+
+        TextMeshProUGUI label = CreateText("Final Credits", canvasRoot, content, creditsFontSize);
+        label.enableAutoSizing = false;
+        label.fontStyle = FontStyles.Normal;
+        label.fontSize = creditsFontSize;
+        label.alignment = TextAlignmentOptions.Center;
+        label.lineSpacing = 18f;
+        label.characterSpacing = 1f;
+        label.outlineWidth = 0f;
+        label.overflowMode = TextOverflowModes.Overflow;
+
+        Canvas.ForceUpdateCanvases();
+        RectTransform rect = label.rectTransform;
+        rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
+        rect.pivot = new Vector2(0.5f, 0.5f);
+        float width = Mathf.Max(1f, canvasRoot.rect.width * 0.84f);
+        float height = Mathf.Max(creditsFontSize * 2f,
+            label.GetPreferredValues(content, width, Mathf.Infinity).y + creditsFontSize * 2f);
+        rect.sizeDelta = new Vector2(width, height);
+        float travel = (canvasRoot.rect.height + height) * 0.5f + 20f;
+        rect.anchoredPosition = new Vector2(0f, -travel);
+
+        // Roll at a readable pace and allow a fresh skip press during the roll.
+        float seconds = Mathf.Max(1f, creditsDuration, travel * 2f / 110f);
+        for (float t = 0f; t < seconds; t += Time.unscaledDeltaTime)
+        {
+            if (allowSkip && SkipPressed()) break;
+            rect.anchoredPosition = new Vector2(0f, Mathf.Lerp(-travel, travel, t / seconds));
+            yield return null;
+        }
+        label.gameObject.SetActive(false);
+        Destroy(label.gameObject);
     }
 
     private void PrepareLayer(Layer layer, Sprite sprite, float visibleDuration, bool zoomIn)

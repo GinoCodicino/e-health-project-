@@ -519465,6 +519465,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 71717131789341169, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
       insertIndex: 8
       addedObject: {fileID: 1773431038}
+    - targetCorrespondingSourceObject: {fileID: 71717131789341169, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1773431048}
   m_SourcePrefab: {fileID: 100100000, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
 --- !u!114 &1156815163 stripped
 MonoBehaviour:
@@ -688512,6 +688515,20 @@ MonoBehaviour:
   deerView: {fileID: 2091387425}
   dialogueDistance: 1.9
   miaModelYaw: 0
+  miaUseBridgeRoute: 1
+  miaBridgeBankNoah: {fileID: 0}
+  miaBridgeBankDeer: {fileID: 0}
+  miaBridgeLaneTolerance: 0.35
+  miaBridgeDialogueWidth: 2
+  miaCanSwim: 1
+  miaWaterTerrain: {fileID: 0}
+  miaWaterRoot: {fileID: 0}
+  miaSwimMinDepth: 0.45
+  miaSwimSpeed: 1.65
+  miaSwimHeadAboveWater: 0.24
+  miaSwimVerticalSpeed: 3.5
+  miaSwimBob: 0.035
+  miaSwimming: 0
   escortWaypoints: []
   followDistance: 2.1
   wideShotSeconds: 2
@@ -797527,6 +797544,35 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 843610146619607883, guid: c21da601573ce4387a9f7a80fda4a43e, type: 3}
   m_PrefabInstance: {fileID: 1156815162}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1773431048
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1773431030}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4046792b75174d4f85a369fa8015d33, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Level02.DeerRescue.Level02PlayerSwimming
+  enableSwimming: 1
+  riverTerrain: {fileID: 0}
+  riverWaterRoot: {fileID: 0}
+  minimumDepth: 0.55
+  swimSpeed: 2.2
+  headAboveWater: 0.24
+  verticalSpeed: 4
+  bobAmplitude: 0.035
+  maximumBankRise: 0.8
+  modelYaw: 0
+  useSwimCamera: 1
+  cameraDistance: 3.2
+  cameraHeight: 1.25
+  cameraSideOffset: 0.45
+  cameraTransitionSpeed: 7
+  cameraCollisionRadius: 0.18
+  playerCamera: {fileID: 0}
 --- !u!1001 &1773673609
 PrefabInstance:
   m_ObjectHideFlags: 0

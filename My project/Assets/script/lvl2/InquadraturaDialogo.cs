@@ -14,6 +14,8 @@ public sealed class InquadraturaDialogo : MonoBehaviour
 
 
     public bool Attiva => corrente == this;
+    // LEVEL02_SWIM_CAMERA_PRIORITY
+    public static bool HasActiveFraming => corrente != null;
 
     public void Apri(playercontroller giocatore)
     {
@@ -29,6 +31,7 @@ public sealed class InquadraturaDialogo : MonoBehaviour
 
         if (!cam) return;
         if (corrente) corrente.Chiudi();
+        giocatore.SuspendSwimmingView();
 
         occhio = cam.transform;
         posizioneLocale = occhio.localPosition;

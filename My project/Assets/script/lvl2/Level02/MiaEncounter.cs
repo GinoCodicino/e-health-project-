@@ -161,7 +161,7 @@ namespace Level02.DeerRescue
             return null;
         }
 
-        public MiaMotion(Transform actor, Vector3 forward)
+        public MiaMotion(Transform actor, Vector3 forward, bool protectActorRoot = false)
         {
             this.actor = actor;
             var bones = new Dictionary<string, Transform>();
@@ -188,6 +188,9 @@ namespace Level02.DeerRescue
             // visiva quando possibile, lasciando al controller lo spostamento lungo il sentiero.
             if (!chest)
                 chest = visualRoot ? visualRoot : actor;
+            // A player root owns the CharacterController and the camera.
+            // Never rotate it while applying procedural swimming poses.
+            if (protectActorRoot && chest == actor) chest = null;
             torso = new Joint(chest);
             Transform headBone = Find(bones, human, HumanBodyBones.Head, "head", "testa", "neck");
             head = new Joint(headBone != chest ? headBone : null);
@@ -413,6 +416,71 @@ namespace Level02.DeerRescue
                 question, weight);
             DialogueHand(rightArm, right, forward, blend, rightEmphasis * energy,
                 pulseOther * rightEmphasis * energy, question, weight);
+        }
+
+        // MIA_SWIM_POSE_V1
+        float swimClock;
+
+        // Measure the head relative to the actor's pivot. The low-poly rig has
+        // separated head, hands and feet; a generic humanoid clip would not fit.
+        public float SwimHeadOffset
+        {
+            get
+            {
+                if (head.bone && actor)
+                    return Mathf.Clamp(head.bone.position.y - actor.position.y, .35f, 4f);
+                return Mathf.Clamp(height * .85f, .45f, 2.5f);
+            }
+        }
+
+        void SwimHand(Joint hand, Vector3 right, Vector3 forward, float spread,
+            float reach, float recover, float waterY)
+        {
+            if (!hand.bone) return;
+            Vector3 center = torso.bone ? torso.bone.position : actor.position;
+            float lateral = Vector3.Dot(hand.bone.position - center, right);
+            float side = lateral < 0f ? -1f : 1f;
+            float span = Mathf.Max(Mathf.Abs(lateral), .25f * height);
+            // Breaststroke: gather the hands in front, sweep outward and back,
+            // bring them together again. Move the terminal hand bones as well
+            // as rotating them (otherwise detached hands merely spin in place).
+            Vector3 target = center + right * (side * span * Mathf.Lerp(.25f, 1.10f, spread))
+                + forward * height * Mathf.Lerp(-.18f, .65f, reach);
+            target.y = waterY + height * Mathf.Lerp(-.10f, .07f, recover);
+            Vector3 offset = Vector3.ClampMagnitude(target - hand.bone.position, Mathf.Max(.75f, height * 1.15f));
+            hand.Pose(Turn(right, forward, -25f + 36f * spread, side * (12f + 30f * spread),
+                -side * 18f * reach), offset);
+        }
+
+        public void Swim(Vector3 forward, float dt, float speed, float waterY)
+        {
+            gait = run = speechWeight = 0f;
+            if (forward.sqrMagnitude < .001f) forward = Vector3.forward;
+            forward.Normalize();
+            Vector3 right = Vector3.Cross(Vector3.up, forward).normalized;
+            swimClock = Mathf.Repeat(swimClock + dt * Mathf.Lerp(.50f, .90f, Mathf.Clamp01(speed / 1.7f)), 1f);
+            float t = swimClock;
+            float spread = Ease(.10f, .42f, t) * (1f - Ease(.52f, .83f, t));
+            float reach = (1f - Ease(.15f, .50f, t)) + Ease(.72f, .98f, t);
+            float recover = Ease(.53f, .83f, t);
+            float kick = Ease(.38f, .63f, t) * (1f - Ease(.70f, .96f, t));
+            float roll = Mathf.Sin(t * 2f * Mathf.PI) * 2.5f;
+
+            // Gentle forward lean rather than a horizontal root rotation:
+            // the head stays above water and the controller keeps navigation.
+            torso.Pose(Turn(right, forward, 17f + 8f * spread, roll), Vector3.zero);
+            head.Pose(Turn(right, forward, -13f + 3f * kick, -roll), Vector3.zero);
+            SwimHand(leftArm, right, forward, spread, reach, recover, waterY);
+            SwimHand(rightArm, right, forward, spread, reach, recover, waterY);
+            leftThigh.Pose(Turn(right, forward, -14f - 18f * kick, -10f * kick), Vector3.zero);
+            rightThigh.Pose(Turn(right, forward, -14f - 18f * kick, 10f * kick), Vector3.zero);
+            leftShin.Pose(Turn(right, forward, 30f * kick), Vector3.zero);
+            rightShin.Pose(Turn(right, forward, 30f * kick), Vector3.zero);
+            Vector3 kickBack = -forward * height * (.08f + .18f * kick);
+            if (!leftThigh.bone)
+                leftFoot.Pose(Turn(right, forward, 20f * kick), kickBack - right * (.12f * height * kick));
+            if (!rightThigh.bone)
+                rightFoot.Pose(Turn(right, forward, 20f * kick), kickBack + right * (.12f * height * kick));
         }
 
         public void Animate(float speed, bool talking, bool deliveringLine, Vector3 forward, float dt)

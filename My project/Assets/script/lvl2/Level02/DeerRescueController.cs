@@ -36,6 +36,39 @@ namespace Level02.DeerRescue
         [Min(1f)] public float dialogueDistance = 1.9f;
         [Tooltip("Correzione Y se il modello importato guarda di lato.")]
         public float miaModelYaw;
+        // MIA_BRIDGE_ROUTE_V1
+        [Header("Mia - percorso sul ponte")]
+        [SerializeField] bool miaUseBridgeRoute = true;
+        [Tooltip("Sponda lato Noah. Se vuoto, usa il punto di interazione del ponte.")]
+        [SerializeField] Transform miaBridgeBankNoah;
+        [Tooltip("Sponda lato cervo. Se vuoto, usa Encounter_POINT_AFTER_BRIDGE.")]
+        [SerializeField] Transform miaBridgeBankDeer;
+        [Tooltip("Distanza massima dall'asse del ponte per seguire la corsia centrale.")]
+        [Min(.05f)] [SerializeField] float miaBridgeLaneTolerance = .35f;
+        [Tooltip("Larghezza a ciascun lato dell'asse entro cui attendere che il giocatore esca dal ponte per parlare.")]
+        [Min(.25f)] [SerializeField] float miaBridgeDialogueWidth = 2f;
+        bool miaBridgeWarning;
+
+        // MIA_SWIMMING_V1
+        [Header("Mia - nuoto")]
+        [SerializeField] bool miaCanSwim = true;
+        [Tooltip("Facoltativo: Terrain della valle. Se vuoto, ricerca automatica.")]
+        [SerializeField] Terrain miaWaterTerrain;
+        [Tooltip("Facoltativo: Environment/Water. Se vuoto, ricerca automatica.")]
+        [SerializeField] Transform miaWaterRoot;
+        [Min(.05f)] [SerializeField] float miaSwimMinDepth = .45f;
+        [Min(.2f)] [SerializeField] float miaSwimSpeed = 1.65f;
+        [Tooltip("Altezza del riferimento della testa rispetto alla superficie.")]
+        [Range(.05f, .8f)] [SerializeField] float miaSwimHeadAboveWater = .24f;
+        [Min(.3f)] [SerializeField] float miaSwimVerticalSpeed = 3.5f;
+        [Range(0f, .12f)] [SerializeField] float miaSwimBob = .035f;
+        [SerializeField] bool miaSwimming;
+        MiaWaterTraversal miaWater;
+        bool miaWaterWarned, miaSwimRecovering, miaDirectSwim;
+        float miaWaterLevel, miaNextRouteProbe;
+        int miaSwimFrame = -1;
+        Vector3 miaRouteProbePosition, miaRouteProbeTarget;
+
         [Header("Camminata fino al cervo")]
         [Tooltip("Opzionale. Se vuoto, Mia segue le cinque parti del sentiero già presenti in scene2.")]
         public Transform[] escortWaypoints;
@@ -192,7 +225,7 @@ namespace Level02.DeerRescue
                     if (ApproachPlayer()) { encounterArrived = true; Intro(); }
                     return;
                 }
-                if (encounterArrived && Near(ranger) && PressE()) Intro();
+                if (encounterArrived && Near(ranger) && MiaCanTalkHere() && PressE()) Intro();
                 return;
             }
             if (progress.Stage == RescueStage.Complete)
@@ -478,28 +511,275 @@ namespace Level02.DeerRescue
             return candidate;
         }
 
+        bool EnsureMiaWater()
+        {
+            if (!miaCanSwim) return false;
+            if (miaWater == null)
+                miaWater = new MiaWaterTraversal(gameObject.scene, miaWaterTerrain, miaWaterRoot,
+                    bridgeCondition ? bridgeCondition.intactBridge : null);
+            if (!miaWater.Ready && !miaWaterWarned)
+            {
+                miaWaterWarned = true;
+                Debug.LogWarning("[Mia] Nuoto: assegna Terrain e Environment/Water nell'Inspector.", this);
+            }
+            return miaWater.Ready;
+        }
+
+        bool MiaOpenWater(Vector3 point, out float water, out float ground)
+        {
+            water = ground = 0f;
+            return EnsureMiaWater() && miaWater.TryOpenWater(point, miaSwimMinDepth, out water, out ground);
+        }
+
+        // If a straight land approach to either bridge bank is wet, the bridge
+        // does not offer a completely dry route in this simple navigator.
+        // Check periodically, and finish a crossing already under way.
+        bool MiaSwimInsteadOfBridge(Vector3 from, Vector3 target, Vector3 a, Vector3 b)
+        {
+            if (!EnsureMiaWater() || MiaInsideBridgeLane(from, a, b)) return false;
+            if (MiaOpenWater(from, out _, out _)) return true;
+            bool sameSide = MiaNoahSide(from, a, b) == MiaNoahSide(target, a, b);
+            if (sameSide) return false;
+            if (Time.time >= miaNextRouteProbe ||
+                Flat(from - miaRouteProbePosition).sqrMagnitude > 4f ||
+                Flat(target - miaRouteProbeTarget).sqrMagnitude > 4f)
+            {
+                miaNextRouteProbe = Time.time + .4f;
+                miaRouteProbePosition = from;
+                miaRouteProbeTarget = target;
+                Vector3 entry = MiaNoahSide(from, a, b) ? a : b;
+                Vector3 exit = MiaNoahSide(target, a, b) ? a : b;
+                miaDirectSwim = !miaWater.SegmentDry(from, entry, miaSwimMinDepth) ||
+                                !miaWater.SegmentDry(exit, target, miaSwimMinDepth);
+            }
+            return miaDirectSwim;
+        }
+
+        // The default OnGround still drives walking on dry land. Swim height is
+        // referenced to the real water surface and the rig's measured head offset.
+        Vector3 MiaWaterHeight(Vector3 next, float oldY)
+        {
+            if (MiaOpenWater(next, out float water, out float ground))
+            {
+                EnsureMiaMotion();
+                miaSwimming = true;
+                miaSwimRecovering = true;
+                miaWaterLevel = water;
+                miaSwimFrame = Time.frameCount;
+                float head = miaMotion != null ? miaMotion.SwimHeadOffset : 1.3f;
+                float bob = miaSwimBob * Mathf.Sin(Time.time * 5.5f);
+                float desired = Mathf.Max(ground, water + miaSwimHeadAboveWater - head + bob);
+                // Raise the head immediately if it would otherwise be submerged;
+                // lowering from the shore remains smooth.
+                float smooth = Mathf.MoveTowards(oldY, desired, Mathf.Max(.3f, miaSwimVerticalSpeed) * Time.deltaTime);
+                next.y = Mathf.Max(smooth, water + .035f - head, ground);
+                return next;
+            }
+
+            miaSwimming = false;
+            if (miaSwimRecovering && EnsureMiaWater() && miaWater.TryTerrainHeight(next, out float dryGround))
+            {
+                if (miaWater.TryBridgeDeck(next, out float deck)) dryGround = Mathf.Max(dryGround, deck);
+                next.y = Mathf.MoveTowards(oldY, dryGround, 5f * Time.deltaTime);
+                // A steep river bank can rise faster than the usual short ray's origin.
+                // Never let Mia's root remain below the dry terrain on exit.
+                next.y = Mathf.Max(next.y, dryGround);
+                miaSwimRecovering = Mathf.Abs(next.y - dryGround) > .02f;
+                return next;
+            }
+            miaSwimRecovering = false;
+            return OnGround(next, oldY);
+        }
+
+        bool MiaWaterAllowsDialogue()
+        {
+            if (!EnsureMiaWater()) return true;
+            return !MiaOpenWater(ranger.position, out _, out _) &&
+                   !MiaOpenWater(player.transform.position, out _, out _) &&
+                   miaWater.SegmentDry(ranger.position, player.transform.position, miaSwimMinDepth);
+        }
+
         bool WalkTo(Transform actor, Vector3 goal, float maxStep)
         {
             Vector3 start = actor.position;
             Vector3 delta = Flat(goal - start);
             float distance = delta.magnitude;
-            if (distance < .003f) return true;
+            bool waterActor = actor == ranger && miaCanSwim;
+            if (distance < .003f)
+            {
+                if (waterActor && (miaSwimming || miaSwimRecovering || MiaOpenWater(start, out _, out _)))
+                    actor.position = MiaWaterHeight(start, start.y);
+                return true;
+            }
             float step = Mathf.Min(maxStep, distance);
             Vector3 next = Vector3.Lerp(start, goal, step / distance);
-            actor.position = OnGround(next, start.y);
+            if (waterActor && (MiaOpenWater(start, out _, out _) || MiaOpenWater(next, out _, out _)))
+            {
+                step = Mathf.Min(step, Mathf.Max(.2f, miaSwimSpeed) * Time.deltaTime);
+                next = Vector3.Lerp(start, goal, step / distance);
+            }
+            actor.position = waterActor ? MiaWaterHeight(next, start.y) : OnGround(next, start.y);
             Turn(actor, delta, 350f * Time.deltaTime);
             if (actor == ranger && Time.deltaTime > 0f) miaSpeed = step / Time.deltaTime;
             return step >= distance;
+        }
+
+        // Il ponte di scene2 collega due sponde ben definite. Riutilizza i
+        // punti esistenti (oppure due Transform impostati nell'Inspector).
+        // Non impone una direzione assoluta X/Z, e non usa il pivot verticale
+        // del prefab del ponte, che si trova sotto la superficie calpestabile.
+        bool MiaBridgeRouteEnabled => miaUseBridgeRoute &&
+            !(testStartFromMiaEncounter && (bridgeCondition == null || !bridgeCondition.IsRepaired));
+
+        bool TryMiaBridgeBanks(out Vector3 noah, out Vector3 deer)
+        {
+            Transform a = miaBridgeBankNoah ? miaBridgeBankNoah :
+                (bridgeQuest ? bridgeQuest.bridgeInteraction : null);
+            Transform b = miaBridgeBankDeer ? miaBridgeBankDeer : encounterPoint;
+            noah = a ? a.position : Vector3.zero;
+            deer = b ? b.position : Vector3.zero;
+            bool valid = a && b && Flat(deer - noah).sqrMagnitude > 1f
+                && bridgeCondition && bridgeCondition.IsRepaired;
+            if (!valid && !miaBridgeWarning)
+            {
+                miaBridgeWarning = true;
+                Debug.LogWarning("[Mia] Percorso ponte non disponibile. Controlla le due sponde e il ponte riparato.", this);
+            }
+            return valid;
+        }
+
+        static float MiaBridgeT(Vector3 p, Vector3 a, Vector3 b)
+        {
+            Vector3 axis = Flat(b - a);
+            return Vector3.Dot(Flat(p - a), axis) / axis.sqrMagnitude;
+        }
+
+        static float MiaBridgeLateral(Vector3 p, Vector3 a, Vector3 b)
+        {
+            return Flat(p - Vector3.LerpUnclamped(a, b, MiaBridgeT(p, a, b))).magnitude;
+        }
+
+        static bool MiaNoahSide(Vector3 p, Vector3 a, Vector3 b)
+        {
+            return MiaBridgeT(p, a, b) < .5f;
+        }
+
+        bool MiaInsideBridgeLane(Vector3 p, Vector3 a, Vector3 b)
+        {
+            float t = MiaBridgeT(p, a, b);
+            return t > .0001f && t < .9999f &&
+                MiaBridgeLateral(p, a, b) <= miaBridgeLaneTolerance;
+        }
+
+        bool MiaPlayerOnBridge(Vector3 p, Vector3 a, Vector3 b)
+        {
+            float t = MiaBridgeT(p, a, b);
+            // Durante il passaggio sul ponte niente dialogo/camera forzati.
+            return t > .0001f && t < .9999f &&
+                MiaBridgeLateral(p, a, b) <= miaBridgeDialogueWidth;
+        }
+
+        // Stesso lato: approccio normale. Lati opposti: prima ingresso,
+        // poi uscita. Se Mia e' gia' sulla corsia continua sulla corsia
+        // anche quando il giocatore cambia lato durante l'avvicinamento.
+        bool MiaBridgeNext(Vector3 from, Vector3 target, Vector3 a, Vector3 b,
+            out Vector3 waypoint)
+        {
+            bool fromNoah = MiaNoahSide(from, a, b);
+            bool targetNoah = MiaNoahSide(target, a, b);
+            Vector3 entry = fromNoah ? a : b;
+            Vector3 exit = targetNoah ? a : b;
+            waypoint = target;
+            if (MiaInsideBridgeLane(from, a, b))
+            {
+                waypoint = exit;
+                return true;
+            }
+            if (fromNoah == targetNoah) return false;
+            waypoint = Flat(from - entry).sqrMagnitude <= .035f * .035f ? exit : entry;
+            return true;
+        }
+
+        bool MiaCanTalkHere()
+        {
+            if (!ranger || !player) return true;
+            if (EnsureMiaWater())
+            {
+                if (!MiaWaterAllowsDialogue()) return false;
+                if (MiaBridgeRouteEnabled && TryMiaBridgeBanks(out Vector3 wetA, out Vector3 wetB))
+                    return !MiaPlayerOnBridge(player.transform.position, wetA, wetB)
+                        && !MiaInsideBridgeLane(ranger.position, wetA, wetB);
+                return true;
+            }
+            if (!MiaBridgeRouteEnabled) return true;
+            if (!TryMiaBridgeBanks(out Vector3 a, out Vector3 b)) return false;
+            return !MiaPlayerOnBridge(player.transform.position, a, b)
+                && !MiaInsideBridgeLane(ranger.position, a, b)
+                && MiaNoahSide(player.transform.position, a, b) == MiaNoahSide(ranger.position, a, b);
+        }
+
+        // Il ritorno verso il cervo deve ripassare dal ponte se l'incontro
+        // e' avvenuto sul lato di Noah. Evita che From(start) accorci la
+        // traiettoria saltando direttamente all'altro lato del fiume.
+        bool MiaAddBridgeToEscort(MiaTrail path, Vector3 start)
+        {
+            if (!MiaBridgeRouteEnabled || !TryMiaBridgeBanks(out Vector3 a, out Vector3 b))
+                return false;
+            bool onLane = MiaInsideBridgeLane(start, a, b);
+            if (!MiaNoahSide(start, a, b) && !onLane) return false;
+            path.Add(start);
+            if (!onLane) path.Add(a);
+            path.Add(b);
+            return true;
         }
 
         bool ApproachPlayer()
         {
             EnsureMiaMotion();
             Vector3 target = player.transform.position;
+
+            if (MiaBridgeRouteEnabled)
+            {
+                if (TryMiaBridgeBanks(out Vector3 a, out Vector3 b))
+                {
+                    Vector3 goal = target;
+                    bool playerOnBridge = MiaPlayerOnBridge(target, a, b) &&
+                        !MiaOpenWater(target, out _, out _);
+                    if (playerOnBridge)
+                        goal = MiaNoahSide(target, a, b) ? a : b;
+                    bool detour = MiaBridgeNext(ranger.position, goal, a, b, out Vector3 waypoint);
+                    if (detour && !playerOnBridge && MiaSwimInsteadOfBridge(ranger.position, target, a, b))
+                        detour = false;
+                    if (detour || playerOnBridge)
+                    {
+                        lastPlayerPosition = target;
+                        trackingPlayer = false;
+                        WalkTo(ranger, waypoint, Mathf.Max(.6f, rangerSpeed) * 1.25f * Time.deltaTime);
+                        return false;
+                    }
+                }
+                else if (!EnsureMiaWater())
+                    return false;
+                // With swimming available, an unavailable or wet bridge
+                // approach can fall back to the existing direct approach.
+            }
+
             Vector3 delta = Flat(target - ranger.position);
             float distance = delta.magnitude;
             float stop = Mathf.Max(1f, dialogueDistance);
-            if (distance <= stop + .04f) return true;
+            if (distance <= stop + .04f)
+            {
+                if (MiaCanTalkHere()) return true;
+                // If Mia is still in the river, keep swimming to the bank
+                // instead of starting the camera shot with her underwater.
+                if (EnsureMiaWater())
+                {
+                    bool playerInWater = MiaOpenWater(target, out _, out _);
+                    Vector3 shoreGoal = playerInWater ? ranger.position : target;
+                    WalkTo(ranger, shoreGoal, Mathf.Max(.6f, rangerSpeed) * Time.deltaTime);
+                }
+                return false;
+            }
 
             // Se il giocatore scappa, Mia guadagna terreno anche contro lo sprint.
             float dt = Time.deltaTime;
@@ -511,7 +791,8 @@ namespace Level02.DeerRescue
             float pace = Mathf.Max(.6f, rangerSpeed);
             float speed = Mathf.Max(pace * Mathf.Lerp(.8f, 1.7f, Mathf.InverseLerp(stop, stop + 6f, distance)), escapingSpeed + pace);
             WalkTo(ranger, target - delta / distance * stop, speed * dt);
-            return Flat(target - ranger.position).sqrMagnitude <= (stop + .04f) * (stop + .04f);
+            return Flat(target - ranger.position).sqrMagnitude <= (stop + .04f) * (stop + .04f)
+                && MiaCanTalkHere();
         }
 
         void LateUpdate()
@@ -527,6 +808,17 @@ namespace Level02.DeerRescue
                 {
                     Vector3 outwards = toMia.sqrMagnitude > .01f ? toMia.normalized : player.transform.forward;
                     Vector3 stand = player.transform.position + outwards * minimum;
+                    // Do not push Mia back into the river just to frame her face.
+                    if (MiaOpenWater(stand, out _, out _))
+                    {
+                        Vector3 other = player.transform.position +
+                            Quaternion.AngleAxis(90f, Vector3.up) * outwards * minimum;
+                        Vector3 alternate = player.transform.position +
+                            Quaternion.AngleAxis(-90f, Vector3.up) * outwards * minimum;
+                        if (!MiaOpenWater(other, out _, out _)) stand = other;
+                        else if (!MiaOpenWater(alternate, out _, out _)) stand = alternate;
+                        else stand = ranger.position;
+                    }
                     WalkTo(ranger, stand, 3.5f * dt);
                     toMia = Flat(ranger.position - player.transform.position);
                 }
@@ -551,7 +843,11 @@ namespace Level02.DeerRescue
             // Una sola posa per fotogramma. Dialoghi e camminata hanno priorita'.
             // MIA_DIALOGUE_GESTURES_V2
             // Mantiene la gestualita anche nella domanda con le due risposte.
-            if (miaDialogueGestures && (miaSpeakingPage || framingMia) && IsOpen && !gathering && miaSpeed <= .1f)
+            if (miaCanSwim && miaSwimming && miaSwimFrame == Time.frameCount && !IsOpen)
+            {
+                miaMotion.Swim(MiaForward, Time.deltaTime, miaSpeed, miaWaterLevel);
+            }
+            else if (miaDialogueGestures && (miaSpeakingPage || framingMia) && IsOpen && !gathering && miaSpeed <= .1f)
             {
                 miaMotion.DialogueGesture(isTyping, MiaForward, Time.unscaledDeltaTime,
                     miaDialogueGestureIntensity);
@@ -589,7 +885,8 @@ namespace Level02.DeerRescue
         {
             Vector3 start = player.transform.position;
             var path = new MiaTrail();
-            Vector3 entry = start;
+            bool crossingBridge = MiaAddBridgeToEscort(path, start);
+            Vector3 entry = crossingBridge && encounterPoint ? encounterPoint.position : start;
             Transform[] waypoints = escortWaypoints;
             if (waypoints == null || !Array.Exists(waypoints, point => point != null))
             {
@@ -615,7 +912,7 @@ namespace Level02.DeerRescue
             Vector3 rangerGoal = rangerStandPoint && !shared ? rangerStandPoint.position : center - side * spacing;
             if (Flat(playerGoal - rangerGoal).sqrMagnitude < 1f) playerGoal = rangerGoal + side * (2f * spacing);
             path.Add(rangerGoal);
-            return path.From(start);
+            return crossingBridge ? path : path.From(start);
         }
 
         Vector3 RescueLookPoint => releaseGame && releaseGame.ropeOnTree
@@ -674,12 +971,16 @@ namespace Level02.DeerRescue
             {
                 float dt = Time.deltaTime;
                 elapsed += dt;
-                lead = Mathf.MoveTowards(lead, path.Length, walkSpeed * dt);
+                float frameWalkSpeed = walkSpeed;
+                if (miaCanSwim && (MiaOpenWater(ranger.position, out _, out _) ||
+                    MiaOpenWater(path.At(Mathf.Min(path.Length, lead + walkSpeed * dt)), out _, out _)))
+                    frameWalkSpeed = Mathf.Min(walkSpeed, Mathf.Max(.2f, miaSwimSpeed));
+                lead = Mathf.MoveTowards(lead, path.Length, frameWalkSpeed * dt);
                 Vector3 guide = path.At(lead);
                 Vector3 follower = path.At(lead - gap);
                 // Due distanze sulla stessa polilinea: il giocatore segue anche nelle curve.
-                WalkTo(ranger, guide, walkSpeed * dt);
-                WalkTo(player.transform, follower, walkSpeed * dt);
+                WalkTo(ranger, guide, frameWalkSpeed * dt);
+                WalkTo(player.transform, follower, frameWalkSpeed * dt);
                 Vector3 direction = Flat(ranger.position - player.transform.position);
                 if (direction.sqrMagnitude > .01f) shotHeading = direction.normalized;
                 dialoguePitch = Mathf.MoveTowardsAngle(dialoguePitch, 2f, 160f * dt);

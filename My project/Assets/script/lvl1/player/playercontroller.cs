@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using Level02.DeerRescue;
 
 [RequireComponent(typeof(CharacterController))]
 [RequireComponent(typeof(playerinputcontroller))]
@@ -30,6 +31,19 @@ public class playercontroller : MonoBehaviour
     private playerinputcontroller inputController;
     private CharacterController characterController;
 
+    // LEVEL02_PLAYER_SWIM_V1
+    private Level02PlayerSwimming level02Swimming;
+
+    internal void SuspendSwimmingView()
+    {
+        if (level02Swimming) level02Swimming.SuspendPresentation();
+    }
+
+    internal Quaternion SwimHomeRotation(Transform cameraTransform, Quaternion savedRotation)
+    {
+        return pitchPivot == cameraTransform ? Quaternion.Euler(cameraPitch, 0f, 0f) : savedRotation;
+    }
+
     private float cameraPitch;
     private float verticalVelocity;
     private bool cursorReleased;
@@ -46,6 +60,7 @@ public class playercontroller : MonoBehaviour
         get => puoMuoversi;
         set
         {
+            if (!value) SuspendSwimmingView();
             puoMuoversi = value;
             if (!value && inputController != null) inputController.ClearInput();
 
@@ -85,6 +100,12 @@ public class playercontroller : MonoBehaviour
             cameraPitch = Mathf.DeltaAngle(0f, pitchPivot.localEulerAngles.x);
         }
 
+        // Only scene2: all other levels keep their existing controls.
+        if (!soloBlocco && gameObject.scene.name == "scene2")
+        {
+            level02Swimming = GetComponent<Level02PlayerSwimming>();
+            if (!level02Swimming) level02Swimming = gameObject.AddComponent<Level02PlayerSwimming>();
+        }
         ApplyInputMode();
     }
 
@@ -92,7 +113,11 @@ public class playercontroller : MonoBehaviour
     public void SetUiMode(Object owner, bool open)
     {
         if (owner == null) return;
-        if (open) uiOwners.Add(owner);
+        if (open)
+        {
+            SuspendSwimmingView();
+            uiOwners.Add(owner);
+        }
         else uiOwners.Remove(owner);
         cursorReleased = false;
         ignoreLookUntilFrame = Time.frameCount + 1;
@@ -152,6 +177,11 @@ public class playercontroller : MonoBehaviour
         // Evita una velocità maggiore nelle diagonali,
         // conservando l'intensità di un eventuale stick analogico.
         Vector3 move = Vector3.ClampMagnitude(transform.right * input.x + transform.forward * input.y, 1f);
+        if (level02Swimming && level02Swimming.TryMove(move, IsGameplayBlocked, ref verticalVelocity))
+        {
+            inputController.ConsumeJumpRequest();
+            return;
+        }
         float speed = !IsGameplayBlocked && inputController.sprintHeld ? sprintSpeed : moveSpeed;
         bool jumpPressed = inputController.ConsumeJumpRequest();
         if (!IsGameplayBlocked && jumpPressed && grounded)
@@ -193,6 +223,7 @@ public class playercontroller : MonoBehaviour
 
     private void OnDisable()
     {
+        SuspendSwimmingView();
         if (inputController != null) inputController.ClearInput();
         uiOwners.Clear();
         Cursor.lockState = CursorLockMode.None;

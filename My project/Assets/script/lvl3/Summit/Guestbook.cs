@@ -27,6 +27,8 @@ public class Guestbook : MonoBehaviour, IInteractable
     [SerializeField] private string openPrompt = "Click or press E to open the guestbook";
     [SerializeField] private string lockedPrompt = "Clean up the summit first";
 
+    [Tooltip("Called when the cover starts to open (fill the pages...).")]
+    public UnityEvent onOpening;
     [Tooltip("Called once the book is open (start the flashback...).")]
     public UnityEvent onOpened;
 
@@ -88,6 +90,7 @@ public class Guestbook : MonoBehaviour, IInteractable
     private IEnumerator Open()
     {
         opening = true;
+        onOpening.Invoke();
         if (cover != null)
         {
             // Angle interpolated by hand: Slerp would take the short way round past 180 degrees.

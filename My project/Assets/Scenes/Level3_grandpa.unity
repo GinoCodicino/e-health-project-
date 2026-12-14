@@ -144966,6 +144966,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4145561094058630, guid: 06153d9d5990a409ea710af6684c6fe6, type: 3}
   m_PrefabInstance: {fileID: 484293589}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &484638704 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -2090533652789845963, guid: 31de7d60926f7495f988937c694186bb, type: 3}
+  m_PrefabInstance: {fileID: 1151029382}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &485606269
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -336798,6 +336803,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 31de7d60926f7495f988937c694186bb, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1151029386}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 31de7d60926f7495f988937c694186bb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1151029390}
   m_SourcePrefab: {fileID: 100100000, guid: 31de7d60926f7495f988937c694186bb, type: 3}
 --- !u!4 &1151029383 stripped
 Transform:
@@ -336834,6 +336842,9 @@ MonoBehaviour:
   requireCleanSummit: 1
   openPrompt: Click or press E to open the guestbook
   lockedPrompt: Clean up the summit first
+  onOpening:
+    m_PersistentCalls:
+      m_Calls: []
   onOpened:
     m_PersistentCalls:
       m_Calls: []
@@ -336858,6 +336869,49 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.32, y: 0.07, z: 0.24}
   m_Center: {x: 0, y: 0.03, z: 0}
+--- !u!114 &1151029390
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1151029385}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c132fffaa81eb4fe981d22b389bec331, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GuestbookEntry
+  body: {fileID: 484638704}
+  cover: {fileID: 1151029384}
+  pagesSubmesh: 1
+  font: {fileID: 11400000, guid: 63e590ab0ff9b49f3aeb596ffa68c245, type: 2}
+  ink: {r: 0.17, g: 0.11, b: 0.07, a: 1}
+  firstPage: 'Summer 1987
+
+
+    We reached the top this morning, roped together, after a whole day crossing the glacier.
+
+
+    I have never seen anything so beautiful. The ice is blue, deep blue, as if the sky had fallen into the valley and frozen there. At night we heard it crack and breathe under our tents, like an old giant asleep.
+
+
+    From up here it fills everything, all the way down to the pines.'
+  secondPage: 'My grandson was born this spring. He is so small he fits in my two hands.
+
+
+    I hope that one day he will stand right here and see what I saw today: the snow, the blue ice, this silence.
+
+
+    If you are reading this, my boy, I hope the climb was as beautiful for you as it was for me. Take care of this mountain.
+
+
+    Grandpa'
+  cameraMoveDuration: 2
+  readTime: 22
+  skipAfter: 4
+  skipPrompt: Press E to continue
+  fadeOutDuration: 1.5
+  nextScene: END
 --- !u!1001 &1151156434
 PrefabInstance:
   m_ObjectHideFlags: 0

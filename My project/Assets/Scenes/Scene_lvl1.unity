@@ -28242,32 +28242,32 @@ MonoBehaviour:
     colore: {r: 0.96, g: 0.82, b: 0.5, a: 1}
     sprite: {fileID: 5416831601299271785, guid: d59a721566982484d8f1f574e6d822bd, type: 3}
     vitellino: 1
-    frase: "Il vitellino! \xC8 debole, ma sta bene."
+    frase: 'The little calf! It''s weak, but it''s doing well.'
   - nome: Marmotta
     colore: {r: 0.68, g: 0.52, b: 0.36, a: 1}
     sprite: {fileID: 7411554007259609448, guid: 4769715e75058924a9e1c9f74e74f59e, type: 3}
     vitellino: 0
-    frase: 'La marmotta scappa: era lontana dalla sua tana, in cerca d''ombra.'
+    frase: 'The marmot runs away: it was far from its burrow, looking for some shade.'
   - nome: Volpe
     colore: {r: 0.92, g: 0.5, b: 0.2, a: 1}
     sprite: {fileID: -5974643548239380452, guid: 87bbe40da6e0a994f8ff99f5f4a01788, type: 3}
     vitellino: 0
-    frase: "La volpe scappa: \xE8 scesa fin qui perch\xE9 in alto non trova pi\xF9 cibo."
+    frase: 'The fox runs away: it came down here because it can no longer find food up in the mountains.'
   - nome: Stambecco
     colore: {r: 0.62, g: 0.62, b: 0.62, a: 1}
     sprite: {fileID: 1422053150326485413, guid: d0e5c84812a368648aab6c17fd1bdc4e, type: 3}
     vitellino: 0
-    frase: "Lo stambecco scappa: sale sempre pi\xF9 su per fuggire il caldo."
+    frase: 'The ibex runs away: it keeps climbing higher to escape the heat.'
   - nome: Camoscio
     colore: {r: 0.55, g: 0.42, b: 0.28, a: 1}
     sprite: {fileID: -7585193322133765179, guid: 66561481db7fc8e408308f59e7034651, type: 3}
     vitellino: 0
-    frase: "Il camoscio scappa: il suo pascolo \xE8 secco da settimane."
+    frase: 'The chamois runs away: its grazing grounds have been dry for weeks.'
   - nome: Aquila
     colore: {r: 0.4, g: 0.4, b: 0.5, a: 1}
     sprite: {fileID: -5979798676213647636, guid: c76158bd92d5f434a8ef45f5119af3e1, type: 3}
     vitellino: 0
-    frase: "L'aquila vola via: le correnti non sono pi\xF9 quelle di una volta."
+    frase: 'The eagle flies away: the air currents are no longer what they used to be.'
   player: {fileID: 0}
   vitellino: {fileID: 1090028803}
   onVittoria:

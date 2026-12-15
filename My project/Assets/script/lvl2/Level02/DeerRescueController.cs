@@ -488,8 +488,28 @@ namespace Level02.DeerRescue
             actor.rotation = Quaternion.RotateTowards(actor.rotation, target, degrees);
         }
 
+        // MIA_BRIDGE_SUPPORT_V2
+        bool MiaBridgeWalkingHeight(Vector3 point, out float height)
+        {
+            height = 0f;
+            if (!bridgeCondition || !bridgeCondition.IsRepaired) return false;
+            // Prepare geometry even if swimming is disabled in the Inspector.
+            EnsureMiaWater();
+            if (miaWater == null || !miaWater.TryBridgeDeck(point, out height)) return false;
+            // At the two ends of the bridge, the real bank may be higher.
+            if (miaWater.TryTerrainHeight(point, out float ground)) height = Mathf.Max(height, ground);
+            return true;
+        }
+
         Vector3 OnGround(Vector3 candidate, float currentY)
         {
+            // A repaired bridge takes precedence over the riverbed and the
+            // generic nearest-height raycast, including for the escorted player.
+            if (MiaBridgeWalkingHeight(candidate, out float bridgeY))
+            {
+                candidate.y = bridgeY;
+                return candidate;
+            }
             // Un raggio corto segue suolo, passerelle e pendii senza salire sulle chiome.
             Vector3 origin = new Vector3(candidate.x, currentY + .85f, candidate.z);
             int count = Physics.RaycastNonAlloc(origin, Vector3.down, groundHits, 2.8f,
@@ -513,16 +533,18 @@ namespace Level02.DeerRescue
 
         bool EnsureMiaWater()
         {
-            if (!miaCanSwim) return false;
             if (miaWater == null)
                 miaWater = new MiaWaterTraversal(gameObject.scene, miaWaterTerrain, miaWaterRoot,
                     bridgeCondition ? bridgeCondition.intactBridge : null);
-            if (!miaWater.Ready && !miaWaterWarned)
+            if (bridgeCondition && bridgeCondition.IsRepaired &&
+                TryMiaBridgeBanks(out Vector3 bankA, out Vector3 bankB))
+                miaWater.ConfigureBridgeLane(bankA, bankB);
+            if (miaCanSwim && !miaWater.Ready && !miaWaterWarned)
             {
                 miaWaterWarned = true;
                 Debug.LogWarning("[Mia] Nuoto: assegna Terrain e Environment/Water nell'Inspector.", this);
             }
-            return miaWater.Ready;
+            return miaCanSwim && miaWater.Ready;
         }
 
         bool MiaOpenWater(Vector3 point, out float water, out float ground)
@@ -536,7 +558,8 @@ namespace Level02.DeerRescue
         // Check periodically, and finish a crossing already under way.
         bool MiaSwimInsteadOfBridge(Vector3 from, Vector3 target, Vector3 a, Vector3 b)
         {
-            if (!EnsureMiaWater() || MiaInsideBridgeLane(from, a, b)) return false;
+            if (!EnsureMiaWater() || MiaInsideBridgeLane(from, a, b) ||
+                MiaBridgeWalkingHeight(from, out _)) return false;
             if (MiaOpenWater(from, out _, out _)) return true;
             bool sameSide = MiaNoahSide(from, a, b) == MiaNoahSide(target, a, b);
             if (sameSide) return false;
@@ -559,6 +582,16 @@ namespace Level02.DeerRescue
         // referenced to the real water surface and the rig's measured head offset.
         Vector3 MiaWaterHeight(Vector3 next, float oldY)
         {
+            // Use the physical deck before considering swimming. This also
+            // recovers Mia immediately if she was previously below the planks.
+            if (MiaBridgeWalkingHeight(next, out float bridgeY))
+            {
+                miaSwimming = false;
+                miaSwimRecovering = false;
+                miaSwimFrame = -1;
+                next.y = bridgeY;
+                return next;
+            }
             if (MiaOpenWater(next, out float water, out float ground))
             {
                 EnsureMiaMotion();
@@ -607,8 +640,11 @@ namespace Level02.DeerRescue
             bool waterActor = actor == ranger && miaCanSwim;
             if (distance < .003f)
             {
-                if (waterActor && (miaSwimming || miaSwimRecovering || MiaOpenWater(start, out _, out _)))
+                if (waterActor && (miaSwimming || miaSwimRecovering || MiaOpenWater(start, out _, out _) ||
+                    MiaBridgeWalkingHeight(start, out _)))
                     actor.position = MiaWaterHeight(start, start.y);
+                else if (MiaBridgeWalkingHeight(start, out float deckY))
+                    actor.position = new Vector3(start.x, deckY, start.z);
                 return true;
             }
             float step = Mathf.Min(maxStep, distance);

@@ -19,6 +19,16 @@ namespace Level02.DeerRescue
         readonly Collider[] bridgeColliders;
         readonly List<Surface> surfaces = new List<Surface>();
 
+        // MIA_BRIDGE_SUPPORT_V2
+        // Cache a continuous, narrow deck profile based on the actual repaired
+        // bridge colliders. Never extend support out into open river water.
+        Vector3 laneA, laneB;
+        float[] laneHeights;
+        int laneSamples;
+        float laneLength;
+        const float LaneHalfWidth = .55f;
+        const float MaxPlankGap = 1.25f;
+
         public bool Ready => terrain && terrain.terrainData && surfaces.Count > 0;
 
         public MiaWaterTraversal(Scene scene, Terrain explicitTerrain, Transform explicitWater, GameObject repairedBridge)
@@ -96,7 +106,7 @@ namespace Level02.DeerRescue
 
         // Check the actual supporting collider, not the bridge's overall bounds:
         // the water beside the bridge must remain swimmable.
-        public bool TryBridgeDeck(Vector3 p, out float height)
+        bool TryColliderDeck(Vector3 p, out float height)
         {
             height = float.NegativeInfinity;
             if (!bridge || !bridge.activeInHierarchy) return false;
@@ -110,6 +120,70 @@ namespace Level02.DeerRescue
                     height = Mathf.Max(height, hit.point.y);
             }
             return !float.IsNegativeInfinity(height);
+        }
+
+        public void ConfigureBridgeLane(Vector3 a, Vector3 b)
+        {
+            if (!bridge || !bridge.activeInHierarchy) return;
+            Vector3 axis = b - a;
+            axis.y = 0f;
+            float length = axis.magnitude;
+            if (length < 1f || length > 150f) return;
+            if (laneHeights != null && (laneA - a).sqrMagnitude < .0001f &&
+                (laneB - b).sqrMagnitude < .0001f) return;
+
+            laneA = a; laneB = b; laneLength = length;
+            laneSamples = Mathf.Clamp(Mathf.CeilToInt(length / .18f), 2, 900);
+            laneHeights = new float[laneSamples + 1];
+            // SetActive after the repair may have just changed collider state.
+            Physics.SyncTransforms();
+            int found = 0;
+            for (int i = 0; i <= laneSamples; ++i)
+            {
+                Vector3 p = Vector3.Lerp(a, b, i / (float)laneSamples);
+                laneHeights[i] = float.NaN;
+                if (TryColliderDeck(p, out float h) &&
+                    (!TryWaterSurface(p, out float water) || h >= water - .015f))
+                {
+                    laneHeights[i] = h;
+                    ++found;
+                }
+            }
+            if (found < 2)
+                Debug.LogWarning("[Mia] Ponte: pochi punti di appoggio rilevati. Controlla il collider di Footbridge_1 e l'allineamento delle due sponde.", bridge);
+        }
+
+        // Fill small seams between supported planks, but never invent an entire
+        // bridge if its collider is missing, or create a sideways invisible floor.
+        bool TryLaneDeck(Vector3 p, out float height)
+        {
+            height = float.NegativeInfinity;
+            if (laneHeights == null || laneLength < 1f ||
+                !bridge || !bridge.activeInHierarchy) return false;
+            Vector3 axis = laneB - laneA; axis.y = 0f;
+            Vector3 delta = p - laneA; delta.y = 0f;
+            float t = Vector3.Dot(delta, axis) / axis.sqrMagnitude;
+            if (t < 0f || t > 1f ||
+                (delta - axis * t).sqrMagnitude > LaneHalfWidth * LaneHalfWidth) return false;
+            float index = t * laneSamples;
+            int lo = Mathf.FloorToInt(index), hi = Mathf.CeilToInt(index);
+            while (lo >= 0 && float.IsNaN(laneHeights[lo])) --lo;
+            while (hi <= laneSamples && float.IsNaN(laneHeights[hi])) ++hi;
+            if (lo < 0 || hi > laneSamples ||
+                (hi - lo) * laneLength / laneSamples > MaxPlankGap) return false;
+            height = lo == hi ? laneHeights[lo] :
+                Mathf.Lerp(laneHeights[lo], laneHeights[hi], (index - lo) / (hi - lo));
+            return true;
+        }
+
+        public bool TryBridgeDeck(Vector3 p, out float height)
+        {
+            // Prefer a real collider. Use the cached centre-line only to close
+            // small gaps. No support while the bridge is broken/disabled.
+            if (TryColliderDeck(p, out height) &&
+                (!TryWaterSurface(p, out float water) || height >= water - .015f))
+                return true;
+            return TryLaneDeck(p, out height);
         }
 
         public bool TryOpenWater(Vector3 p, float minDepth, out float water, out float ground)

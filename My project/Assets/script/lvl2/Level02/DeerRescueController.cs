@@ -44,10 +44,24 @@ namespace Level02.DeerRescue
         [Tooltip("Sponda lato cervo. Se vuoto, usa Encounter_POINT_AFTER_BRIDGE.")]
         [SerializeField] Transform miaBridgeBankDeer;
         [Tooltip("Distanza massima dall'asse del ponte per seguire la corsia centrale.")]
-        [Min(.05f)] [SerializeField] float miaBridgeLaneTolerance = .35f;
+        [Min(.05f)][SerializeField] float miaBridgeLaneTolerance = .35f;
         [Tooltip("Larghezza a ciascun lato dell'asse entro cui attendere che il giocatore esca dal ponte per parlare.")]
-        [Min(.25f)] [SerializeField] float miaBridgeDialogueWidth = 2f;
+        [Min(.25f)][SerializeField] float miaBridgeDialogueWidth = 2f;
         bool miaBridgeWarning;
+
+        // MIA_RIVER_LIMIT_V1
+        [Header("Mia - limite del fiume")]
+        [Tooltip("Mia resta sul lato del cervo: non attraversa il ponte e non entra nel fiume.")]
+        [SerializeField] bool miaStayBeforeRiver = true;
+        [Tooltip("Punto massimo che Mia puo' raggiungere prima del fiume. Se vuoto usa 'Sponda lato cervo', poi Encounter Point.")]
+        [SerializeField] Transform miaRiverLimitPoint;
+        [Tooltip("Metri prima del punto limite in cui Mia aspetta, per lasciare libera l'uscita dal ponte. 0 = esattamente sul punto.")]
+        [Min(0f)][SerializeField] float miaRiverStopBack = 1f;
+        [Tooltip("All'inizio Mia va incontro al giocatore da qualsiasi distanza. Se poi il giocatore si allontana da lei oltre questa distanza, smette di seguirlo e si ferma.")]
+        [Min(1f)][SerializeField] float miaChaseRadius = 4f;
+        bool miaRiverWarning, miaRiverSideWarning;
+        bool miaChaseStopped;
+        float miaChaseClosest = float.PositiveInfinity;
 
         // MIA_SWIMMING_V1
         [Header("Mia - nuoto")]
@@ -56,12 +70,12 @@ namespace Level02.DeerRescue
         [SerializeField] Terrain miaWaterTerrain;
         [Tooltip("Facoltativo: Environment/Water. Se vuoto, ricerca automatica.")]
         [SerializeField] Transform miaWaterRoot;
-        [Min(.05f)] [SerializeField] float miaSwimMinDepth = .45f;
-        [Min(.2f)] [SerializeField] float miaSwimSpeed = 1.65f;
+        [Min(.05f)][SerializeField] float miaSwimMinDepth = .45f;
+        [Min(.2f)][SerializeField] float miaSwimSpeed = 1.65f;
         [Tooltip("Altezza del riferimento della testa rispetto alla superficie.")]
-        [Range(.05f, .8f)] [SerializeField] float miaSwimHeadAboveWater = .24f;
-        [Min(.3f)] [SerializeField] float miaSwimVerticalSpeed = 3.5f;
-        [Range(0f, .12f)] [SerializeField] float miaSwimBob = .035f;
+        [Range(.05f, .8f)][SerializeField] float miaSwimHeadAboveWater = .24f;
+        [Min(.3f)][SerializeField] float miaSwimVerticalSpeed = 3.5f;
+        [Range(0f, .12f)][SerializeField] float miaSwimBob = .035f;
         [SerializeField] bool miaSwimming;
         MiaWaterTraversal miaWater;
         bool miaWaterWarned, miaSwimRecovering, miaDirectSwim;
@@ -94,19 +108,19 @@ namespace Level02.DeerRescue
         // MIA_DIALOGUE_GESTURES_V1
         [Tooltip("Gesti di mani e testa durante le battute di Mia, indipendenti dalle animazioni ambientali.")]
         [SerializeField] bool miaDialogueGestures = true;
-        [Range(0f, 1.5f)] [SerializeField] float miaDialogueGestureIntensity = 1f;
+        [Range(0f, 1.5f)][SerializeField] float miaDialogueGestureIntensity = 1f;
         [Tooltip("Prima di completare il ponte, Mia attende accanto al cervo. Dopo il ponte riprende l'incontro originale.")]
         [SerializeField] bool miaWaitByDeer = true;
         [Tooltip("Opzionale: un punto libero vicino al cervo. Se vuoto viene calcolato automaticamente.")]
         [SerializeField] Transform miaDeerRestPoint;
         // MIA_AMBIENT_V2
-        [Min(1.2f)] [SerializeField] float miaDeerDistance = 3.4f;
-        [Range(-80f, 80f)] [SerializeField] float miaDeerSideAngle = -25f;
+        [Min(1.2f)][SerializeField] float miaDeerDistance = 3.4f;
+        [Range(-80f, 80f)][SerializeField] float miaDeerSideAngle = -25f;
         [Tooltip("Ripete la breve esultanza dopo alcuni secondi di calma.")]
         [SerializeField] bool miaRepeatCelebration = true;
-        [Min(.5f)] [SerializeField] float miaReturnSpeed = 2.2f;
-        [Range(0, 6)] [SerializeField] int miaHappyHops = 3;
-        [Range(.03f, .45f)] [SerializeField] float miaHopHeight = .30f;
+        [Min(.5f)][SerializeField] float miaReturnSpeed = 2.2f;
+        [Range(0, 6)][SerializeField] int miaHappyHops = 3;
+        [Range(.03f, .45f)][SerializeField] float miaHopHeight = .30f;
 
         public ScrewRescueGame releaseGame;
         public BacteriaBattleGame careGame;
@@ -194,11 +208,11 @@ namespace Level02.DeerRescue
             miaSpeed = 0f;
             if (player == null) return;
 
-            progress.GrantPeterGifts(testStartFromMiaEncounter || (mushroomQuest != null ));
+            progress.GrantPeterGifts(testStartFromMiaEncounter || (mushroomQuest != null));
 
             if (bridgeQuest != null) bridgeQuest.showLegacyInventory = false;
 
-        
+
             if (IsOpen)
             {
                 marker.Hide();
@@ -769,8 +783,127 @@ namespace Level02.DeerRescue
             return true;
         }
 
+        // MIA_RIVER_LIMIT_V1
+        // Linea della sponda: passa per il punto limite ed e' perpendicolare al ponte.
+        // 'inward' punta dal fiume verso il lato del cervo.
+        bool MiaRiverLimit(out Vector3 limit, out Vector3 inward)
+        {
+            Transform point = miaRiverLimitPoint ? miaRiverLimitPoint
+                : (miaBridgeBankDeer ? miaBridgeBankDeer : encounterPoint);
+            Transform across = miaBridgeBankNoah ? miaBridgeBankNoah
+                : (bridgeQuest ? bridgeQuest.bridgeInteraction : null);
+            limit = point ? point.position : Vector3.zero;
+            inward = Vector3.zero;
+            if (point && across) inward = Flat(limit - across.position);
+            if (point && inward.sqrMagnitude < .01f && deerPoint) inward = Flat(deerPoint.position - limit);
+            if (inward.sqrMagnitude < .01f)
+            {
+                if (!miaRiverWarning)
+                {
+                    miaRiverWarning = true;
+                    Debug.LogWarning("[Mia] Limite del fiume non disponibile: assegna 'Mia River Limit Point' oppure le due sponde del ponte.", this);
+                }
+                return false;
+            }
+            inward.Normalize();
+            return true;
+        }
+
+        static bool MiaBeyondRiver(Vector3 p, Vector3 limit, Vector3 inward)
+        {
+            return Vector3.Dot(Flat(p - limit), inward) < 0f;
+        }
+
+        // Acqua profonda, anche se il nuoto e' disattivato nell'Inspector.
+        bool MiaRiverWater(Vector3 p)
+        {
+            EnsureMiaWater();
+            return miaWater != null && miaWater.Ready && miaWater.TryOpenWater(p, miaSwimMinDepth, out _, out _);
+        }
+
+        bool MiaSpotForbidden(Vector3 p)
+        {
+            if (!miaStayBeforeRiver) return MiaOpenWater(p, out _, out _);
+            if (MiaRiverWater(p)) return true;
+            return MiaRiverLimit(out Vector3 limit, out Vector3 inward) && MiaBeyondRiver(p, limit, inward);
+        }
+
+        // Controlla poco davanti a Mia: si ferma sulla riva invece di entrare in acqua.
+        bool MiaRiverStepFree(Vector3 goal)
+        {
+            Vector3 delta = Flat(goal - ranger.position);
+            float distance = delta.magnitude;
+            if (distance < .01f) return true;
+            Vector3 probe = ranger.position + delta / distance * Mathf.Min(distance, .6f);
+            return !MiaSpotForbidden(probe);
+        }
+
+        // Mia resta sul lato del cervo: arriva al massimo al punto prima del fiume,
+        // non usa il ponte e non nuota. Oltre miaChaseRadius non insegue piu'.
+        bool ApproachPlayerBeforeRiver()
+        {
+            EnsureMiaMotion();
+            trackingPlayer = false;
+            Vector3 target = player.transform.position;
+            Vector3 toPlayer = Flat(target - ranger.position);
+            float distance = toPlayer.magnitude;
+
+            // All'inizio Mia va incontro al giocatore anche se e' lontano.
+            // Se invece il giocatore si allontana da lei (almeno 1 m piu' lontano
+            // del punto piu' vicino raggiunto) ed e' oltre il raggio, si ferma.
+            // Riprende quando il giocatore torna entro il raggio.
+            if (miaChaseStopped)
+            {
+                if (distance > miaChaseRadius)
+                {
+                    Turn(ranger, toPlayer, 90f * Time.deltaTime);
+                    return false;
+                }
+                miaChaseStopped = false;
+                miaChaseClosest = distance;
+            }
+            miaChaseClosest = Mathf.Min(miaChaseClosest, distance);
+            if (distance > miaChaseRadius && distance > miaChaseClosest + 1f)
+            {
+                miaChaseStopped = true;
+                Turn(ranger, toPlayer, 90f * Time.deltaTime);
+                return false;
+            }
+
+            float pace = Mathf.Max(.6f, rangerSpeed);
+            bool hasLimit = MiaRiverLimit(out Vector3 limit, out Vector3 inward);
+            if (hasLimit && !miaRiverSideWarning && MiaBeyondRiver(ranger.position, limit, inward))
+            {
+                miaRiverSideWarning = true;
+                Debug.LogWarning("[Mia] Mia parte oltre il limite del fiume: sposta il suo punto iniziale sul lato del cervo.", this);
+            }
+
+            // Giocatore sul ponte o sull'altra sponda: Mia va al massimo fino al punto limite e aspetta.
+            if (hasLimit && MiaBeyondRiver(target, limit, inward))
+            {
+                Vector3 wait = limit + inward * miaRiverStopBack;
+                if (MiaRiverStepFree(wait)) WalkTo(ranger, wait, pace * Time.deltaTime);
+                if (miaSpeed <= .01f) Turn(ranger, toPlayer, 220f * Time.deltaTime);
+                return false;
+            }
+
+            float stop = Mathf.Max(1f, dialogueDistance);
+            if (distance > stop + .04f)
+            {
+                // Passo normale, senza scatto contro lo sprint: il giocatore puo' allontanarsi.
+                float speed = pace * Mathf.Lerp(.8f, 1f, Mathf.InverseLerp(stop, stop + 3f, distance));
+                Vector3 goal = target - toPlayer / distance * stop;
+                if (MiaRiverStepFree(goal)) WalkTo(ranger, goal, speed * Time.deltaTime);
+                else Turn(ranger, toPlayer, 220f * Time.deltaTime);
+                distance = Flat(target - ranger.position).magnitude;
+            }
+            else Turn(ranger, toPlayer, 220f * Time.deltaTime);
+            return distance <= stop + .04f && !MiaRiverWater(target);
+        }
+
         bool ApproachPlayer()
         {
+            if (miaStayBeforeRiver) return ApproachPlayerBeforeRiver();
             EnsureMiaMotion();
             Vector3 target = player.transform.position;
 
@@ -845,14 +978,14 @@ namespace Level02.DeerRescue
                     Vector3 outwards = toMia.sqrMagnitude > .01f ? toMia.normalized : player.transform.forward;
                     Vector3 stand = player.transform.position + outwards * minimum;
                     // Do not push Mia back into the river just to frame her face.
-                    if (MiaOpenWater(stand, out _, out _))
+                    if (MiaSpotForbidden(stand))
                     {
                         Vector3 other = player.transform.position +
                             Quaternion.AngleAxis(90f, Vector3.up) * outwards * minimum;
                         Vector3 alternate = player.transform.position +
                             Quaternion.AngleAxis(-90f, Vector3.up) * outwards * minimum;
-                        if (!MiaOpenWater(other, out _, out _)) stand = other;
-                        else if (!MiaOpenWater(alternate, out _, out _)) stand = alternate;
+                        if (!MiaSpotForbidden(other)) stand = other;
+                        else if (!MiaSpotForbidden(alternate)) stand = alternate;
                         else stand = ranger.position;
                     }
                     WalkTo(ranger, stand, 3.5f * dt);

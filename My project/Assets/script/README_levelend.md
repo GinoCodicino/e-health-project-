@@ -7,7 +7,7 @@
 
 ---
 
-## Part 1 — LevelEnd in your level
+## Part 1: LevelEnd in your level
 
 ### 1.1 Create the object
 1. Open your level's scene.
@@ -64,7 +64,7 @@ Save the scene with **Ctrl + S**.
 
 ---
 
-## Part 2 — The photo scene
+## Part 2: The photo scene
 
 ### 2.1 Prepare the photos
 1. Put Grandpa's photos for your level in a folder (e.g. `Assets/<your level>/GrandpaPhotos`).
@@ -119,7 +119,7 @@ Press **Play** in `Grandpaphotos_lvlN`: the photos should start. Then save with 
 
 ---
 
-## Part 3 — Add the scenes to the build
+## Part 3: Add the scenes to the build
 
 1. **File → Build Profiles**.
 2. In the **Scene List**, with the scene open, click **Add Open Scenes**. Do this for:
@@ -132,7 +132,7 @@ The first scene in the list is the one the game starts from; the order of the ot
 
 ---
 
-## Part 4 — Full test
+## Part 4: Full test
 
 1. Open your level's scene and press **Play**.
 2. Walk to LevelEnd: *Press E to continue* appears.

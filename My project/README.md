@@ -12,11 +12,11 @@
 |---|---|
 | `MainMenu` | Main menu. |
 | `INTRO` | Introduction. |
-| `Scene_lvl1` | **Level 1 – The village**: the mayor, the flood, the water, the cows and the inventor, with minigames. |
+| `Scene_lvl1` | **Level 1 (The village)**: the mayor, the flood, the water, the cows and the inventor, with minigames. |
 | `LVL1INTO2` | Grandfather's memories between levels 1 and 2. |
-| `scene2` | **Level 2 – The valley**: Peter's house, Noah's bridge and Mia's deer (see [`Assets/script/lvl2/Level02.md`](Assets/script/lvl2/Level02.md)). |
+| `scene2` | **Level 2 (The valley)**: Peter's house, Noah's bridge and Mia's deer (see [`Assets/script/lvl2/Level02.md`](Assets/script/lvl2/Level02.md)). |
 | `LVL2INTO3` | Grandfather's memories between levels 2 and 3. |
-| `Level3_grandpa` | **Level 3 – The mountain**: Ethan by the helicopter, Leo's sheet music, the summit (litter, guestbook). |
+| `Level3_grandpa` | **Level 3 (The mountain)**: Ethan by the helicopter, Leo's sheet music, the summit (litter, guestbook). |
 | `Level3_ClimbGame` | Level 3 climbing minigame. |
 | `END` | Ending. |
 

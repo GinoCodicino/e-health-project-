@@ -1,4 +1,4 @@
-# e-health project  : The whisp of the mountain
+# e-health project  : The whisper of the mountain
 
 A 3D narrative game made with Unity. The player goes through three levels (a village, a valley, a mountain), meets characters with different views on climate change and helps them through quests and minigames. Between the levels, the grandfather's memories show how the place has changed.
 

@@ -688567,7 +688567,7 @@ MonoBehaviour:
   miaStayBeforeRiver: 1
   miaRiverLimitPoint: {fileID: 0}
   miaRiverStopBack: 1
-  miaChaseRadius: 10
+  miaChaseRadius: 10000
   miaCanSwim: 1
   miaWaterTerrain: {fileID: 0}
   miaWaterRoot: {fileID: 0}

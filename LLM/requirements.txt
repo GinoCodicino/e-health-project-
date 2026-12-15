@@ -36,3 +36,4 @@ transformers==5.20.2
 truststore==0.10.5
 typer==0.27.3
 typing_extensions==4.16.0
+streamlit  # only for scripts/streamlit_interaction.py

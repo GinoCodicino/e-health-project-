@@ -74,3 +74,8 @@ My project/Assets/_Recovery.meta
 
 # Dati locali (non versionati)
 data/
+
+# Game builds (shipped in the submission zip, too big for git)
+TWOTM*/
+TWOTM*.app/
+*.dmg

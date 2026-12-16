@@ -336886,7 +336886,7 @@ MonoBehaviour:
   pagesSubmesh: 1
   font: {fileID: 11400000, guid: 63e590ab0ff9b49f3aeb596ffa68c245, type: 2}
   ink: {r: 0.17, g: 0.11, b: 0.07, a: 1}
-  firstPage: 'Summer 1987
+  firstPage: 'Summer 1967
 
 
     We reached the top this morning, roped together, after a whole day crossing the glacier.
@@ -336896,16 +336896,16 @@ MonoBehaviour:
 
 
     From up here it fills everything, all the way down to the pines.'
-  secondPage: 'My grandson was born this spring. He is so small he fits in my two hands.
+  secondPage: 'My child will be born soon. I don''t know yet if you will be a boy or a girl, but I already know I will hold you in my two hands.
 
 
-    I hope that one day he will stand right here and see what I saw today: the snow, the blue ice, this silence.
+    I hope that one day you will stand right here and see what I saw today: the snow, the blue ice, this silence.
 
 
-    If you are reading this, my boy, I hope the climb was as beautiful for you as it was for me. Take care of this mountain.
+    If you are reading this, my child, I hope the climb was as beautiful for you as it was for me. Take care of this mountain.
 
 
-    Grandpa'
+    Dad'
   cameraMoveDuration: 2
   readTime: 22
   skipAfter: 4

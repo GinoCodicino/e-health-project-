@@ -26,20 +26,16 @@ public class GuestbookEntry : MonoBehaviour
     [SerializeField] private Color ink = new Color(0.17f, 0.11f, 0.07f);
     [TextArea(8, 20)]
     [SerializeField] private string firstPage =
-        "Summer 1987\n\n" +
+        "Summer 1967\n\n" +
         "We reached the top this morning, roped together, after a whole day crossing the glacier.\n\n" +
-        "I have never seen anything so beautiful. The ice is blue, deep blue, as if the sky had fallen " +
-        "into the valley and frozen there. At night we heard it crack and breathe under our tents, " +
-        "like an old giant asleep.\n\n" +
+        "I have never seen anything so beautiful. The ice is blue, deep blue, as if the sky had fallen into the valley and frozen there. At night we heard it crack and breathe under our tents, like an old giant asleep.\n\n" +
         "From up here it fills everything, all the way down to the pines.";
     [TextArea(8, 20)]
     [SerializeField] private string secondPage =
-        "My grandson was born this spring. He is so small he fits in my two hands.\n\n" +
-        "I hope that one day he will stand right here and see what I saw today: the snow, " +
-        "the blue ice, this silence.\n\n" +
-        "If you are reading this, my boy, I hope the climb was as beautiful for you as it was for me. " +
-        "Take care of this mountain.\n\n" +
-        "Grandpa";
+        "My child will be born soon. I don't know yet if you will be a boy or a girl, but I already know I will hold you in my two hands.\n\n" +
+        "I hope that one day you will stand right here and see what I saw today: the snow, the blue ice, this silence.\n\n" +
+        "If you are reading this, my child, I hope the climb was as beautiful for you as it was for me. Take care of this mountain.\n\n" +
+        "Dad";
 
     [Header("Reading")]
     [SerializeField] private float cameraMoveDuration = 2f;
